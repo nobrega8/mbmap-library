@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Brasiltec",
+  "model": "MB1001",
+  "models": [
+    "MB1001"
+  ],
+  "vendor_website": "brasiltec.ind.br",
+  "description": "Single-phase digital energy meter with RS485 Modbus RTU: voltage, current, power, power factor, frequency and energy",
+  "revision": 1,
+  "revised": "2026-11-26",
+  "source": "Brasiltec MB1001 Modbus RTU protocol",
+  "sources": [
+    {
+      "title": "MB1001 - Modbus RTU Protocol",
+      "url": "https://arquivos.brasiltec.ind.br/Manuais/MedidorKwh/MB1001%20-%20Protocolo%20Modbus-.pdf",
+      "note": "register map, pages 5 to 7",
+      "accessed": "2026-11-26",
+      "sha256": "f1c0891dc178f25ce45b0a006db7ae8930aaac01d9b0bd9872de4b71dff3a539"
+    }
+  ],
+  "notes": [
+    "Measurements are read with function 04 (input registers) and settings with function 03, written with function 16, one value per request. Functions 04, 03, 08 and 16; no broadcast.",
+    "Every value is a 32-bit IEEE 754 float in two registers, high register first (the manual's example 43663334h reads 230.2 V). Start addresses must be even and so must the number of registers.",
+    "The manual gives the start addresses in hexadecimal; the 4xxxx numbers printed in its table do not match them, so the hexadecimal addresses are used. The meter reads voltage at 0, as in the manual's example.",
+    "Factory defaults: address 1, 2400 bit/s; the manual does not give the parity, so no parity, 8 data bits and 1 stop bit are assumed.",
+    "Display and pulse output settings (addresses F900h to F930h, hexadecimal and BCD values) are not listed.",
+    "Written from the manufacturer's document; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 2400,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {
+      "name": "Voltage",
+      "group": "Measurements",
+      "area": "input",
+      "address": 0,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Current",
+      "group": "Measurements",
+      "area": "input",
+      "address": 6,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Active power",
+      "group": "Measurements",
+      "area": "input",
+      "address": 12,
+      "type": "float32",
+      "unit": "W",
+      "access": "R"
+    },
+    {
+      "name": "Apparent power",
+      "group": "Measurements",
+      "area": "input",
+      "address": 18,
+      "type": "float32",
+      "unit": "VA",
+      "access": "R"
+    },
+    {
+      "name": "Reactive power",
+      "group": "Measurements",
+      "area": "input",
+      "address": 24,
+      "type": "float32",
+      "unit": "var",
+      "access": "R"
+    },
+    {
+      "name": "Power factor",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Frequency",
+      "group": "Measurements",
+      "area": "input",
+      "address": 70,
+      "type": "float32",
+      "unit": "Hz",
+      "access": "R"
+    },
+    {
+      "name": "Import active energy",
+      "group": "Energy",
+      "area": "input",
+      "address": 72,
+      "type": "float32",
+      "unit": "kWh",
+      "access": "R"
+    },
+    {
+      "name": "Export active energy",
+      "group": "Energy",
+      "area": "input",
+      "address": 74,
+      "type": "float32",
+      "unit": "kWh",
+      "access": "R"
+    },
+    {
+      "name": "Total active energy",
+      "group": "Energy",
+      "area": "input",
+      "address": 342,
+      "type": "float32",
+      "unit": "kWh",
+      "access": "R"
+    },
+    {
+      "name": "Meter ID",
+      "group": "Communication",
+      "area": "holding",
+      "address": 20,
+      "type": "float32",
+      "access": "RW",
+      "write_min": 1,
+      "write_max": 247,
+      "description": "Needs a restart to take effect. Default 1"
+    },
+    {
+      "name": "Baud rate",
+      "group": "Communication",
+      "area": "holding",
+      "address": 28,
+      "type": "float32",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 5,
+      "description": "0: 2400 (default), 1: 4800, 2: 9600, 5: 1200. Needs a restart to take effect"
+    }
+  ]
+}
