@@ -1,0 +1,1377 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "WEG",
+  "model": "SCW100",
+  "models": [
+    "SCW100"
+  ],
+  "vendor_website": "weg.net",
+  "description": "Starter manager for up to four contactor starters with Modbus RTU: starter status, contactor timing, counters, error log and commands",
+  "revision": 1,
+  "revised": "2026-11-26",
+  "source": "WEG SCW100 user manual 10006801381 (Portuguese)",
+  "sources": [
+    {
+      "title": "Gerenciador de Partidas SCW100 - Manual do Usuário",
+      "url": "https://static.weg.net/medias/downloadcenter/h9c/h52/WEG-SCW100-manual-do-usuario-10006801381-pt.pdf",
+      "note": "chapter 5, parameters and Modbus addresses",
+      "accessed": "2026-11-26",
+      "sha256": "e56bee7ebf437d3f8c45c572948044d954bcd832e5aa173725669160bad6a7f9"
+    }
+  ],
+  "notes": [
+    "Parameters are listed by their Modbus address; the manual does not name the function codes, so they are read here as holding registers.",
+    "The RS485 address (parameter 20) comes from the rotary switches. The manual gives no factory speed or format: 19200 bit/s, 8 data bits, no parity, 2 stop bits assumed from the format codes.",
+    "Status: 1 = stopped OK, 3 = started OK. Contactor in use: 0 direct, 1 reverse.",
+    "The log keeps the last five errors and alarms of each starter in a circular buffer.",
+    "Written from the manufacturer's manual; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 2,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "enums": {
+    "baud": {
+      "0": "9600",
+      "1": "19200",
+      "2": "38400",
+      "3": "57600",
+      "4": "76800"
+    },
+    "format": {
+      "0": "No parity, 2 stop bits",
+      "1": "Even parity, 1 stop bit",
+      "2": "Odd parity, 1 stop bit"
+    },
+    "fault_action": {
+      "0": "No action",
+      "1": "Switch off the outputs"
+    },
+    "status": {
+      "1": "Stopped OK",
+      "3": "Started OK"
+    },
+    "contactor": {
+      "0": "Direct",
+      "1": "Reverse"
+    },
+    "error": {
+      "0": "No error",
+      "1": "Stuck contact",
+      "2": "Burnt coil",
+      "3": "Contactor opened",
+      "4": "Transparent mode"
+    },
+    "alarm": {
+      "0": "No alarm",
+      "1": "Starter already on",
+      "2": "Circuit breaker open",
+      "3": "CPU overtemperature"
+    },
+    "mode": {
+      "0": "Starter",
+      "1": "Transparent"
+    },
+    "no_yes": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
+  "registers": [
+    {
+      "name": "Firmware version",
+      "group": "Settings",
+      "area": "holding",
+      "address": 1,
+      "type": "uint16",
+      "scale": 0.01,
+      "access": "R",
+      "role": "firmware"
+    },
+    {
+      "name": "Rotary switch S1",
+      "group": "Settings",
+      "area": "holding",
+      "address": 10,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Rotary switch S2",
+      "group": "Settings",
+      "area": "holding",
+      "address": 11,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Rotary switch S3",
+      "group": "Settings",
+      "area": "holding",
+      "address": 12,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Digital input DI1",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 0
+    },
+    {
+      "name": "Digital input DI2",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 1
+    },
+    {
+      "name": "Digital input DI3",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 2
+    },
+    {
+      "name": "Digital input DI4",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 3
+    },
+    {
+      "name": "Digital input DI5",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 4
+    },
+    {
+      "name": "Digital input DI6",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 5
+    },
+    {
+      "name": "Digital input DI7",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 6
+    },
+    {
+      "name": "Digital input DI8",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 7
+    },
+    {
+      "name": "Digital input DI9",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 8
+    },
+    {
+      "name": "Digital input DI10",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 9
+    },
+    {
+      "name": "Digital input DI11",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 10
+    },
+    {
+      "name": "Digital input DI12",
+      "group": "Status",
+      "area": "holding",
+      "address": 15,
+      "type": "bool",
+      "access": "R",
+      "bit": 11
+    },
+    {
+      "name": "Digital output DO1",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 0
+    },
+    {
+      "name": "Digital output DO2",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 1
+    },
+    {
+      "name": "Digital output DO3",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 2
+    },
+    {
+      "name": "Digital output DO4",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 3
+    },
+    {
+      "name": "Digital output DO5",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 4
+    },
+    {
+      "name": "Digital output DO6",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 5
+    },
+    {
+      "name": "Digital output DO7",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 6
+    },
+    {
+      "name": "Digital output DO8",
+      "group": "Status",
+      "area": "holding",
+      "address": 16,
+      "type": "bool",
+      "access": "R",
+      "bit": 7
+    },
+    {
+      "name": "RS485 address",
+      "group": "Settings",
+      "area": "holding",
+      "address": 20,
+      "type": "uint16",
+      "access": "R",
+      "description": "Set with the rotary switches; read only"
+    },
+    {
+      "name": "RS485 baud rate",
+      "group": "Settings",
+      "area": "holding",
+      "address": 21,
+      "type": "uint16",
+      "access": "R",
+      "enum": "baud",
+      "description": "Read only"
+    },
+    {
+      "name": "RS485 byte format",
+      "group": "Settings",
+      "area": "holding",
+      "address": 22,
+      "type": "uint16",
+      "access": "R",
+      "enum": "format",
+      "description": "Read only"
+    },
+    {
+      "name": "RS485 communication fault time",
+      "group": "Settings",
+      "area": "holding",
+      "address": 100,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "s",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 6553.5
+    },
+    {
+      "name": "RS485 communication fault action",
+      "group": "Settings",
+      "area": "holding",
+      "address": 101,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 1,
+      "enum": "fault_action"
+    },
+    {
+      "name": "Starter 1 contactor 1 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 120,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 1 contactor 1 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 121,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 1 contactor 2 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 122,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 1 contactor 2 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 123,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 2 contactor 1 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 124,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 2 contactor 1 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 125,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 2 contactor 2 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 126,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 2 contactor 2 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 127,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 3 contactor 1 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 128,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 3 contactor 1 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 129,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 3 contactor 2 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 130,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 3 contactor 2 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 131,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 4 contactor 1 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 132,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 4 contactor 1 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 133,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 4 contactor 2 closing time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 134,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 4 contactor 2 opening time",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 135,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "R"
+    },
+    {
+      "name": "Starter 1 contactor 1 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 150,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 1 contactor 2 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 151,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 2 contactor 1 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 152,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 2 contactor 2 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 153,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 3 contactor 1 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 154,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 3 contactor 2 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 155,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 4 contactor 1 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 156,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Starter 4 contactor 2 operation counter",
+      "group": "Contactor timing",
+      "area": "holding",
+      "address": 157,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Save operation counters to non-volatile memory",
+      "group": "Settings",
+      "area": "holding",
+      "address": 158,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 1,
+      "enum": "no_yes",
+      "description": "Write 1 to save"
+    },
+    {
+      "name": "Reset operation counter starter 1 contactor 1",
+      "group": "Commands",
+      "area": "holding",
+      "address": 160,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 1 contactor 2",
+      "group": "Commands",
+      "area": "holding",
+      "address": 161,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 2 contactor 1",
+      "group": "Commands",
+      "area": "holding",
+      "address": 162,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 2 contactor 2",
+      "group": "Commands",
+      "area": "holding",
+      "address": 163,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 3 contactor 1",
+      "group": "Commands",
+      "area": "holding",
+      "address": 164,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 3 contactor 2",
+      "group": "Commands",
+      "area": "holding",
+      "address": 165,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 4 contactor 1",
+      "group": "Commands",
+      "area": "holding",
+      "address": 166,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Reset operation counter starter 4 contactor 2",
+      "group": "Commands",
+      "area": "holding",
+      "address": 167,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Write the value of the counter to reset"
+    },
+    {
+      "name": "Starter 1 status",
+      "group": "Status",
+      "area": "holding",
+      "address": 200,
+      "type": "uint16",
+      "access": "R",
+      "enum": "status"
+    },
+    {
+      "name": "Starter 1 contactor in use",
+      "group": "Status",
+      "area": "holding",
+      "address": 201,
+      "type": "uint16",
+      "access": "R",
+      "enum": "contactor"
+    },
+    {
+      "name": "Starter 1 error",
+      "group": "Status",
+      "area": "holding",
+      "address": 202,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 1 alarm",
+      "group": "Status",
+      "area": "holding",
+      "address": 203,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 2 status",
+      "group": "Status",
+      "area": "holding",
+      "address": 204,
+      "type": "uint16",
+      "access": "R",
+      "enum": "status"
+    },
+    {
+      "name": "Starter 2 contactor in use",
+      "group": "Status",
+      "area": "holding",
+      "address": 205,
+      "type": "uint16",
+      "access": "R",
+      "enum": "contactor"
+    },
+    {
+      "name": "Starter 2 error",
+      "group": "Status",
+      "area": "holding",
+      "address": 206,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 2 alarm",
+      "group": "Status",
+      "area": "holding",
+      "address": 207,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 3 status",
+      "group": "Status",
+      "area": "holding",
+      "address": 208,
+      "type": "uint16",
+      "access": "R",
+      "enum": "status"
+    },
+    {
+      "name": "Starter 3 contactor in use",
+      "group": "Status",
+      "area": "holding",
+      "address": 209,
+      "type": "uint16",
+      "access": "R",
+      "enum": "contactor"
+    },
+    {
+      "name": "Starter 3 error",
+      "group": "Status",
+      "area": "holding",
+      "address": 210,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 3 alarm",
+      "group": "Status",
+      "area": "holding",
+      "address": 211,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 4 status",
+      "group": "Status",
+      "area": "holding",
+      "address": 212,
+      "type": "uint16",
+      "access": "R",
+      "enum": "status"
+    },
+    {
+      "name": "Starter 4 contactor in use",
+      "group": "Status",
+      "area": "holding",
+      "address": 213,
+      "type": "uint16",
+      "access": "R",
+      "enum": "contactor"
+    },
+    {
+      "name": "Starter 4 error",
+      "group": "Status",
+      "area": "holding",
+      "address": 214,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 4 alarm",
+      "group": "Status",
+      "area": "holding",
+      "address": 215,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 1 error log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 300,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 1 error log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 301,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 1 error log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 302,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 1 error log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 303,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 1 error log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 304,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 2 error log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 305,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 2 error log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 306,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 2 error log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 307,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 2 error log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 308,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 2 error log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 309,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 3 error log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 310,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 3 error log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 311,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 3 error log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 312,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 3 error log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 313,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 3 error log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 314,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 4 error log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 315,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 4 error log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 316,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 4 error log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 317,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 4 error log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 318,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 4 error log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 319,
+      "type": "uint16",
+      "access": "R",
+      "enum": "error"
+    },
+    {
+      "name": "Starter 1 alarm log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 320,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 1 alarm log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 321,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 1 alarm log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 322,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 1 alarm log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 323,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 1 alarm log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 324,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 2 alarm log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 325,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 2 alarm log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 326,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 2 alarm log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 327,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 2 alarm log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 328,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 2 alarm log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 329,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 3 alarm log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 330,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 3 alarm log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 331,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 3 alarm log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 332,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 3 alarm log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 333,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 3 alarm log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 334,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 4 alarm log 1",
+      "group": "Event log",
+      "area": "holding",
+      "address": 335,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 4 alarm log 2",
+      "group": "Event log",
+      "area": "holding",
+      "address": 336,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 4 alarm log 3",
+      "group": "Event log",
+      "area": "holding",
+      "address": 337,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 4 alarm log 4",
+      "group": "Event log",
+      "area": "holding",
+      "address": 338,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 4 alarm log 5",
+      "group": "Event log",
+      "area": "holding",
+      "address": 339,
+      "type": "uint16",
+      "access": "R",
+      "enum": "alarm"
+    },
+    {
+      "name": "Starter 1 operating mode",
+      "group": "Settings",
+      "area": "holding",
+      "address": 400,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 1,
+      "enum": "mode"
+    },
+    {
+      "name": "Starter 2 operating mode",
+      "group": "Settings",
+      "area": "holding",
+      "address": 401,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 1,
+      "enum": "mode"
+    },
+    {
+      "name": "Starter 3 operating mode",
+      "group": "Settings",
+      "area": "holding",
+      "address": 402,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 1,
+      "enum": "mode"
+    },
+    {
+      "name": "Starter 4 operating mode",
+      "group": "Settings",
+      "area": "holding",
+      "address": 403,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 1,
+      "enum": "mode"
+    },
+    {
+      "name": "Starter 1 contactor timeout",
+      "group": "Settings",
+      "area": "holding",
+      "address": 404,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "RW",
+      "write_min": 20,
+      "write_max": 5000
+    },
+    {
+      "name": "Starter 2 contactor timeout",
+      "group": "Settings",
+      "area": "holding",
+      "address": 405,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "RW",
+      "write_min": 20,
+      "write_max": 5000
+    },
+    {
+      "name": "Starter 3 contactor timeout",
+      "group": "Settings",
+      "area": "holding",
+      "address": 406,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "RW",
+      "write_min": 20,
+      "write_max": 5000
+    },
+    {
+      "name": "Starter 4 contactor timeout",
+      "group": "Settings",
+      "area": "holding",
+      "address": 407,
+      "type": "uint16",
+      "unit": "ms",
+      "access": "RW",
+      "write_min": 20,
+      "write_max": 5000
+    },
+    {
+      "name": "CPU temperature",
+      "group": "Status",
+      "area": "holding",
+      "address": 500,
+      "type": "int16",
+      "unit": "°C",
+      "access": "R"
+    },
+    {
+      "name": "Reset to factory defaults",
+      "group": "Commands",
+      "area": "holding",
+      "address": 1000,
+      "type": "uint16",
+      "access": "RW",
+      "description": "1234 restores factory defaults; 1111, 2222, 3333 or 4444 clears the error log of starter 1 to 4"
+    },
+    {
+      "name": "Direct start command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 1100,
+      "type": "uint16",
+      "access": "RW",
+      "parts": [
+        {
+          "name": "Starter 1 direct",
+          "bit": 0
+        },
+        {
+          "name": "Starter 2 direct",
+          "bit": 1
+        },
+        {
+          "name": "Starter 3 direct",
+          "bit": 2
+        },
+        {
+          "name": "Starter 4 direct",
+          "bit": 3
+        }
+      ]
+    },
+    {
+      "name": "Reverse start command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 1105,
+      "type": "uint16",
+      "access": "RW",
+      "parts": [
+        {
+          "name": "Starter 1 reverse",
+          "bit": 0
+        },
+        {
+          "name": "Starter 2 reverse",
+          "bit": 1
+        },
+        {
+          "name": "Starter 3 reverse",
+          "bit": 2
+        },
+        {
+          "name": "Starter 4 reverse",
+          "bit": 3
+        }
+      ]
+    },
+    {
+      "name": "Stop command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 1110,
+      "type": "uint16",
+      "access": "RW",
+      "parts": [
+        {
+          "name": "Starter 1 off",
+          "bit": 0
+        },
+        {
+          "name": "Starter 2 off",
+          "bit": 1
+        },
+        {
+          "name": "Starter 3 off",
+          "bit": 2
+        },
+        {
+          "name": "Starter 4 off",
+          "bit": 3
+        }
+      ]
+    },
+    {
+      "name": "Digital output command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 1115,
+      "type": "uint16",
+      "access": "RW",
+      "parts": [
+        {
+          "name": "DO1",
+          "bit": 0
+        },
+        {
+          "name": "DO2",
+          "bit": 1
+        },
+        {
+          "name": "DO3",
+          "bit": 2
+        },
+        {
+          "name": "DO4",
+          "bit": 3
+        },
+        {
+          "name": "DO5",
+          "bit": 4
+        },
+        {
+          "name": "DO6",
+          "bit": 5
+        },
+        {
+          "name": "DO7",
+          "bit": 6
+        },
+        {
+          "name": "DO8",
+          "bit": 7
+        }
+      ]
+    }
+  ]
+}

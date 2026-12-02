@@ -1,0 +1,478 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "WEG",
+  "model": "WECC300",
+  "models": [
+    "WECC300"
+  ],
+  "vendor_website": "weg.net",
+  "description": "Evaporative cooling controller (frequency inverter) with Modbus RTU: communication parameters, logic status, control word and speed reference",
+  "revision": 1,
+  "revised": "2026-11-26",
+  "source": "WEG WECC300 Modbus RTU user manual 10008114466 (Portuguese)",
+  "sources": [
+    {
+      "title": "WECC300 - Manual do Usuário Modbus RTU",
+      "url": "https://static.weg.net/medias/downloadcenter/hb0/h95/WEG-wecc300-modbus-manual-do-usuario-10008114466-pt.pdf",
+      "note": "chapter 3, parameters related to Modbus",
+      "accessed": "2026-11-26",
+      "sha256": "d4ae87430bc9e85bdf7bf7fd38575d325542fe6873c6745460e820210933e9b5"
+    }
+  ],
+  "notes": [
+    "Every parameter Pxxxx is the holding register of the same number. Functions 03, 06, 16 and 43. Only the parameters the Modbus manual describes are listed; the other parameters of the WECC300 are in its programming manual.",
+    "Serial defaults: address 1, 19200 bit/s (P0310 = 1), 8 data bits, even parity, 1 stop bit (P0311 = 1). The manual's default for P0314 is 0 and for P0313 is 1.",
+    "P0680 and P0690 are shown as status bits, P0682 as command bits.",
+    "The control word P0682 and the speed reference P0683 can be written only through the serial interface, and only when the local and remote sources (P0105, P0220 to P0228) are set to serial.",
+    "Written from the manufacturer's manual; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "enums": {
+    "baud": {
+      "0": "9600",
+      "1": "19200",
+      "2": "38400"
+    },
+    "format": {
+      "0": "8 data bits, no parity, 1 stop bit",
+      "1": "8 data bits, even parity, 1 stop bit",
+      "2": "8 data bits, odd parity, 1 stop bit",
+      "3": "8 data bits, no parity, 2 stop bits",
+      "4": "8 data bits, even parity, 2 stop bits",
+      "5": "8 data bits, odd parity, 2 stop bits"
+    },
+    "protocol": {
+      "2": "Modbus RTU slave",
+      "5": "Modbus RTU master"
+    },
+    "comm_action": {
+      "0": "Inactive",
+      "1": "Stop by ramp",
+      "2": "General disable",
+      "3": "Go to local",
+      "4": "Go to local and keep commands and reference",
+      "5": "Cause fault"
+    },
+    "serial_status": {
+      "0": "Inactive",
+      "1": "Active",
+      "2": "Watchdog error"
+    }
+  },
+  "registers": [
+    {
+      "name": "Current alarm",
+      "group": "Status",
+      "area": "holding",
+      "address": 48,
+      "type": "uint16",
+      "access": "R",
+      "description": "P0048"
+    },
+    {
+      "name": "Current fault",
+      "group": "Status",
+      "area": "holding",
+      "address": 49,
+      "type": "uint16",
+      "access": "R",
+      "description": "P0049"
+    },
+    {
+      "name": "Serial address",
+      "group": "Communication",
+      "area": "holding",
+      "address": 308,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 1,
+      "write_max": 247,
+      "description": "P0308. Set with the rotary switch for 1 to 15; higher addresses from the service HMI. Changed only with the motor stopped"
+    },
+    {
+      "name": "Serial baud rate",
+      "group": "Communication",
+      "area": "holding",
+      "address": 310,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 2,
+      "enum": "baud",
+      "description": "P0310"
+    },
+    {
+      "name": "Serial byte format",
+      "group": "Communication",
+      "area": "holding",
+      "address": 311,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 5,
+      "enum": "format",
+      "description": "P0311"
+    },
+    {
+      "name": "Serial protocol",
+      "group": "Communication",
+      "area": "holding",
+      "address": 312,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "protocol",
+      "description": "P0312"
+    },
+    {
+      "name": "Action on communication error",
+      "group": "Communication",
+      "area": "holding",
+      "address": 313,
+      "type": "uint16",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 5,
+      "enum": "comm_action",
+      "description": "P0313"
+    },
+    {
+      "name": "Serial watchdog",
+      "group": "Communication",
+      "area": "holding",
+      "address": 314,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "s",
+      "access": "RW",
+      "write_min": 0,
+      "write_max": 999,
+      "description": "P0314. 0 disables"
+    },
+    {
+      "name": "Serial interface status",
+      "group": "Communication",
+      "area": "holding",
+      "address": 316,
+      "type": "uint16",
+      "access": "R",
+      "enum": "serial_status",
+      "description": "P0316"
+    },
+    {
+      "name": "Run command",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 0
+    },
+    {
+      "name": "Fire mode",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 1
+    },
+    {
+      "name": "Second ramp",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 5
+    },
+    {
+      "name": "Configuration mode",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 6
+    },
+    {
+      "name": "Alarm",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 7
+    },
+    {
+      "name": "Motor running",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 8
+    },
+    {
+      "name": "General enable",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 9
+    },
+    {
+      "name": "Forward direction",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 10
+    },
+    {
+      "name": "JOG active",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 11
+    },
+    {
+      "name": "Remote mode",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 12
+    },
+    {
+      "name": "Undervoltage",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 13
+    },
+    {
+      "name": "Fault",
+      "group": "Status",
+      "area": "holding",
+      "address": 680,
+      "type": "bool",
+      "access": "R",
+      "bit": 15
+    },
+    {
+      "name": "Motor speed (13 bits)",
+      "group": "Status",
+      "area": "holding",
+      "address": 681,
+      "type": "int16",
+      "access": "R",
+      "description": "P0681. 8192 (2000h) is the rated frequency P0403"
+    },
+    {
+      "name": "Ramp enable command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 0
+    },
+    {
+      "name": "General enable command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 1
+    },
+    {
+      "name": "Forward direction command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 2
+    },
+    {
+      "name": "JOG enable command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 3
+    },
+    {
+      "name": "Remote mode command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 4
+    },
+    {
+      "name": "Second ramp command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 5
+    },
+    {
+      "name": "Fault reset command",
+      "group": "Commands",
+      "area": "holding",
+      "address": 682,
+      "type": "bool",
+      "access": "RW",
+      "bit": 7
+    },
+    {
+      "name": "Serial speed reference (13 bits)",
+      "group": "Commands",
+      "area": "holding",
+      "address": 683,
+      "type": "int16",
+      "access": "RW",
+      "description": "P0683. 8192 (2000h) is the rated frequency P0403; written only through the serial interface"
+    },
+    {
+      "name": "Extended DC link compensation",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 2
+    },
+    {
+      "name": "Energy saving",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 3
+    },
+    {
+      "name": "Switching frequency reduction",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 4
+    },
+    {
+      "name": "Decelerating",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 6
+    },
+    {
+      "name": "Accelerating",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 7
+    },
+    {
+      "name": "Ramp frozen",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 8
+    },
+    {
+      "name": "Setpoint reached",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 9
+    },
+    {
+      "name": "DC link regulation",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 10
+    },
+    {
+      "name": "Configured for 50 Hz",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 11
+    },
+    {
+      "name": "Ride-through",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 12
+    },
+    {
+      "name": "Flying start",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 13
+    },
+    {
+      "name": "DC braking",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 14
+    },
+    {
+      "name": "PWM pulses enabled",
+      "group": "Status",
+      "area": "holding",
+      "address": 690,
+      "type": "bool",
+      "access": "R",
+      "bit": 15
+    }
+  ]
+}
