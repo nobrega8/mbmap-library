@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Electron do Brasil",
+  "model": "RBM",
+  "models": ["RBM"],
+  "vendor_website": "electron.com.br",
+  "description": "Bladder and membrane leak relay (RBM) with Modbus RTU or DNP 3.0",
+  "sources": [
+    {"title": "Mapa de Registradores MODBUS RTU, Relé de Bolsa e Membrana RBM", "url": "https://electron.com.br/api/downloads/file/mapa_de_registradores_modbus_rtu_rbm_pt-br_v3-1.pdf", "accessed": "2026-12-05", "sha256": "27b4fc099c290921d6350d300468093a96195463ca9b20bffde63f14dff92303"}
+  ],
+  "notes": [
+    "All registers are holding registers. The document numbers them from 1 and calls the type Holding Register (40.000), so the addresses are taken as 1-based (address on the wire = number minus 1). The document does not say so explicitly: if a read fails, try address_base 0.",
+    "The document gives 1200 to 57600 bps, 8 data bits and 1 stop bit. It gives no default baud rate, parity or slave address: 9600 N and 1 are placeholders.",
+    "Every register is marked read-only in the document.",
+    "Written from the manufacturer's document; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "parity": "N",
+  "databits": 8,
+  "stopbits": 1,
+  "address_base": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "x_status": "official",
+  "source": "Electron do Brasil, Mapa de Registradores MODBUS RTU, Relé de Bolsa e Membrana RBM",
+  "revision": 1,
+  "revised": "2026-12-05",
+  "enums": {
+    "liquid": {"0": "No liquid", "1": "Liquid detected"},
+    "logic": {"0": "Normal", "1": "Inverse"},
+    "sensor": {"0": "No fault", "1": "Fault"},
+    "baud": {"0": "Automatic", "1": "1200", "2": "2400", "3": "4800", "4": "9600", "5": "19200", "6": "38400", "7": "57600"},
+    "proto": {"0": "DNP 3.0", "1": "Modbus RTU"},
+    "parity": {"0": "None", "1": "Even", "2": "Odd"},
+    "protect": {"0": "Not protected", "1": "Protected"}
+  },
+  "registers": [
+    {"name": "Liquid detected", "group": "Status", "area": "holding", "address": 1, "type": "uint16", "enum": "liquid", "access": "R"},
+    {"name": "Relay 1 logic", "group": "Status", "area": "holding", "address": 2, "type": "uint16", "enum": "logic", "access": "R"},
+    {"name": "Serial network address", "group": "Device", "area": "holding", "address": 3, "type": "uint16", "access": "R"},
+    {"name": "Sensor status", "group": "Status", "area": "holding", "address": 4, "type": "uint16", "enum": "sensor", "access": "R"},
+    {"name": "Baud rate", "group": "Device", "area": "holding", "address": 5, "type": "uint16", "enum": "baud", "access": "R"},
+    {"name": "Communication protocol", "group": "Device", "area": "holding", "address": 6, "type": "uint16", "enum": "proto", "access": "R"},
+    {"name": "Parity", "group": "Device", "area": "holding", "address": 7, "type": "uint16", "enum": "parity", "access": "R"},
+    {"name": "Parameter write protection", "group": "Device", "area": "holding", "address": 8, "type": "uint16", "enum": "protect", "access": "R"},
+    {"name": "Manufacturing day", "group": "Device", "area": "holding", "address": 9, "type": "uint16", "access": "R"},
+    {"name": "Manufacturing month", "group": "Device", "area": "holding", "address": 10, "type": "uint16", "access": "R"},
+    {"name": "Manufacturing year", "group": "Device", "area": "holding", "address": 11, "type": "uint16", "description": "The document gives the range 15 to 100", "access": "R"},
+    {"name": "Serial number", "group": "Device", "area": "holding", "address": 12, "type": "uint32", "word_order": "little", "role": "serial", "description": "Register 12 holds the low 16 bits, register 13 the high 8 bits", "access": "R"},
+    {"name": "Equipment version", "group": "Device", "area": "holding", "address": 14, "type": "uint16", "access": "R"},
+    {"name": "Firmware version", "group": "Device", "area": "holding", "address": 15, "type": "uint16", "access": "R"}
+  ]
+}
