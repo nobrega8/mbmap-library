@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Digitrol",
+  "model": "DGT-AN-DSG7003-50",
+  "models": ["DGT-AN-DSG7003-50"],
+  "vendor_website": "digitrol.com.br",
+  "description": "Low range colour sensor (0 to 50 Hazen) with turbidity compensation, brush and RS-485 Modbus RTU",
+  "sources": [
+    {"title": "Manual do Sensor de Cor para Faixa Baixa (SUP.REV2)", "url": "https://digitrol.com.br/wp-content/uploads/2025/09/DGT_Manual-Sensor-de-Cor-para-Faixa-Baixa_SUP.REV2_.pdf", "accessed": "2026-12-05", "sha256": "adc6a733ca61d4300e5c307826e2ff21ed077b5b14e9563066f4ffd5d0200cec"}
+  ],
+  "notes": [
+    "The manual says data is sent least significant byte first (DCBA), so byte and word order are little.",
+    "Starting the brush (write at 0x3100 with a length of zero) cannot be expressed in this format and is not included; the 7-register serial number block at 0x0900 starts with a reserved byte and is not included either.",
+    "The manual says address FF can be used to query a sensor whose address is unknown.",
+    "Written from the manufacturer's manual; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "parity": "N",
+  "databits": 8,
+  "stopbits": 1,
+  "address_base": 0,
+  "byte_order": "little",
+  "word_order": "little",
+  "x_status": "official",
+  "source": "Digitrol, Manual do Sensor de Cor para Faixa Baixa (SUP.REV2)",
+  "revision": 1,
+  "revised": "2026-12-05",
+  "enums": {
+    "brush": {"0": "Do not start", "1": "Start automatically"}
+  },
+  "registers": [
+    {"name": "Hardware version", "group": "Device", "area": "holding", "address": 1792, "type": "uint16", "description": "One byte each for major and minor: 0101 means 1.1", "access": "R"},
+    {"name": "Software version", "group": "Device", "area": "holding", "address": 1793, "type": "uint16", "description": "One byte each for major and minor", "access": "R"},
+    {"name": "Turbidity", "group": "Measurements", "area": "holding", "address": 4608, "type": "float32", "word_order": "little", "access": "R"},
+    {"name": "Colour", "group": "Measurements", "area": "holding", "address": 9730, "type": "float32", "unit": "Hazen", "description": "Second half of the 4-register block at 0x2600; the first two registers are reserved", "word_order": "little", "access": "R"},
+    {"name": "Colour calibration K", "group": "Calibration", "area": "holding", "address": 4352, "type": "float32", "word_order": "little", "access": "RW"},
+    {"name": "Colour calibration B", "group": "Calibration", "area": "holding", "address": 4354, "type": "float32", "word_order": "little", "access": "RW"},
+    {"name": "Turbidity calibration K", "group": "Calibration", "area": "holding", "address": 13312, "type": "float32", "word_order": "little", "access": "RW"},
+    {"name": "Turbidity calibration B", "group": "Calibration", "area": "holding", "address": 13314, "type": "float32", "word_order": "little", "access": "RW"},
+    {"name": "Start brush at power-on", "group": "Brush", "area": "holding", "address": 6912, "type": "uint16", "enum": "brush", "access": "RW"},
+    {"name": "Brush restart interval", "group": "Brush", "area": "holding", "address": 12800, "type": "uint16", "unit": "min", "description": "Default 30", "access": "RW"},
+    {"name": "Device address", "group": "Device", "area": "holding", "address": 12288, "type": "uint16", "write_min": 1, "write_max": 254, "access": "RW"}
+  ]
+}
