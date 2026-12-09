@@ -53,8 +53,8 @@ The maps in this library say how far they can be trusted in `x_status`. It is no
 pie showData
     title Maps by status
     "Verified" : 28
-    "Official" : 755
-    "Unofficial" : 56
+    "Official" : 756
+    "Unofficial" : 55
 ```
 <!-- status-chart:end -->
 
