@@ -3,32 +3,124 @@
   "mbmap": 2,
   "vendor": "JXCT",
   "model": "JXBS-3001-TR",
-  "models": ["JXBS-3001-TR"],
-  "vendor_website": "jxct-iot.com",
-  "description": "Capacitive soil temperature and humidity sensor — soil moisture (u16 ×0.1%RH), soil temperature (s16 ×0.1°C), holding registers.",
-  "revision": 2,
-  "source": "Omni Console device library (OmniCoreST), modbus-library/jxct-jxbs-3001-tr.toml; Source: jxct-soil-temp-humidity-rs485-modbus.pdf. Not verified against the manufacturer's documentation",
-  "notes": [
-    "JXCT JXBS-3001-TR.",
-    "Converted automatically from the Omni Console device library (OmniCoreST).",
-    "Not verified against the manufacturer's documentation.",
-    "Corrections are welcome (CONTRIBUTING.md). Change x_status once this table has been checked against the manual.",
-    "| JXCT JXBS-3001-TR Soil Temperature & Humidity Sensor — Modbus register map for Omni Console",
-    "|",
-    "| Source: jxct-soil-temp-humidity-rs485-modbus.pdf",
-    "| - Capacitive soil temperature and humidity sensor, RS485 Modbus RTU.",
-    "| - Holding registers (FC03).",
-    "| - Protocol address = PLC address − 40001 (standard Modicon convention).",
-    "| - Temperature is signed (negative soil temperatures supported).",
-    "| - Factory defaults: slave=1, baud=9600, 8N1."
+  "models": [
+    "JXBS-3001-TR"
   ],
+  "vendor_website": "jxct-iot.com",
+  "description": "Soil seven-in-one sensor (moisture, temperature, conductivity, pH, nitrogen, phosphorus, potassium), RS485 Modbus RTU",
+  "x_status": "official",
+  "sources": [
+    {
+      "title": "Soil Multi-parameter sensor JXBS-3001-TR RS485, instruction manual, Ver 1.1",
+      "version": "1.1",
+      "note": "Manufacturer's manual, supplied by the repository owner in issue #277",
+      "accessed": "2026-12-09",
+      "sha256": "52c1e56b822aad0dc4fe8491a4c9063657861f6cf170e4fe067ee03ed3b67954"
+    }
+  ],
+  "notes": [
+    "JXCT JXBS-3001-TR soil sensor, RS485 version of the manual 'Soil Multi-parameter sensor JXBS-3001-TR'. The earlier map in this library listed only soil moisture and temperature; the manual lists seven measurements.",
+    "The sensor answers function 03 only. Addresses are the hexadecimal register addresses of the manual (0006H = pH, 0012H = moisture, and so on); the manual's 'PLC or configuration address' column gives two inconsistent numbers per register (for example 40013 and 40019 for 0012H), so the hexadecimal address, which the examples confirm, is used. Factory serial settings: 9600 baud, 8 data bits, no parity, 1 stop bit, address 1. The manual allows reading several consecutive registers in one request (for example moisture and temperature together).",
+    "Not tested on a device.",
+    "Rebuilt from the document in sources; revisions before 3 came from a third-party list. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "parity": "N",
+  "databits": 8,
+  "stopbits": 1,
+  "address_base": 0,
   "byte_order": "big",
   "word_order": "big",
-  "address_base": 0,
-  "x_status": "unofficial",
-  "x_origin": "omniconsole",
+  "source": "JXCT, Soil Multi-parameter sensor JXBS-3001-TR RS485, instruction manual, Ver 1.1",
+  "revision": 3,
+  "revised": "2026-12-09",
   "registers": [
-    {"name": "Soil humidity", "area": "holding", "address": 2, "type": "uint16", "scale": 0.1, "unit": "%RH", "access": "R"},
-    {"name": "Soil temperature", "area": "holding", "address": 3, "type": "int16", "scale": 0.1, "unit": "°C", "access": "R"}
+    {
+      "name": "Soil pH",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 6,
+      "type": "uint16",
+      "unit": "pH",
+      "scale": 0.01,
+      "access": "R"
+    },
+    {
+      "name": "Soil moisture",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 18,
+      "type": "uint16",
+      "unit": "%RH",
+      "scale": 0.1,
+      "access": "R"
+    },
+    {
+      "name": "Soil temperature",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 19,
+      "type": "int16",
+      "unit": "°C",
+      "scale": 0.1,
+      "description": "Negative values are sent as two's complement (FF9B = -10.1 °C).",
+      "access": "R"
+    },
+    {
+      "name": "Soil conductivity",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 21,
+      "type": "uint16",
+      "unit": "µS/cm",
+      "access": "R"
+    },
+    {
+      "name": "Soil nitrogen",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 30,
+      "type": "uint16",
+      "unit": "mg/kg",
+      "access": "R"
+    },
+    {
+      "name": "Soil phosphorus",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 31,
+      "type": "uint16",
+      "unit": "mg/kg",
+      "access": "R"
+    },
+    {
+      "name": "Soil potassium",
+      "group": "Measurements",
+      "area": "holding",
+      "address": 32,
+      "type": "uint16",
+      "unit": "mg/kg",
+      "access": "R"
+    },
+    {
+      "name": "Device address",
+      "group": "Communication",
+      "area": "holding",
+      "address": 256,
+      "type": "uint16",
+      "description": "0 to 255, factory default 1.",
+      "access": "RW"
+    },
+    {
+      "name": "Baud rate",
+      "group": "Communication",
+      "area": "holding",
+      "address": 257,
+      "type": "uint16",
+      "description": "2400, 4800 or 9600 baud, factory default 9600. The manual does not give the coding of the value.",
+      "access": "RW"
+    }
   ]
 }
