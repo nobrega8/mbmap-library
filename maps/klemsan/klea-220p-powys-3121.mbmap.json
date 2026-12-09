@@ -3,71 +3,3106 @@
   "mbmap": 2,
   "vendor": "Klemsan",
   "model": "Klea 220P Powys 3121",
-  "models": ["Klea 220P", "Powys 3121"],
-  "vendor_website": "klemsan.ir",
-  "revision": 2,
-  "source": "Modbus Database (Jibril Sharafi, MIT licence), table klemsan/klea-220p-powys-3121; https://www.aggsoft.com/serial-data-logger/tutorials/modbus-data-logging/klemsan-klea-220p-powys-3121.htm. Not verified against the manufacturer's documentation",
-  "notes": [
-    "Klemsan Klea 220P Powys 3121.",
-    "Converted automatically from the Modbus Database (MIT licence, Jibril Sharafi).",
-    "Not verified against the manufacturer's documentation. The byte order is a guess: the source does not give one.",
-    "Corrections are welcome (CONTRIBUTING.md). Change x_status once this table has been checked against the manual."
+  "models": [
+    "Klea 220P",
+    "Powys 3121",
+    "Powys 3122"
   ],
+  "vendor_website": "klemsan.ir",
+  "description": "KLEA 220P and POWYS 3121 / 3122 energy analyzers with Modbus RTU",
+  "x_status": "official",
+  "sources": [
+    {
+      "title": "Energy Analyzer 3121-3122 / KLEA 220P user manual (Turkish; section 4, RS485 communication)",
+      "note": "Manufacturer's manual in Turkish, supplied by the repository owner in issue #284",
+      "accessed": "2026-12-09",
+      "sha256": "43cf93f031d5de208a5024a5a1f63ad4f2e456700c70ffb522d1ca3d571f524c"
+    }
+  ],
+  "notes": [
+    "Klemsan KLEA 220P and POWYS 3121 / 3122, from Table 4-1 and 4-3 of the Turkish user manual (Tablo 4-1, Okunabilir ve Yazılabilir Veriler). The register table is the one of the KLEA 110P family with five more device settings (menu navigation, menu display time, start page, backlight option and backlight time at 582 to 590); parameter names are translated from the Turkish.",
+    "Read with function 03, write with 10. Floats are 32-bit IEEE 754 over two registers and the integers are 32-bit over two registers; the manual gives no word order and the most significant register first is assumed, as in the other Klemsan manuals.",
+    "Values carry no units in the table: voltages in V, currents in A and frequency in Hz are given by name, powers have no unit because the manual gives none, and energy and counter registers are integers in kWh / kvarh. Reserved registers are left out.",
+    "Password: when password protection is on, the password must be written to 'Settings protection' (652) before changes; to change energy counters, write 2222 to 'Enable counter change' (5000); to use the relay control, write 1111 to 'Enable relay control' (4000). To store changes, write 1 to 'Save changes' (2000). The alarm flags (426) are a bit field described in the manual (Tablo 4-2) and not mapped here.",
+    "Factory serial settings: 38400 baud, slave ID 1, no parity; the stop bits are not given.",
+    "Rebuilt from the document in sources; revisions before 3 came from a third-party list. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 38400,
+  "parity": "N",
+  "address_base": 0,
   "byte_order": "big",
   "word_order": "big",
-  "address_base": 0,
-  "x_status": "unofficial",
-  "x_origin": "modbus-database",
+  "source": "Klemsan, Energy Analyzer 3121-3122 / KLEA 220P user manual (Turkish; section 4, RS485 communication)",
+  "revision": 3,
+  "revised": "2026-12-09",
   "registers": [
-    {"name": "Phase 1 2 voltage (l l)", "area": "holding", "address": 2, "type": "float32", "access": "R"},
-    {"name": "Phase 1 current", "area": "holding", "address": 4, "type": "float32", "access": "R"},
-    {"name": "Phase 1 cos", "area": "holding", "address": 6, "type": "float32", "access": "R"},
-    {"name": "Phase 1 power factor", "area": "holding", "address": 8, "type": "float32", "access": "R"},
-    {"name": "Phase 1 active power", "area": "holding", "address": 10, "type": "float32", "access": "R"},
-    {"name": "Phase 1 reactive power", "area": "holding", "address": 12, "type": "float32", "access": "R"},
-    {"name": "Phase 1 apparent power", "area": "holding", "address": 14, "type": "float32", "access": "R"},
-    {"name": "Phase 1 thdv", "area": "holding", "address": 16, "type": "float32", "access": "R"},
-    {"name": "Phase 1 thdi", "area": "holding", "address": 18, "type": "float32", "access": "R"},
-    {"name": "Phase 2 voltage (l n)", "area": "holding", "address": 20, "type": "float32", "access": "R"},
-    {"name": "Phase 2 3 voltage (l l)", "area": "holding", "address": 22, "type": "float32", "access": "R"},
-    {"name": "Phase 2 current", "area": "holding", "address": 24, "type": "float32", "access": "R"},
-    {"name": "Phase 2 cos", "area": "holding", "address": 26, "type": "float32", "access": "R"},
-    {"name": "Phase 2 power factor", "area": "holding", "address": 28, "type": "float32", "access": "R"},
-    {"name": "Phase 2 active power", "area": "holding", "address": 30, "type": "float32", "access": "R"},
-    {"name": "Phase 2 reactive power", "area": "holding", "address": 32, "type": "float32", "access": "R"},
-    {"name": "Phase 2 apparent power", "area": "holding", "address": 34, "type": "float32", "access": "R"},
-    {"name": "Phase 2 thdv", "area": "holding", "address": 36, "type": "float32", "access": "R"},
-    {"name": "Phase 2 thdi", "area": "holding", "address": 38, "type": "float32", "access": "R"},
-    {"name": "Phase 3 voltage (l n)", "area": "holding", "address": 40, "type": "float32", "access": "R"},
-    {"name": "Phase 3 1 voltage (l l)", "area": "holding", "address": 42, "type": "float32", "access": "R"},
-    {"name": "Phase 3 current", "area": "holding", "address": 44, "type": "float32", "access": "R"},
-    {"name": "Phase 3 cos", "area": "holding", "address": 46, "type": "float32", "access": "R"},
-    {"name": "Phase 3 power factor", "area": "holding", "address": 48, "type": "float32", "access": "R"},
-    {"name": "Phase 3 active power", "area": "holding", "address": 50, "type": "float32", "access": "R"},
-    {"name": "Phase 3 reactive power", "area": "holding", "address": 52, "type": "float32", "access": "R"},
-    {"name": "Phase 3 apparent power", "area": "holding", "address": 54, "type": "float32", "access": "R"},
-    {"name": "Phase 3 thdv", "area": "holding", "address": 56, "type": "float32", "access": "R"},
-    {"name": "Phase 3 thdi", "area": "holding", "address": 58, "type": "float32", "access": "R"},
-    {"name": "Average voltage (l n)", "area": "holding", "address": 60, "type": "float32", "access": "R"},
-    {"name": "Average voltage (l l)", "area": "holding", "address": 62, "type": "float32", "access": "R"},
-    {"name": "Total current", "area": "holding", "address": 64, "type": "float32", "access": "R"},
-    {"name": "System power factor", "area": "holding", "address": 66, "type": "float32", "access": "R"},
-    {"name": "Total active power", "area": "holding", "address": 68, "type": "float32", "access": "R"},
-    {"name": "Total reactive power", "area": "holding", "address": 70, "type": "float32", "access": "R"},
-    {"name": "Total apparent power", "area": "holding", "address": 72, "type": "float32", "access": "R"},
-    {"name": "System frequency", "area": "holding", "address": 74, "type": "float32", "access": "R"},
-    {"name": "Neutral current", "area": "holding", "address": 76, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 1", "area": "holding", "address": 78, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 3", "area": "holding", "address": 80, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 5", "area": "holding", "address": 82, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 7", "area": "holding", "address": 84, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 9", "area": "holding", "address": 86, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 11", "area": "holding", "address": 88, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 13", "area": "holding", "address": 90, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 15", "area": "holding", "address": 92, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 17", "area": "holding", "address": 94, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 19", "area": "holding", "address": 96, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 21", "area": "holding", "address": 98, "type": "float32", "access": "R"},
-    {"name": "Phase 1 voltage harmonics 23", "area": "holding", "address": 100, "type": "float32", "access": "R"}
+    {
+      "name": "Phase 1 Voltage (L-N)",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 0,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1-2 Voltage (L-L)",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 2,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 4,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Cosφ",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 6,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Power Factor",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 8,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Active Power",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 10,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Reactive Power",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 12,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Apparent Power",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 14,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 THDV",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 16,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 THDI",
+      "group": "Phase-1 Basic Measurements",
+      "area": "holding",
+      "address": 18,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage (L-N)",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 20,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2-3 Voltage (L-L)",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 22,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 24,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Cosφ",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 26,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Power Factor",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 28,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Active Power",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 30,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Reactive Power",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 32,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Apparent Power",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 34,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 THDV",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 36,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 THDI",
+      "group": "Phase-2 Basic Measurements",
+      "area": "holding",
+      "address": 38,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage (L-N)",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 40,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3-1 Voltage (L-L)",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 42,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 44,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Cosφ",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 46,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Power Factor",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 48,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Active Power",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 50,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Reactive Power",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 52,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Apparent Power",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 54,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 THDV",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 56,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 THDI",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 58,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Average Voltage (L-N)",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 60,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Average Voltage (L-L)",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 62,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Total Current",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 64,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "System Power Factor",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 66,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Total Active Power",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 68,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Total Reactive Power",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 70,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Total Apparent Power",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 72,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "System Frequency",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 74,
+      "type": "float32",
+      "unit": "Hz",
+      "access": "R"
+    },
+    {
+      "name": "Neutral Current",
+      "group": "Phase-3 Basic Measurements",
+      "area": "holding",
+      "address": 76,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 1",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 78,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 3",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 80,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 5",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 82,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 7",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 84,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 9",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 86,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 11",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 88,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 13",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 90,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 15",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 92,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 17",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 94,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 19",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 96,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 21",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 98,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 23",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 100,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 25",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 102,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 27",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 104,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 29",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 106,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Voltage Harmonics 31",
+      "group": "Phase-1 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 108,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 1",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 110,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 3",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 112,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 5",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 114,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 7",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 116,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 9",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 118,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 11",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 120,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 13",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 122,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 15",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 124,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 17",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 126,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 19",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 128,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 21",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 130,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 23",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 132,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 25",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 134,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 27",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 136,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 29",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 138,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Harmonics 31",
+      "group": "Phase-1 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 140,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 1",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 142,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 3",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 144,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 5",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 146,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 7",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 148,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 9",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 150,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 11",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 152,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 13",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 154,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 15",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 156,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 17",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 158,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 19",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 160,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 21",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 162,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 23",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 164,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 25",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 166,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 27",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 168,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 29",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 170,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Voltage Harmonics 31",
+      "group": "Phase-2 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 172,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 1",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 174,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 3",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 176,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 5",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 178,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 7",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 180,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 9",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 182,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 11",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 184,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 13",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 186,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 15",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 188,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 17",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 190,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 19",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 192,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 21",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 194,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 23",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 196,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 25",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 198,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 27",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 200,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 29",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 202,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Harmonics 31",
+      "group": "Phase-2 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 204,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 1",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 206,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 3",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 208,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 5",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 210,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 7",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 212,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 9",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 214,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 11",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 216,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 13",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 218,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 15",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 220,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 17",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 222,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 19",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 224,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 21",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 226,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 23",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 228,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 25",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 230,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 27",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 232,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 29",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 234,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Voltage Harmonics 31",
+      "group": "Phase-3 Voltage Harmonic Measurements",
+      "area": "holding",
+      "address": 236,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 1",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 238,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 3",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 240,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 5",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 242,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 7",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 244,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 9",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 246,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 11",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 248,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 13",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 250,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 15",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 252,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 17",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 254,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 19",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 256,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 21",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 258,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 23",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 260,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 25",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 262,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 27",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 264,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 29",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 266,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Harmonics 31",
+      "group": "Phase-3 Current Harmonic Measurements",
+      "area": "holding",
+      "address": 268,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Voltage (L-N)",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 270,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1-2 Max. Voltage (L-L)",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 272,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Current",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 274,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Cosφ",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 276,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Power Factor",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 278,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Active Power",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 280,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Reactive Power",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 282,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. Apparent Power",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 284,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. THDV",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 286,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Max. THDI",
+      "group": "Phase-1 Maximum Measurements",
+      "area": "holding",
+      "address": 288,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Voltage (L-N)",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 290,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2-3 Max. Voltage (L-L)",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 292,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Current",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 294,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Cosφ",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 296,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Power Factor",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 298,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Active Power",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 300,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Reactive Power",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 302,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. Apparent Power",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 304,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. THDV",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 306,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Max. THDI",
+      "group": "Phase-2 Maximum Measurements",
+      "area": "holding",
+      "address": 308,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Voltage (L-N)",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 310,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3-1 Max. Voltage (L-L)",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 312,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Current",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 314,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Cosφ",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 316,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Power Factor",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 318,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Active Power",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 320,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Reactive Power",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 322,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. Apparent Power",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 324,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. THDV",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 326,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Max. THDI",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 328,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Max. Average Voltage (L-N)",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 330,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Max. Average Voltage (L-L)",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 332,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Max. Total Current",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 334,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Max. System Power Factor",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 336,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Max. Total Active Power",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 338,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Max. Total Reactive Power",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 340,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Max. Total Apparent Power",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 342,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Max. System Frequency",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 344,
+      "type": "float32",
+      "unit": "Hz",
+      "access": "R"
+    },
+    {
+      "name": "Max. Neutral Current",
+      "group": "Phase-3 Maximum Measurements",
+      "area": "holding",
+      "address": 346,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Voltage (L-N)",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 348,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1-2 Min. Voltage (L-L)",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 350,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Current",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 352,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Cosφ",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 354,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Power Factor",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 356,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Active Power",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 358,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Reactive Power",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 360,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. Apparent Power",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 362,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. THDV",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 364,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Min. THDI",
+      "group": "Phase-1 Minimum Measurements",
+      "area": "holding",
+      "address": 366,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Voltage (L-N)",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 368,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2-3 Min. Voltage (L-L)",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 370,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Current",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 372,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Cosφ",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 374,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Power Factor",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 376,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Active Power",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 378,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Reactive Power",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 380,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. Apparent Power",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 382,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. THDV",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 384,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Min. THDI",
+      "group": "Phase-2 Minimum Measurements",
+      "area": "holding",
+      "address": 386,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Voltage (L-N)",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 388,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3-1 Min. Voltage (L-L)",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 390,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Current",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 392,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Cosφ",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 394,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Power Factor",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 396,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Active Power",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 398,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Reactive Power",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 400,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. Apparent Power",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 402,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. THDV",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 404,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Min. THDI",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 406,
+      "type": "float32",
+      "unit": "%",
+      "access": "R"
+    },
+    {
+      "name": "Min. Average Voltage (L-N)",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 408,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Min. Average Voltage (L-L)",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 410,
+      "type": "float32",
+      "unit": "V",
+      "access": "R"
+    },
+    {
+      "name": "Min. Total Current",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 412,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Min. System Power Factor",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 414,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Min. Total Active Power",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 416,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Min. Total Reactive Power",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 418,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Min. Total Apparent Power",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 420,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Min. System Frequency",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 422,
+      "type": "float32",
+      "unit": "Hz",
+      "access": "R"
+    },
+    {
+      "name": "Min. Neutral Current",
+      "group": "Phase-3 Minimum Measurements",
+      "area": "holding",
+      "address": 424,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Alarm Flags",
+      "group": "Alarm Flags",
+      "area": "holding",
+      "address": 426,
+      "type": "int32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Current Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 428,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Current Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 430,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Current Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 432,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Total Current Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 434,
+      "type": "float32",
+      "unit": "A",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Active Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 436,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Active Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 438,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Active Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 440,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Total Active Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 442,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Reactive Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 444,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Reactive Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 446,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Reactive Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 448,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Total Reactive Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 450,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 1 Apparent Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 452,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 2 Apparent Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 454,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Phase 3 Apparent Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 456,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Total Apparent Power Demand",
+      "group": "Demand Measurements",
+      "area": "holding",
+      "address": 458,
+      "type": "float32",
+      "access": "R"
+    },
+    {
+      "name": "Digital Input 1 Counter",
+      "group": "Digital Input",
+      "area": "holding",
+      "address": 460,
+      "type": "uint32",
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 2 Counter",
+      "group": "Digital Input",
+      "area": "holding",
+      "address": 462,
+      "type": "uint32",
+      "access": "RW"
+    },
+    {
+      "name": "Run Hour Counter",
+      "group": "Digital Input",
+      "area": "holding",
+      "address": 464,
+      "type": "uint32",
+      "access": "RW"
+    },
+    {
+      "name": "On Hour Counter",
+      "group": "Digital Input",
+      "area": "holding",
+      "address": 466,
+      "type": "uint32",
+      "access": "R"
+    },
+    {
+      "name": "Power Interruptions Counter",
+      "group": "Digital Input",
+      "area": "holding",
+      "address": 468,
+      "type": "uint32",
+      "access": "R"
+    },
+    {
+      "name": "Import Active Energy T1 (Tariff 1)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 470,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T1 (Tariff 1)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 472,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T1 (Tariff 1)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 474,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T1 (Tariff 1)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 476,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T2 (Tariff 2)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 478,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T2 (Tariff 2)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 480,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T2 (Tariff 2)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 482,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T2 (Tariff 2)",
+      "group": "Energy Meters",
+      "area": "holding",
+      "address": 484,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T1-Phase1 (Tariff 1)",
+      "group": "Tariff 1 Phase1 Energy Values",
+      "area": "holding",
+      "address": 486,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T1-Phase1 (Tariff 1)",
+      "group": "Tariff 1 Phase1 Energy Values",
+      "area": "holding",
+      "address": 488,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T1-Phase1 (Tariff 1)",
+      "group": "Tariff 1 Phase1 Energy Values",
+      "area": "holding",
+      "address": 490,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T1-Phase1 (Tariff 1)",
+      "group": "Tariff 1 Phase1 Energy Values",
+      "area": "holding",
+      "address": 492,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T1-Phase2 (Tariff 1)",
+      "group": "Tariff 1 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 494,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T1-Phase2 (Tariff 1)",
+      "group": "Tariff 1 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 496,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T1-Phase2 (Tariff 1)",
+      "group": "Tariff 1 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 498,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T1-Phase2 (Tariff 1)",
+      "group": "Tariff 1 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 500,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T1-Phase3 (Tariff 1)",
+      "group": "Tariff 1 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 502,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T1-Phase3 (Tariff 1)",
+      "group": "Tariff 1 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 504,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T1-Phase3 (Tariff 1)",
+      "group": "Tariff 1 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 506,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T1-Phase3 (Tariff 1)",
+      "group": "Tariff 1 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 508,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T2-Phase1 (Tariff 2)",
+      "group": "Tariff 2 Phase 1 Energy Values",
+      "area": "holding",
+      "address": 510,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T2-Phase1 (Tariff 2)",
+      "group": "Tariff 2 Phase 1 Energy Values",
+      "area": "holding",
+      "address": 512,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T2-Phase1 (Tariff 2)",
+      "group": "Tariff 2 Phase 1 Energy Values",
+      "area": "holding",
+      "address": 514,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T2-Phase1 (Tariff 2)",
+      "group": "Tariff 2 Phase 1 Energy Values",
+      "area": "holding",
+      "address": 516,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T2-Phase2 (Tariff 2)",
+      "group": "Tariff 2 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 518,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T2-Phase2 (Tariff 2)",
+      "group": "Tariff 2 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 520,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T2-Phase2 (Tariff 2)",
+      "group": "Tariff 2 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 522,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T2-Phase2 (Tariff 2)",
+      "group": "Tariff 2 Phase 2 Energy Values",
+      "area": "holding",
+      "address": 524,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Active Energy T2-Phase3 (Tariff 2)",
+      "group": "Tariff 2 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 526,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Active Energy T2-Phase3 (Tariff 2)",
+      "group": "Tariff 2 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 528,
+      "type": "uint32",
+      "unit": "kWh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Import Reactive Energy T2-Phase3 (Tariff 2)",
+      "group": "Tariff 2 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 530,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Export Reactive Energy T2-Phase3 (Tariff 2)",
+      "group": "Tariff 2 Phase 3 Energy Values",
+      "area": "holding",
+      "address": 532,
+      "type": "uint32",
+      "unit": "kvarh",
+      "description": "kWh / kvarh by default; Wh / varh when 1 is written to address 900 (CT and VT ratios not included).",
+      "access": "RW"
+    },
+    {
+      "name": "Current Transfer Rate (CTR)",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 534,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage Transfer Rate (VTR)",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 536,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Connection Type",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 538,
+      "type": "int32",
+      "enum": {
+        "0": "3P4W",
+        "1": "3P3W"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Relay 1 Function",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 540,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "Low",
+        "2": "High"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Relay 2 Function",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 542,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "Low",
+        "2": "High"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Demand Time",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 544,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Password Enable",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 546,
+      "type": "int32",
+      "enum": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Password Activation Time",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 548,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Password Value",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 550,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Baud Rate",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 552,
+      "type": "int32",
+      "enum": {
+        "0": "1200 baud",
+        "1": "2400 baud",
+        "2": "4800 baud",
+        "3": "9600 baud",
+        "4": "19200 baud",
+        "5": "38400 baud",
+        "6": "57600 baud"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Slave ID",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 554,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Parity Control",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 556,
+      "type": "int32",
+      "enum": {
+        "0": "None",
+        "1": "Even",
+        "2": "Odd"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 1 Type",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 558,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "Tariff 2",
+        "2": "Counter",
+        "3": "Run hour"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 1 Delay Time",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 560,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 1 Edge",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 562,
+      "type": "int32",
+      "enum": {
+        "0": "Rising",
+        "1": "Falling",
+        "2": "Both"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 2 Type",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 564,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "Tariff 2",
+        "2": "Counter",
+        "3": "Run hour"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 2 Delay Time",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 566,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Digital Input 2 Edge",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 568,
+      "type": "int32",
+      "enum": {
+        "0": "Rising",
+        "1": "Falling",
+        "2": "Both"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Pulse Output 1 Parameter",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 570,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "IMP ACT1",
+        "2": "EXP ACT1",
+        "3": "IMP REA1",
+        "4": "EXP REA1",
+        "5": "IMP ACT2",
+        "6": "EXP ACT2",
+        "7": "IMP REA2",
+        "8": "EXP REA2",
+        "9": "Digital input 1",
+        "10": "Digital input 2"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Pulse Output 1 Duration",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 572,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Pulse Output 1 Rate",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 574,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Pulse Output 2 Parameter",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 576,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "IMP ACT1",
+        "2": "EXP ACT1",
+        "3": "IMP REA1",
+        "4": "EXP REA1",
+        "5": "IMP ACT2",
+        "6": "EXP ACT2",
+        "7": "IMP REA2",
+        "8": "EXP REA2",
+        "9": "Digital input 1",
+        "10": "Digital input 2"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Pulse Output 2 Duration",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 578,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Pulse Output 2 Rate",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 580,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Menu navigation",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 582,
+      "type": "int32",
+      "enum": {
+        "0": "Off",
+        "1": "On"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Menu display time",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 584,
+      "type": "int32",
+      "unit": "s",
+      "write_min": 1,
+      "write_max": 60,
+      "access": "RW"
+    },
+    {
+      "name": "Start page",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 586,
+      "type": "int32",
+      "enum": {
+        "0": "Voltage (L-N)",
+        "1": "Voltage (L-L)",
+        "2": "Current",
+        "3": "Neutral current",
+        "4": "Cos",
+        "5": "Power factor",
+        "6": "Active power",
+        "7": "Reactive power",
+        "8": "Apparent power",
+        "9": "Sum P-Q-S",
+        "10": "Frequency",
+        "11": "THD V",
+        "12": "THD I",
+        "13": "Energy"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Backlight option",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 588,
+      "type": "int32",
+      "enum": {
+        "0": "Timed",
+        "1": "On",
+        "2": "Off"
+      },
+      "access": "RW"
+    },
+    {
+      "name": "Backlight on time",
+      "group": "Device Settings",
+      "area": "holding",
+      "address": 590,
+      "type": "int32",
+      "unit": "s",
+      "write_min": 10,
+      "write_max": 600,
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-N) Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 592,
+      "type": "float32",
+      "unit": "V",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-N) Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 594,
+      "type": "float32",
+      "unit": "V",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-N) Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 596,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-N) Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 598,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-L) Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 600,
+      "type": "float32",
+      "unit": "V",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-L) Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 602,
+      "type": "float32",
+      "unit": "V",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-L) Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 604,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Voltage (L-L) Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 606,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Current Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 608,
+      "type": "float32",
+      "unit": "A",
+      "access": "RW"
+    },
+    {
+      "name": "Current Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 610,
+      "type": "float32",
+      "unit": "A",
+      "access": "RW"
+    },
+    {
+      "name": "Current Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 612,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Current Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 614,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Neutral Current Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 616,
+      "type": "float32",
+      "unit": "A",
+      "access": "RW"
+    },
+    {
+      "name": "Neutral Current Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 618,
+      "type": "float32",
+      "unit": "A",
+      "access": "RW"
+    },
+    {
+      "name": "Neutral Current Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 620,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Neutral Current Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 622,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Cosφ Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 624,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Cosφ Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 626,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Cosφ Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 628,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Cosφ Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 630,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Power Factor Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 632,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Power Factor Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 634,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Power Factor Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 636,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Power Factor Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 638,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Frequency Alarm High Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 640,
+      "type": "float32",
+      "unit": "Hz",
+      "access": "RW"
+    },
+    {
+      "name": "Frequency Alarm Low Limit",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 642,
+      "type": "float32",
+      "unit": "Hz",
+      "access": "RW"
+    },
+    {
+      "name": "Frequency Alarm Hysteresis",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 644,
+      "type": "float32",
+      "access": "RW"
+    },
+    {
+      "name": "Frequency Alarm Delay Time",
+      "group": "Alarm Settings",
+      "area": "holding",
+      "address": 646,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Device Firmware Version",
+      "group": "Device Model",
+      "area": "holding",
+      "address": 648,
+      "type": "float32",
+      "description": "Firmware version.",
+      "access": "R"
+    },
+    {
+      "name": "Device Model",
+      "group": "Device Model",
+      "area": "holding",
+      "address": 650,
+      "type": "int32",
+      "access": "R"
+    },
+    {
+      "name": "Setting Protection",
+      "group": "Device Model",
+      "area": "holding",
+      "address": 652,
+      "type": "int32",
+      "access": "RW"
+    },
+    {
+      "name": "Reset Energy Values",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1000,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Reset Counter Values",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1002,
+      "type": "uint32",
+      "access": "W"
+    },
+    {
+      "name": "Reset Max. Values",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1004,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Reset Min. Values",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1006,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Reset Demand Values",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1008,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Reset Settings",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1010,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Reset Alarm Limits",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1012,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Reset the Device to Factory Settings",
+      "group": "Reset Commands",
+      "area": "holding",
+      "address": 1014,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Save Changes",
+      "group": "Save The Changes",
+      "area": "holding",
+      "address": 2000,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Enable Relay Control",
+      "group": "Manual Output Relay Control",
+      "area": "holding",
+      "address": 4000,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Relay 1 Control",
+      "group": "Manual Output Relay Control",
+      "area": "holding",
+      "address": 4002,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Relay 2 Control",
+      "group": "Manual Output Relay Control",
+      "area": "holding",
+      "address": 4004,
+      "type": "int32",
+      "access": "W"
+    },
+    {
+      "name": "Enable counter change",
+      "group": "Manual Output Relay Control",
+      "area": "holding",
+      "address": 5000,
+      "type": "uint32",
+      "access": "W"
+    }
   ]
 }
