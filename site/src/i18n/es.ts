@@ -147,6 +147,7 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "list.protocol": "Protocolo",
   "list.protocolTitle": "Según consta en el mapa",
   "list.registers": "Registros",
+  "list.alsoIn": "Este mapa también está escrito en {list}",
 
   // ── home
   "site.tagline": "El registro abierto de mapas de dispositivos Modbus",
@@ -311,6 +312,12 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "d.suggest": "Sugerir una corrección",
   "d.suggestTitle": "Edita el archivo en GitHub y abre una pull request",
   "d.report": "Informar de un problema",
+  "d.langLabel": "Idioma del mapa",
+  "d.langHint": "El mismo mapa, escrito en otro idioma",
+  "d.langSwitchTitle": "Abrir el mapa escrito en {language}",
+  "d.langHere": "{language} (esta página)",
+  "d.langNotice": "Este mapa está escrito en {language}: los nombres, los grupos y las descripciones de los registros están en ese idioma. Las direcciones, los tipos y las escalas son los mismos que en el mapa en inglés.",
+  "d.langOriginal": "Ver el mapa en inglés",
   "d.communication": "Comunicación",
   "d.protocol": "Protocolo",
   "d.default": "por defecto",

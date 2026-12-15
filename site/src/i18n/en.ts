@@ -145,6 +145,7 @@ export const en = {
   "list.protocol": "Protocol",
   "list.protocolTitle": "As stated in the map",
   "list.registers": "Registers",
+  "list.alsoIn": "This map is also written in {list}",
 
   // ── home
   "site.tagline": "The open registry for Modbus device maps",
@@ -309,6 +310,12 @@ export const en = {
   "d.suggest": "Suggest a correction",
   "d.suggestTitle": "Edit the file on GitHub and open a pull request",
   "d.report": "Report a problem",
+  "d.langLabel": "Map language",
+  "d.langHint": "The same map, written in another language",
+  "d.langSwitchTitle": "Open the map written in {language}",
+  "d.langHere": "{language} (this page)",
+  "d.langNotice": "This map is written in {language}: register names, groups and descriptions are in that language. Addresses, types and scales are the same as in the English map.",
+  "d.langOriginal": "View the English map",
   "d.communication": "Communication",
   "d.protocol": "Protocol",
   "d.default": "default",

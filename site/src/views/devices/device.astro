@@ -23,10 +23,12 @@ const links = deviceLinks(d);
 const fileName = d.path.split("/").pop()!;
 const fileUrl = href(`/${d.path}`);
 const said = (k: string) => info.stated.includes(k);
+const mapLanguage = d.language ? d.variants.find((v) => v.tag === d.language)?.name : undefined;
+const original = d.variants.find((v) => v.tag === "en");
 const stem = fileName.replace(/\.mbmap\.json$/, "");
 const exportsList = EXPORTS.map((f) => ({ ...f, url: href(`/${exportPath(d.path, f.ext)}`), blurb: t(f.ext === ".csv" ? "d.csvDesc" : "d.haDesc"), file: `${stem}${f.ext}` }));
 const otherModels = others(d);
-const maker = registry().manufacturers.find((m) => m.devices.includes(d) || m.devices.some((x) => x.path === d.path));
+const maker = registry().manufacturers.find((m) => m.slug === d.vendorSlug);
 const related = (maker?.devices ?? []).filter((x) => x.path !== d.path).slice(0, 12);
 const relatedMore = (maker?.devices.length ?? 1) - 1 - related.length;
 const areas = AREAS.filter((a) => d.areaCounts[a]);
@@ -55,7 +57,7 @@ const jsonLd = [
     ...(info.revision ? { version: String(info.revision) } : {}),
     ...(info.revised ? { dateModified: info.revised } : {}),
     ...(d.added ? { datePublished: d.added } : {}),
-    inLanguage: LOCALE_TAG[locale],
+    inLanguage: d.language ?? LOCALE_TAG[locale],
     creator: { "@type": "Person", name: "Afonso Nóbrega", url: "https://nobrega.me" },
     publisher: { "@type": "Organization", name: `${SITE_NAME} Registry`, url: Astro.site?.href },
     variableMeasured: info.registers.slice(0, 30).map((r) => ({ "@type": "PropertyValue", name: r.name, ...(r.unit ? { unitText: r.unit } : {}) })),
@@ -129,7 +131,7 @@ for (const r of info.registers) accessCounts[r.access]++;
           {otherModels.length > 0 && <p class="faint covers">{t("d.alsoCovers", { list: otherModels.join(", ") })}</p>}
         </div>
       </div>
-      {info.description && <p class="dev-desc">{info.description}</p>}
+      {info.description && <p class="dev-desc" lang={d.language}>{info.description}</p>}
       <ul class="chips" aria-label={t("d.summary")}>
         <li><StatusBadge status={d.status} /></li>
         <li><span class="mono">{num(d.registerCount)}</span> {t("d.registersChip")}</li>
@@ -137,6 +139,35 @@ for (const r of info.registers) accessCounts[r.access]++;
         {info.revision && <li>{t("d.revision")} <span class="mono">{info.revision}</span>{info.revised && <span class="faint"> · {info.revised}</span>}</li>}
         {hasIdentity && <li title={t("d.identityTitle")}>{t("d.identityChip", { list: identityRoles.map(roleLabel).join(", ").toLowerCase() })}</li>}
       </ul>
+      {
+        d.variants.length > 1 && (
+          <nav class="langswitch" aria-label={t("d.langLabel")}>
+            <span class="langswitch-label" title={t("d.langHint")}><Icon name="globe" size={15} /> {t("d.langLabel")}</span>
+            <ul>
+              {d.variants.map((v) => (
+                <li>
+                  {v.path === d.path ? (
+                    <span class="lang current" aria-current="page" lang={v.tag} title={t("d.langHere", { language: v.name })}>{v.name}</span>
+                  ) : (
+                    <a class="lang" href={localizeUrl(v.url, locale)} hreflang={v.tag} lang={v.tag} title={t("d.langSwitchTitle", { language: v.name })}>{v.name}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      {
+        mapLanguage && original && (
+          <div class="note lang-note">
+            <Icon name="globe" size={15} />
+            <p>
+              {t("d.langNotice", { language: mapLanguage })}
+              <a href={localizeUrl(original.url, locale)} hreflang="en" lang="en">{t("d.langOriginal")}</a>
+            </p>
+          </div>
+        )
+      }
       <div class={`note ${d.status ?? "unofficial"}`}>
         <Icon name={d.status === "verified" ? "verified" : "warning"} size={15} />
         <p>
@@ -372,7 +403,7 @@ for (const r of info.registers) accessCounts[r.access]++;
             <thead>
               <tr>{REGISTER_COLUMNS.map(([cls, key]) => <th scope="col" class={`c-${cls}`}>{t(key)}</th>)}</tr>
             </thead>
-            <tbody id="reg-body" set:html={firstRows} />
+            <tbody id="reg-body" lang={d.language} set:html={firstRows} />
           </table>
         </div>
         <div class="empty" id="reg-empty" hidden>

@@ -25,6 +25,8 @@ export interface DeviceEntry {
   a?: string;
   /** manufacturer icon URL */
   i?: string;
+  /** languages the map is also written in ("es", "pt-br"), besides English */
+  l?: string[];
 }
 
 export interface Hit {

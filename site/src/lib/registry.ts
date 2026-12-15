@@ -11,13 +11,14 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type MapInfo, type Register, parseMap } from "./normalize.ts";
 import { type Area, type Status, AREAS, STATUSES, fold, mapStatus } from "./mbmap.ts";
 import type { DeviceEntry } from "../scripts/search-core.ts";
 import { href } from "./base.ts";
+import { LANG_PREFIX, languageName } from "./languages.ts";
 
 export const REPO = "nobrega8/mbmap-library";
 export const REPO_URL = `https://github.com/${REPO}`;
@@ -42,6 +43,18 @@ export interface Device {
   registerCount: number;
   areaCounts: Partial<Record<Area, number>>;
   groups: string[];
+  /** The language this map is written in, when it is a translation (maps/<vendor>/es-<model>.mbmap.json) */
+  language?: string;
+  /** Every language this map exists in, English first, when there is more than one */
+  variants: Variant[];
+}
+
+/** One language a map is available in. */
+export interface Variant {
+  tag: string;
+  name: string;
+  url: string;
+  path: string;
 }
 
 export interface Manufacturer {
@@ -56,6 +69,8 @@ export interface Manufacturer {
 
 export interface Registry {
   devices: Device[];
+  /** Maps written in another language than the English map next to them: they have a page and a download, but are not counted or listed */
+  translations: Device[];
   manufacturers: Manufacturer[];
   statusCounts: Record<Status, number>;
   registerCount: number;
@@ -188,50 +203,100 @@ function load(): Registry {
   const [commit, commitDate] = commitInfo(dir);
   const devices: Device[] = [];
 
-  for (const entry of readIndex(dir, warnings)) {
-    const file = resolve(dir, entry.path);
-    if (!file.startsWith(resolve(dir, "maps") + sep)) continue;
+  /** Reads one map file into a Device, or null (with a warning) when it cannot be used. */
+  const read = (path: string, status?: unknown, listedSha?: string): Device | null => {
+    const file = resolve(dir, path);
+    if (!file.startsWith(resolve(dir, "maps") + sep)) return null;
     let bytes: Buffer;
     try {
       bytes = readFileSync(file);
     } catch {
-      warnings.push(`${entry.path}: listed in index.json but the file is missing`);
-      continue;
+      warnings.push(`${path}: listed in index.json but the file is missing`);
+      return null;
     }
     const sha256 = createHash("sha256").update(bytes).digest("hex");
-    if (entry.sha256 && entry.sha256 !== sha256) {
-      warnings.push(`${entry.path}: sha256 differs from index.json (index not rebuilt?)`);
+    if (listedSha && listedSha !== sha256) {
+      warnings.push(`${path}: sha256 differs from index.json (index not rebuilt?)`);
     }
     let info: MapInfo;
     try {
       info = parseMap(bytes.toString("utf8"));
     } catch (e) {
-      warnings.push(`${entry.path}: left out, ${(e as Error).message}`);
-      continue;
+      warnings.push(`${path}: left out, ${(e as Error).message}`);
+      return null;
     }
-    if (info.skipped) warnings.push(`${entry.path}: ${info.skipped} register(s) could not be read`);
+    if (info.skipped) warnings.push(`${path}: ${info.skipped} register(s) could not be read`);
 
-    const [, vendorSlug, modelSlug] = MAP_PATH.exec(entry.path)!;
+    const [, vendorSlug, modelSlug] = MAP_PATH.exec(path)!;
     const areaCounts: Partial<Record<Area, number>> = {};
     const groups = new Set<string>();
     for (const r of info.registers) {
       areaCounts[r.area] = (areaCounts[r.area] ?? 0) + 1;
       if (r.group) groups.add(r.group);
     }
-    devices.push({
-      path: entry.path,
+    return {
+      path,
       vendorSlug: vendorSlug!,
       modelSlug: modelSlug!,
       url: href(`/devices/${vendorSlug}/${modelSlug}`),
       sha256,
       size: bytes.length,
-      added: dates.get(entry.path) ?? null,
+      added: dates.get(path) ?? null,
       info,
-      status: info.status ?? mapStatus((entry as { status?: unknown }).status),
+      status: info.status ?? mapStatus(status),
       registerCount: info.registers.length,
       areaCounts,
       groups: [...groups],
-    });
+      variants: [],
+    };
+  };
+
+  for (const entry of readIndex(dir, warnings)) {
+    const d = read(entry.path, (entry as { status?: unknown }).status, entry.sha256);
+    if (d) devices.push(d);
+  }
+
+  // Translations: maps/<vendor>/<tag>-<model>.mbmap.json next to maps/<vendor>/<model>.mbmap.json,
+  // the tag being "es" or, when the dialect matters, "pt-br" (CONTRIBUTING.md)
+  const translations: Device[] = [];
+  const translationsOf = new Map<Device, Device[]>();
+  const bySlug = new Map(devices.map((d) => [`${d.vendorSlug}/${d.modelSlug}`, d]));
+  for (const vendorSlug of new Set(devices.map((d) => d.vendorSlug))) {
+    let files: string[] = [];
+    try {
+      files = readdirSync(join(dir, "maps", vendorSlug)).sort();
+    } catch {
+      continue;
+    }
+    for (const f of files) {
+      if (!f.endsWith(".mbmap.json")) continue;
+      const stem = f.slice(0, -".mbmap.json".length);
+      if (bySlug.has(`${vendorSlug}/${stem}`)) continue; // a map of its own, listed in the index
+      let found: { tag: string; base: Device } | null = null;
+      for (const re of [/^([a-z]{2,3}-[a-z]{2})-(.+)$/, LANG_PREFIX]) {
+        const m = re.exec(stem);
+        const base = m && bySlug.get(`${vendorSlug}/${m[2]}`);
+        if (m && base) {
+          found = { tag: m[1]!, base };
+          break;
+        }
+      }
+      if (!found) continue;
+      const t = read(`maps/${vendorSlug}/${f}`);
+      if (!t) continue;
+      t.language = found.tag;
+      t.added = null;
+      translations.push(t);
+      translationsOf.set(found.base, [...(translationsOf.get(found.base) ?? []), t]);
+    }
+  }
+  for (const [d, list] of translationsOf) {
+    const all: Variant[] = [
+      { tag: "en", name: languageName("en"), url: d.url, path: d.path },
+      ...list.map((t) => ({ tag: t.language!, name: languageName(t.language!), url: t.url, path: t.path })),
+    ];
+    d.variants = all;
+    for (const t of list) t.variants = all;
   }
 
   if (!devices.length) throw new Error("no maps could be read: refusing to build an empty registry");
@@ -268,6 +333,7 @@ function load(): Registry {
 
   return {
     devices,
+    translations,
     manufacturers: [...vendors.values()],
     statusCounts,
     registerCount,
@@ -303,8 +369,14 @@ export function libraryFile(name: string): string | null {
   }
 }
 
+/** Every map that has its own page: the listed ones and the translations. */
+export function pageDevices(): Device[] {
+  const r = registry();
+  return [...r.devices, ...r.translations];
+}
+
 export function findDevice(vendorSlug: string, modelSlug: string): Device | undefined {
-  return registry().devices.find((d) => d.vendorSlug === vendorSlug && d.modelSlug === modelSlug);
+  return pageDevices().find((d) => d.vendorSlug === vendorSlug && d.modelSlug === modelSlug);
 }
 
 /** Status counts in a fixed order, for the status bar and legends. */
@@ -335,6 +407,8 @@ export function deviceEntry(d: Device, icons?: Map<string, { file: string }>): D
   // Only what the map states: a missing protocol is a default, not a fact
   if (d.info.stated.includes("protocol")) e.p = d.info.protocol;
   if (d.added) e.a = d.added;
+  const written = d.variants.filter((v) => v.tag !== "en").map((v) => v.tag);
+  if (written.length) e.l = written;
   const icon = icons?.get(d.vendorSlug);
   if (icon) e.i = href(`/icons/${icon.file}`);
   return e;
