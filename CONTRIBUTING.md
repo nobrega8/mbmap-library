@@ -22,6 +22,16 @@ Thanks for sharing a map. A good map saves the next person an afternoon with a P
 
 7. Open a pull request. In the description, say whether you tested the map on a real device, and with which firmware.
 
+## Maps in other languages
+
+A map may be written in the language of the manual it comes from (Spanish, Portuguese, German and so on), next to the English one or on its own. The folder is the same vendor folder, and the file name follows the same slug as the English map, prefixed with the language tag and a `-`:
+
+- the tag is the lowercase ISO 639-1 code (`es`, `pt`, `de`), followed by `-` and the lowercase ISO 3166-1 region only when the dialect matters, for example `pt-pt` for European Portuguese and `pt-br` for Brazilian Portuguese;
+- `maps/sultech/st9250r.mbmap.json` (English) and `maps/sultech/pt-br-st9250r.mbmap.json` (Brazilian Portuguese);
+- the English map has no prefix, and a map that exists in only one language and is not English still gets the prefix.
+
+Translate only the free text: `description`, `notes`, `comment`, and each register's `name`, `group` and `description`, plus enum labels. Keep everything that a tool reads the same as in the English map: `vendor`, `model`, `models`, addresses, types, scales, units, enum keys, `role` and `sources`. When you change the English map, change its translations too, so they keep the same `revision`. `tools/index/build_index.py` lists a translation in `index.json` only when there is no English map to stand for it.
+
 ## Changing a map
 
 - Increase `revision` by one, and set `revised` to today's date, when the change affects how a device is read or written: a register, a connection default, a table, a firmware range or a model. Fixing a description or a note does not need a new revision. CI checks this on every pull request (`python tools/revisions/check_revisions.py origin/main` runs the same check locally).

@@ -41,6 +41,7 @@ A complete example is in [examples/example-corp/em-100.mbmap.json](examples/exam
 
 - A map is one JSON object ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259)), encoded as UTF-8. Readers **MUST** accept and ignore a leading BOM. Writers **SHOULD NOT** write one.
 - The file name ends in `.mbmap.json`.
+- A map written in a language other than English has the language tag in front of the file name, in lowercase: ISO 639-1 plus, when the dialect matters, the ISO 3166-1 region (`pt-br-st9250r.mbmap.json` for the English `st9250r.mbmap.json`). Only free text is translated; every key and value a tool reads stays the same. See [CONTRIBUTING.md](CONTRIBUTING.md#maps-in-other-languages).
 - An object **MUST NOT** repeat a key. JSON parsers handle duplicate keys differently, so a file with one is invalid.
 - Strings are used as written: there is no trimming, and enumerated values are case-sensitive (`"holding"`, not `"Holding"`).
 - JSON `null` is not a valid value for any key; leave the key out instead.

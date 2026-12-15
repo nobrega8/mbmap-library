@@ -83,8 +83,18 @@ def entry_v1(path: Path) -> dict:
     }
 
 
+def is_translation(path: Path) -> bool:
+    """A map named <language tag>-<name> (es-, pt-br-) whose English map <name> is also in the folder."""
+    head, _, rest = path.name.removesuffix(".mbmap.json").partition("-")
+    if not (2 <= len(head) <= 3 and head.isalpha() and head.islower()) or not rest:
+        return False
+    region, _, rest2 = rest.partition("-")
+    names = [rest] + ([rest2] if len(region) == 2 and region.isalpha() and rest2 else [])
+    return any((path.parent / f"{n}.mbmap.json").exists() for n in names)
+
+
 def build() -> str:
-    maps = sorted((ROOT / "maps").glob("*/*.mbmap.json"))
+    maps = sorted(p for p in (ROOT / "maps").glob("*/*.mbmap.json") if not is_translation(p))
     legacy = sorted((ROOT / "maps").glob("*/*.mbmap"))
     entries = sorted(
         [entry(p) for p in maps] + [entry_v1(p) for p in legacy],

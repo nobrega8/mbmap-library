@@ -55,7 +55,7 @@ Los mapas de esta biblioteca indican en `x_status` hasta qué punto se puede con
 pie showData
     title Mapas por estado
     "Verificado" : 28
-    "Oficial" : 759
+    "Oficial" : 762
     "No oficial" : 53
 ```
 <!-- status-chart:end -->
