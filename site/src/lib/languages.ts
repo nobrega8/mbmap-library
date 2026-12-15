@@ -18,5 +18,14 @@ export function languageName(tag: string): string {
   }
 }
 
+/** The language named in another one, for running text: "inglés" in Spanish, "English" in English. */
+export function languageNameIn(tag: string, inTag: string): string {
+  try {
+    return new Intl.DisplayNames([inTag], { type: "language", languageDisplay: "dialect" }).of(bcp47(tag)) ?? tag;
+  } catch {
+    return tag.toUpperCase();
+  }
+}
+
 /** Short label for a list: "ES", "PT-BR". */
 export const languageCode = (tag: string) => tag.toUpperCase();

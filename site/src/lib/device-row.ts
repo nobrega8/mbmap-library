@@ -6,7 +6,7 @@ import { DEFAULT_LOCALE, LOCALE_TAG, type Locale } from "../i18n/locales.ts";
 import { translate } from "../i18n/index.ts";
 import { protocolName, statusLabel, statusShort } from "../i18n/labels.ts";
 import { icon } from "./icons.ts";
-import { languageCode, languageName } from "./languages.ts";
+import { languageCode, languageNameIn } from "./languages.ts";
 import { escapeHtml, highlight, type DeviceEntry } from "../scripts/search-core.ts";
 
 export function deviceRow(e: DeviceEntry, opts: { query?: string; line?: string; vendor?: boolean; locale?: Locale } = {}): string {
@@ -18,7 +18,7 @@ export function deviceRow(e: DeviceEntry, opts: { query?: string; line?: string;
     : `<span class="status faint">${translate(locale, "status.none")}</span>`;
   const others = e.ms?.length ? `<span class="also" title="${escapeHtml(e.ms.join(", "))}">${mark(e.ms.join(", "))}</span>` : "";
   const langs = e.l?.length
-    ? `<span class="langs" title="${escapeHtml(translate(locale, "list.alsoIn", { list: e.l.map(languageName).join(", ") }))}">${icon("globe", 12)}${e.l.map((l) => `<abbr>${languageCode(l)}</abbr>`).join("")}<span class="sr-only">${escapeHtml(translate(locale, "list.alsoIn", { list: e.l.map(languageName).join(", ") }))}</span></span>`
+    ? `<span class="langs" title="${escapeHtml(translate(locale, "list.alsoIn", { list: e.l.map((l) => languageNameIn(l, LOCALE_TAG[locale])).join(", ") }))}">${icon("globe", 12)}${e.l.map((l) => `<abbr>${languageCode(l)}</abbr>`).join("")}<span class="sr-only">${escapeHtml(translate(locale, "list.alsoIn", { list: e.l.map((l) => languageNameIn(l, LOCALE_TAG[locale])).join(", ") }))}</span></span>`
     : "";
   const match = opts.line ? `<span class="match">${translate(locale, "search.registerLine", { line: highlight(opts.line, q) })}</span>` : "";
   const vendor =

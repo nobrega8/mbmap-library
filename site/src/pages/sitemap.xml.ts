@@ -11,7 +11,7 @@ import { localizeUrl } from "../lib/base.ts";
 import { LOCALES, LOCALE_TAG, PROSE_LOCALES, type Locale } from "../i18n/locales.ts";
 
 export const GET: APIRoute = ({ site }) => {
-  const { devices, manufacturers, commitDate } = registry();
+  const { devices, translations, manufacturers, commitDate } = registry();
   const abs = (path: string) => new URL(path, site).href;
   /** A page in every language, with the alternate links; `only` limits the languages */
   const page = (at: (l: Locale) => string, lastmod?: string | null, only: readonly Locale[] = LOCALES) =>
@@ -31,6 +31,7 @@ export const GET: APIRoute = ({ site }) => {
     ...["/spec", "/compatibility", "/contribute", "/about", "/terms", "/privacy"].map((p) => route(p, null, PROSE_LOCALES)),
     ...manufacturers.map((m) => page((l) => localizeUrl(m.url, l))),
     ...devices.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised ?? d.added?.slice(0, 10))),
+    ...translations.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised)),
   ];
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
