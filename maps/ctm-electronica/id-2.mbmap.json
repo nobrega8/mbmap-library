@@ -1,0 +1,248 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "CTM Electrónica",
+  "model": "ID-2",
+  "models": [
+    "ID-2",
+    "ID-2EEM V1"
+  ],
+  "vendor_website": "ctmelectronica.ar",
+  "description": "2 digital input module (LoRa radio), Modbus RTU: input state, edge latches, 2 pulse counters, watchdog and address",
+  "revision": 1,
+  "revised": "2026-12-17",
+  "source": "CTM Electrónica, ID-2EEM V1 Manual del usuario (Modbus)",
+  "sources": [
+    {
+      "title": "ID-2EEM V1 Manual del usuario (Modbus)",
+      "url": "https://ctmelectronica.ar/wp-content/uploads/2023/08/Manual-ID2-Modbus.pdf",
+      "note": "Register, coil and function tables",
+      "accessed": "2026-12-17",
+      "sha256": "bcfa6e64b949e03a01c0b5e97bf5cabe4f6a68d585540789bee3411239a0d42c"
+    }
+  ],
+  "notes": [
+    "The manual is titled ID-2EEM V1 and the text calls the device ID-2; both names are listed under models.",
+    "The inputs are on bits 8 and 9 of the input registers, as printed in the manual's bit tables; the coil numbers shown there for them (9 and 10) differ from the coil table (17 and 18), which this map follows.",
+    "The text of the manual comes from the ID-8 manual: it mentions coils 9 to 16 and the ID-8; for this 2-input device only the coils 9, 10, 17 and 18 of the table exist.",
+    "The factory address is not stated clearly (the table shows 0, which is not a valid address); unit ID 1 is assumed.",
+    "Functions 1/2 (coils) and 3/4 (registers) are accepted, 0xxxx mirrors 1xxxx and 3xxxx mirrors 4xxxx; functions 5, 6, 15, 16 and 8 (diagnostics) also work.",
+    "Register numbers are those of the manual (40001 is the first holding register), counted from 1 (address_base 1).",
+    "Serial settings are configurable; the baudrate shown is the factory default.",
+    "Written from the manufacturer's manual (in Spanish); not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 1,
+  "x_status": "official",
+  "registers": [
+    {
+      "name": "Watchdog alarm enable",
+      "group": "Coils",
+      "area": "coil",
+      "address": 1,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 enables the watchdog alarm"
+    },
+    {
+      "name": "Watchdog alarm event",
+      "group": "Coils",
+      "area": "coil",
+      "address": 2,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 = no message within the watchdog time; write 0 to clear"
+    },
+    {
+      "name": "Power-up event",
+      "group": "Coils",
+      "area": "coil",
+      "address": 3,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 = the device was powered up since the flag was cleared"
+    },
+    {
+      "name": "Automatic counter reset #0",
+      "group": "Coils",
+      "area": "coil",
+      "address": 4,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 = the counter is cleared when read"
+    },
+    {
+      "name": "Automatic counter reset #1",
+      "group": "Coils",
+      "area": "coil",
+      "address": 5,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 = the counter is cleared when read"
+    },
+    {
+      "name": "Count enable #0",
+      "group": "Coils",
+      "area": "coil",
+      "address": 9,
+      "type": "bool",
+      "access": "R",
+      "description": "1 = count falling edges of the input"
+    },
+    {
+      "name": "Count enable #1",
+      "group": "Coils",
+      "area": "coil",
+      "address": 10,
+      "type": "bool",
+      "access": "R",
+      "description": "1 = count falling edges of the input"
+    },
+    {
+      "name": "Input #0",
+      "group": "Coils",
+      "area": "coil",
+      "address": 17,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 = input ON"
+    },
+    {
+      "name": "Input #1",
+      "group": "Coils",
+      "area": "coil",
+      "address": 18,
+      "type": "bool",
+      "access": "RW",
+      "description": "1 = input ON"
+    },
+    {
+      "name": "Sync",
+      "group": "Configuration",
+      "area": "holding",
+      "address": 1,
+      "type": "uint16",
+      "access": "W",
+      "description": "Write 16 to store the input state in the sync value register"
+    },
+    {
+      "name": "Firmware version (high)",
+      "group": "Identification",
+      "area": "holding",
+      "address": 2,
+      "type": "uint16",
+      "access": "R",
+      "role": "firmware",
+      "description": "Hexadecimal; factory value 12"
+    },
+    {
+      "name": "Firmware version (low)",
+      "group": "Identification",
+      "area": "holding",
+      "address": 3,
+      "type": "uint16",
+      "access": "R",
+      "role": "firmware",
+      "description": "Hexadecimal; factory value 34"
+    },
+    {
+      "name": "Device name",
+      "group": "Identification",
+      "area": "holding",
+      "address": 4,
+      "type": "string",
+      "length": 2,
+      "access": "RW",
+      "description": "4 ASCII characters, user-editable"
+    },
+    {
+      "name": "Address",
+      "group": "Configuration",
+      "area": "holding",
+      "address": 7,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Modbus address, 1 to 254 (255 is broadcast)"
+    },
+    {
+      "name": "Watchdog timer",
+      "group": "Configuration",
+      "area": "holding",
+      "address": 9,
+      "type": "uint16",
+      "unit": "0.1 s",
+      "access": "RW",
+      "description": "In 0.1 s steps; 100 = 10 s"
+    },
+    {
+      "name": "Coils (mirror)",
+      "group": "Inputs",
+      "area": "holding",
+      "address": 10,
+      "type": "uint16",
+      "access": "R",
+      "description": "Mirror of the coil table, one bit per coil (bit layout in the manual)"
+    },
+    {
+      "name": "Digital inputs",
+      "group": "Inputs",
+      "area": "holding",
+      "address": 11,
+      "type": "uint16",
+      "access": "R",
+      "description": "Bit 8 = input #0, bit 9 = input #1; 0 = input active, 1 = inactive"
+    },
+    {
+      "name": "Rising edge of inputs",
+      "group": "Inputs",
+      "area": "holding",
+      "address": 12,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Bit 8 = input #0, bit 9 = input #1; set on an OFF to ON edge, kept until cleared"
+    },
+    {
+      "name": "Falling edge of inputs",
+      "group": "Inputs",
+      "area": "holding",
+      "address": 13,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Bit 8 = input #0, bit 9 = input #1; set on an ON to OFF edge, kept until cleared"
+    },
+    {
+      "name": "Sync value",
+      "group": "Inputs",
+      "area": "holding",
+      "address": 14,
+      "type": "uint16",
+      "access": "R",
+      "description": "Input state stored when the Sync command (16 in register 1) was received"
+    },
+    {
+      "name": "Counter #0",
+      "group": "Counters",
+      "area": "holding",
+      "address": 15,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Falling edges seen by the input since power-up; 0 to 65535, cleared on read if auto reset is on"
+    },
+    {
+      "name": "Counter #1",
+      "group": "Counters",
+      "area": "holding",
+      "address": 16,
+      "type": "uint16",
+      "access": "RW",
+      "description": "Falling edges seen by the input since power-up; 0 to 65535, cleared on read if auto reset is on"
+    }
+  ]
+}
