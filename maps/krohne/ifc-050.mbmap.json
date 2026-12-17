@@ -1,0 +1,495 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "KROHNE",
+  "model": "IFC 050",
+  "models": [
+    "IFC 050"
+  ],
+  "vendor_website": "krohne.com",
+  "description": "Signal converter for electromagnetic flowmeters (OPTIFLUX), Modbus RS485 option: flow speed, volume and mass flow, counters, status, filter and counter parameters, calibration",
+  "revision": 1,
+  "revised": "2026-11-26",
+  "source": "KROHNE, IFC 050 Supplementary instructions, Description of Modbus interface (4002202601, R01, 09/2012), Portuguese edition",
+  "sources": [
+    {
+      "title": "IFC 050 Instruções suplementares: Descrição da interface Modbus",
+      "version": "4002202601 R01, 09/2012",
+      "url": "https://www.conaut.com.br/files/39/Conversores-de-Sinal/186/IFC-050-Modbus---Instrucoes-suplementares.pdf",
+      "note": "chapter 6, Modbus protocol; Conaut distributes the KROHNE document",
+      "accessed": "2026-11-26",
+      "sha256": "2a4af158c0bd3b74befb437237787b7b1861e8e884d31318ab24adbcf35d618c"
+    }
+  ],
+  "notes": [
+    "Modbus RTU on RS485. The manual gives 19200 bit/s and even parity as the defaults for the speed and parity; the slave address default is not given and 1 is assumed. One stop bit is assumed.",
+    "The listed addresses are protocol addresses and are sent as listed (input register 30006 is address 30006). Each block is also reachable without its leading digit (input registers 0 to 18, holding registers 0 to 3022) and the calibration result at 9000 instead of 20000.",
+    "Floats are IEEE 754, big endian by default; holding register 50004 switches the device to little endian.",
+    "The manual's status diagram and its status table number the bytes of the long status registers in opposite directions; the bit meanings are left to the manual's appendix I.",
+    "The manual lists the parity value for no parity as 3; the value is kept as written.",
+    "Written from the manufacturer's document; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "enums": {
+    "counter_function": {
+      "0": "off",
+      "1": "sum counter",
+      "2": "+ counter",
+      "3": "- counter"
+    },
+    "direction": {
+      "0": "normal direction",
+      "1": "reverse direction"
+    },
+    "pulse_filter": {
+      "0": "off",
+      "1": "on",
+      "2": "automatic"
+    },
+    "empty_pipe": {
+      "0": "off",
+      "1": "conductivity",
+      "2": "empty pipe (S)",
+      "3": "empty pipe (F)",
+      "4": "empty pipe (I)"
+    },
+    "baud": {
+      "1200": "1200",
+      "2400": "2400",
+      "3600": "3600",
+      "4800": "4800",
+      "9600": "9600",
+      "19200": "19200",
+      "38400": "38400",
+      "57600": "57600",
+      "115200": "115200"
+    },
+    "parity": {
+      "0": "even parity (default)",
+      "1": "odd parity",
+      "3": "no parity"
+    },
+    "endian": {
+      "1": "Big Endian",
+      "2": "Little Endian"
+    }
+  },
+  "registers": [
+    {
+      "name": "Cold start",
+      "group": "Controls",
+      "area": "coil",
+      "address": 1000,
+      "type": "bool",
+      "access": "W",
+      "description": "Write 1 to restart the converter (cold start)."
+    },
+    {
+      "name": "Warm start",
+      "group": "Controls",
+      "area": "coil",
+      "address": 1001,
+      "type": "bool",
+      "access": "W",
+      "description": "Write 1 for a warm start; activates new calibration values."
+    },
+    {
+      "name": "Error reset",
+      "group": "Controls",
+      "area": "coil",
+      "address": 1002,
+      "type": "bool",
+      "access": "W",
+      "description": "Write 1 to reset errors."
+    },
+    {
+      "name": "Zero calibration",
+      "group": "Controls",
+      "area": "coil",
+      "address": 2000,
+      "type": "bool",
+      "access": "RW",
+      "description": "Write 1 to start (C1.1.1); reads 1 while running, 0 when complete."
+    },
+    {
+      "name": "Electrode factor and conductivity calibration",
+      "group": "Controls",
+      "area": "coil",
+      "address": 2001,
+      "type": "bool",
+      "access": "RW",
+      "description": "Write 1 to start (C1.1.8); reads 1 while running, 0 when complete."
+    },
+    {
+      "name": "Counter 1 run",
+      "group": "Controls",
+      "area": "coil",
+      "address": 3000,
+      "type": "bool",
+      "access": "RW",
+      "description": "Write 1 to start, 0 to stop (C3.1.5, C3.1.6); reads 1 while running."
+    },
+    {
+      "name": "Counter 2 run",
+      "group": "Controls",
+      "area": "coil",
+      "address": 3001,
+      "type": "bool",
+      "access": "RW",
+      "description": "Write 1 to start, 0 to stop (C3.2.5, C3.2.6); reads 1 while running."
+    },
+    {
+      "name": "Counter 1 reset",
+      "group": "Controls",
+      "area": "coil",
+      "address": 3003,
+      "type": "bool",
+      "access": "RW",
+      "description": "Write 1 to reset the counter (C3.1.3); reads 0."
+    },
+    {
+      "name": "Counter 2 reset",
+      "group": "Controls",
+      "area": "coil",
+      "address": 3004,
+      "type": "bool",
+      "access": "RW",
+      "description": "Write 1 to reset the counter (C3.2.3); reads 0."
+    },
+    {
+      "name": "Flow speed",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30000,
+      "type": "float32",
+      "unit": "m/s",
+      "access": "R"
+    },
+    {
+      "name": "Volume flow",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30002,
+      "type": "float32",
+      "unit": "m³/s",
+      "access": "R"
+    },
+    {
+      "name": "Mass flow",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30004,
+      "type": "float32",
+      "unit": "kg/s",
+      "access": "R"
+    },
+    {
+      "name": "Operating time",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30006,
+      "type": "float32",
+      "unit": "s",
+      "access": "R"
+    },
+    {
+      "name": "Counter 1",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30008,
+      "type": "float64",
+      "access": "R",
+      "description": "m³ or kg, as configured."
+    },
+    {
+      "name": "Counter 2",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30012,
+      "type": "float64",
+      "access": "R",
+      "description": "m³ or kg, as configured."
+    },
+    {
+      "name": "Long status sensor",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30016,
+      "type": "uint32",
+      "access": "R",
+      "description": "Sensor status bits, see appendix I of the manual: fatal error, application error, out of specification, flow above range, negative flow, empty pipe (S, F, I), pipe not full, coil temperature out of limit, gain error."
+    },
+    {
+      "name": "Long status device",
+      "group": "Measurements",
+      "area": "input",
+      "address": 30018,
+      "type": "uint32",
+      "access": "R",
+      "description": "Device status bits, see appendix I of the manual: device error (cold start needed), application error, uncertain measurement, checks in progress."
+    },
+    {
+      "name": "Calibration result",
+      "group": "Calibration",
+      "area": "input",
+      "address": 20000,
+      "type": "float32",
+      "access": "R",
+      "description": "Result of the last calibration function: one or more floats, 2 registers each. Also at 9000. Read after the calibration coil returns to 0."
+    },
+    {
+      "name": "Counter 1 function",
+      "group": "Counter parameters",
+      "area": "holding",
+      "address": 40000,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "counter_function",
+      "description": "Converter function C3.1.1."
+    },
+    {
+      "name": "Counter 2 function",
+      "group": "Counter parameters",
+      "area": "holding",
+      "address": 40001,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "counter_function",
+      "description": "Converter function C3.2.1."
+    },
+    {
+      "name": "Counter 1 set or read",
+      "group": "Counter parameters",
+      "area": "holding",
+      "address": 41000,
+      "type": "float32",
+      "access": "RW",
+      "description": "Set the counter or read it, m³ or kg (C3.1.4)."
+    },
+    {
+      "name": "Counter 2 set or read",
+      "group": "Counter parameters",
+      "area": "holding",
+      "address": 41002,
+      "type": "float32",
+      "access": "RW",
+      "description": "Set the counter or read it, m³ or kg (C3.2.4)."
+    },
+    {
+      "name": "Counter 1 preset",
+      "group": "Counter parameters",
+      "area": "holding",
+      "address": 41004,
+      "type": "float32",
+      "access": "RW",
+      "description": "m³ or kg (C3.1.2)."
+    },
+    {
+      "name": "Counter 2 preset",
+      "group": "Counter parameters",
+      "area": "holding",
+      "address": 41006,
+      "type": "float32",
+      "access": "RW",
+      "description": "m³ or kg (C3.2.2)."
+    },
+    {
+      "name": "Flow direction",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 42000,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "direction",
+      "description": "C1.2.2."
+    },
+    {
+      "name": "Pulse filter",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 42001,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "pulse_filter",
+      "description": "C1.2.4."
+    },
+    {
+      "name": "Empty pipe detection",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 42002,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "empty_pipe",
+      "description": "C1.3.1."
+    },
+    {
+      "name": "Low limit",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43000,
+      "type": "float32",
+      "unit": "m/s",
+      "access": "RW",
+      "description": "C1.2.1."
+    },
+    {
+      "name": "High limit",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43002,
+      "type": "float32",
+      "unit": "m/s",
+      "access": "RW",
+      "description": "C1.2.1."
+    },
+    {
+      "name": "Time constant",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43004,
+      "type": "float32",
+      "unit": "s",
+      "access": "RW",
+      "description": "C1.2.3."
+    },
+    {
+      "name": "Pulse width (pulse filter on)",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43006,
+      "type": "float32",
+      "unit": "s",
+      "access": "RW",
+      "description": "C1.2.5; only if the pulse filter is 1 (on)."
+    },
+    {
+      "name": "Pulse limitation (pulse filter on)",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43008,
+      "type": "float32",
+      "unit": "m/s",
+      "access": "RW",
+      "description": "C1.2.6; only if the pulse filter is 1 (on)."
+    },
+    {
+      "name": "Pulse width (pulse filter automatic)",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43010,
+      "type": "float32",
+      "unit": "s",
+      "access": "RW",
+      "description": "C1.2.5; only if the pulse filter is 2 (automatic)."
+    },
+    {
+      "name": "Low flow cutoff",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43012,
+      "type": "float32",
+      "unit": "m/s",
+      "access": "RW",
+      "description": "C1.2.7."
+    },
+    {
+      "name": "Empty pipe limit",
+      "group": "Process input filter",
+      "area": "holding",
+      "address": 43014,
+      "type": "float32",
+      "unit": "S/m",
+      "access": "RW",
+      "description": "C1.3.2."
+    },
+    {
+      "name": "Zero point",
+      "group": "Calibration",
+      "area": "holding",
+      "address": 43016,
+      "type": "float32",
+      "unit": "m/s",
+      "access": "RW",
+      "description": "C1.1.1."
+    },
+    {
+      "name": "Electrode factor EF",
+      "group": "Calibration",
+      "area": "holding",
+      "address": 43018,
+      "type": "float32",
+      "unit": "m",
+      "access": "RW",
+      "description": "C1.1.8."
+    },
+    {
+      "name": "Conductivity calibration point 1",
+      "group": "Calibration",
+      "area": "holding",
+      "address": 43020,
+      "type": "float32",
+      "unit": "S/m",
+      "access": "RW",
+      "description": "C1.1.8; write the same target value to 43020 and 43022."
+    },
+    {
+      "name": "Conductivity calibration point 2",
+      "group": "Calibration",
+      "area": "holding",
+      "address": 43022,
+      "type": "float32",
+      "unit": "S/m",
+      "access": "RW",
+      "description": "C1.1.8; write the same target value to 43020 and 43022."
+    },
+    {
+      "name": "Baud rate",
+      "group": "Modbus",
+      "area": "holding",
+      "address": 50000,
+      "type": "uint32",
+      "access": "RW",
+      "enum": "baud",
+      "description": "C5.2; 19200 by default."
+    },
+    {
+      "name": "Slave address",
+      "group": "Modbus",
+      "area": "holding",
+      "address": 50002,
+      "type": "uint16",
+      "access": "RW",
+      "description": "C5.1."
+    },
+    {
+      "name": "Parity",
+      "group": "Modbus",
+      "area": "holding",
+      "address": 50003,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "parity",
+      "description": "C5.3."
+    },
+    {
+      "name": "Data format",
+      "group": "Modbus",
+      "area": "holding",
+      "address": 50004,
+      "type": "uint16",
+      "access": "RW",
+      "enum": "endian",
+      "description": "C5.4."
+    }
+  ]
+}
