@@ -5,8 +5,8 @@
   "model": "Hybrid inverters (third-party EMS protocol)",
   "vendor_website": "goodwe.com",
   "description": "GoodWe hybrid inverters (ET, EH, BH, BT, ESA and newer) for monitoring and EMS control",
-  "revision": 3,
-  "revised": "2026-12-15",
+  "revision": 4,
+  "revised": "2026-12-20",
   "source": "GoodWe, Technical Information: Third-Party EMS Protocol MODBUS V1.1.1; GoodWe Modbus Protocol Hybrid, for Energy Storage Inverters V1.2",
   "sources": [
     {
@@ -34,7 +34,9 @@
     "On that pair single-register writes (FC06) were accepted for the work mode, EMS, fast charge and export limit registers, but refused for 47591; the time group 47589-47594 was accepted as one FC16 block.",
     "On that pair an EMS power mode written once (Discharge-BAT with a power set) stayed in force for two minutes without being rewritten.",
     "On that pair of single-phase units, 47535-47537 each held one third of the export limit in 47510.",
-    "On that pair, December 2026: time groups 1 to 3 (eco/TOU periods) were read and group 1 was written as one FC16 block; 47612 followed the SEMS+ TOU switch; 48046-48047 held the export limit in force; groups 4 to 7, 47606 and 47616 were read only."
+    "On that pair, December 2026: time groups 1 to 3 (eco/TOU periods) were read and group 1 was written as one FC16 block; 47612 followed the SEMS+ TOU switch; 48046-48047 held the export limit in force; groups 4 to 7, 47606 and 47616 were read only.",
+    "On that pair, December 2026: grid mode (35136), the DSP and ARM firmware versions (35021, 35027), the battery module count (37077) and rated capacity (37083) were read; a full inverter restart (45221) was written to one unit.",
+    "On that pair, model name 35011 reads GWGWGW: GoodWe lists it for the ET Plus only. Use 35060."
   ],
   "protocol": "tcp+rtu",
   "unit_id": 247,
@@ -54,6 +56,8 @@
     {"name": "Inverter serial number", "group": "Info", "area": "holding", "address": 35003, "type": "string", "length": 8, "role": "serial"},
     {"name": "Model name", "group": "Info", "area": "holding", "address": 35011, "type": "string", "length": 5, "role": "model", "description": "EH and ET PLUS only"},
     {"name": "External model name", "group": "Info", "area": "holding", "address": 35060, "type": "string", "length": 16},
+    {"name": "DSP firmware version", "group": "Info", "area": "holding", "address": 35021, "type": "string", "length": 6, "access": "R", "role": "firmware", "description": "DSP internal firmware version"},
+    {"name": "ARM firmware version", "group": "Info", "area": "holding", "address": 35027, "type": "string", "length": 6, "access": "R", "description": "ARM internal firmware version"},
     {"name": "PV1 voltage", "group": "PV strings", "area": "holding", "address": 35103, "type": "uint16", "scale": 0.1, "unit": "V"},
     {"name": "PV1 current", "group": "PV strings", "area": "holding", "address": 35104, "type": "uint16", "scale": 0.1, "unit": "A"},
     {"name": "PV2 voltage", "group": "PV strings", "area": "holding", "address": 35107, "type": "uint16", "scale": 0.1, "unit": "V"},
@@ -130,6 +134,7 @@
     {"name": "T phase inverter current", "group": "Inverter", "area": "holding", "address": 35132, "type": "uint16", "scale": 0.1, "unit": "A"},
     {"name": "T phase inverter frequency", "group": "Inverter", "area": "holding", "address": 35133, "type": "uint16", "scale": 0.01, "unit": "Hz"},
     {"name": "T phase inverter power", "group": "Inverter", "area": "holding", "address": 35134, "type": "int32", "unit": "W"},
+    {"name": "Grid mode", "group": "Status", "area": "holding", "address": 35136, "type": "uint16", "access": "R", "enum": {"0": "Disconnected", "1": "Connected", "2": "Fault"}},
     {"name": "Total inverter power", "group": "Inverter", "area": "holding", "address": 35137, "type": "int32", "unit": "W"},
     {"name": "AC active power", "group": "Inverter", "area": "holding", "address": 35139, "type": "int32", "description": "On-grid power: the meter reading when the meter is connected, otherwise the inverter on-grid port", "unit": "W"},
     {"name": "AC reactive power", "group": "Inverter", "area": "holding", "address": 35141, "type": "int32", "unit": "var"},
@@ -176,6 +181,8 @@
     {"name": "BMS1 SOC", "group": "BMS", "area": "holding", "address": 37007, "type": "uint16", "unit": "%"},
     {"name": "BMS1 SOH", "group": "BMS", "area": "holding", "address": 37008, "type": "uint16", "unit": "%"},
     {"name": "BMS1 rated capacity", "group": "BMS", "area": "holding", "address": 37076, "type": "uint16", "description": "GoodWe batteries only", "scale": 0.1, "unit": "kWh"},
+    {"name": "BMS1 battery module count", "group": "BMS", "area": "holding", "address": 37077, "type": "uint16", "access": "R", "description": "Not in GoodWe's published list. Read 6 on each unit of the tested pair, matching the six modules fitted"},
+    {"name": "BMS1 battery rated capacity", "group": "BMS", "area": "holding", "address": 37083, "type": "uint16", "scale": 0.1, "unit": "kWh", "access": "R", "description": "Not in GoodWe's published list. Decoded to 49.8 kWh on each unit of the tested pair (six 8.3 kWh modules)"},
     {"name": "BMS1 battery power", "group": "BMS", "area": "holding", "address": 37080, "type": "uint32", "description": "GoodWe batteries only", "unit": "W"},
     {"name": "BMS2 SOC", "group": "BMS", "area": "holding", "address": 39005, "type": "uint16", "unit": "%"},
     {"name": "BMS2 SOH", "group": "BMS", "area": "holding", "address": 39006, "type": "uint16", "unit": "%"},
@@ -287,6 +294,7 @@
     {"name": "Real-time clock, minute and second", "group": "Info", "address": 35102, "type": "uint16", "access": "R", "description": "High byte minute, low byte second", "area": "holding"},
     {"name": "RTC setting, year and month", "group": "Settings", "address": 45200, "type": "uint16", "access": "RW", "description": "Same byte layout as 35100. Writing 45200-45202 sets the clock. On a GW9.999K-EHA-G20 pair it does not run: it holds the last time written and read minutes behind, so it is not the inverter's time", "area": "holding"},
     {"name": "RTC setting, day and hour", "group": "Settings", "address": 45201, "type": "uint16", "access": "RW", "description": "High byte day, low byte hour", "area": "holding"},
-    {"name": "RTC setting, minute and second", "group": "Settings", "address": 45202, "type": "uint16", "access": "RW", "description": "High byte minute, low byte second", "area": "holding"}
+    {"name": "RTC setting, minute and second", "group": "Settings", "address": 45202, "type": "uint16", "access": "RW", "description": "High byte minute, low byte second", "area": "holding"},
+    {"name": "Full inverter restart", "group": "Commands", "area": "holding", "address": 45221, "type": "uint16", "access": "W", "description": "Command, not in GoodWe's published list: writing 361 shuts the whole inverter down and starts it again. On one unit of the tested pair it went to Wait mode after 2 s, dropped off Modbus at 4 s, showed Check mode at 26 s and was back on-grid at 83 s. Reads 0"}
   ]
 }
