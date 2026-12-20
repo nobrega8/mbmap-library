@@ -7,7 +7,7 @@ import { CATALOGUE_PAGE, deviceRow } from "../lib/device-row.ts";
 import { count as countOf } from "../i18n/index.ts";
 import { LOCALE_TAG } from "../i18n/locales.ts";
 import { locale, t as tr } from "./i18n.ts";
-import { staggerRows } from "./motion.ts";
+import { flipRows, staggerRows } from "./motion.ts";
 import { type DeviceEntry, type Hit, REGISTER_QUERY_MIN, loadDevices, loadRegisters, search } from "./search-core.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -82,8 +82,12 @@ function render(animate = true) {
   const pages = Math.max(1, Math.ceil(hits.length / CATALOGUE_PAGE));
   page = Math.min(page, pages);
   const shown = hits.slice((page - 1) * CATALOGUE_PAGE, page * CATALOGUE_PAGE);
-  body.innerHTML = shown.map((h) => deviceRow(h.entry, { query, line: h.line, locale })).join("");
-  if (animate) staggerRows(body);
+  const draw = () => {
+    body.innerHTML = shown.map((h) => deviceRow(h.entry, { query, line: h.line, locale })).join("");
+  };
+  // Rows that stay (a new sort, a narrower filter) slide to their new place; a new set of rows fades in
+  if (animate && !flipRows(body, draw)) staggerRows(body);
+  else if (!animate) draw();
 
   const filtered = query || vendor.value || status;
   count.textContent = filtered

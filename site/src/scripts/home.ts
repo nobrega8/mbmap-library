@@ -7,7 +7,7 @@ import { icon } from "../lib/icons.ts";
 import { localizeUrl, pageHref } from "../lib/base.ts";
 import { registerLink, vendorTile } from "../lib/device-row.ts";
 import { type Hit, REGISTER_QUERY_MIN, escapeHtml, highlight, loadDevices, loadRegisters, search } from "./search-core.ts";
-import { revealOnScroll, rollNumbers } from "./motion.ts";
+import { decode, magnetic, revealOnScroll, rollNumbers } from "./motion.ts";
 
 const form = document.getElementById("hero-form") as HTMLFormElement;
 const input = document.getElementById("hero-q") as HTMLInputElement;
@@ -106,3 +106,5 @@ for (const t of tabs) {
 
 rollNumbers();
 revealOnScroll();
+document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => magnetic(el));
+document.querySelectorAll<HTMLElement>("[data-decode]").forEach((el) => decode(el));

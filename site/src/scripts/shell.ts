@@ -6,7 +6,7 @@ import { locale, t as tr } from "./i18n.ts";
 import { pageHref, localizeUrl } from "../lib/base.ts";
 import { icon } from "../lib/icons.ts";
 import { registerLink, vendorTile } from "../lib/device-row.ts";
-import { slidePill } from "./motion.ts";
+import { crossfadeIcon, pulse, reduced, slidePill } from "./motion.ts";
 import "./relative-time.ts";
 
 document.querySelectorAll<HTMLElement>(".tabs, [data-pill], .segmented").forEach(slidePill);
@@ -35,18 +35,45 @@ function currentTheme(): Theme {
 }
 function showTheme(t: Theme) {
   themeBtn.innerHTML = icon(t === "system" ? "system" : t === "light" ? "sun" : "moon");
+  crossfadeIcon(themeBtn);
   themeBtn.title = tr("theme.label", { theme: tr(`theme.${t}` as const) });
   themeBtn.setAttribute("aria-label", themeBtn.title);
 }
+// Kept apart from the page: during the transition the page still shows the old theme,
+// and a second quick click must continue from the theme the first one chose.
+let chosen = currentTheme();
 themeBtn.addEventListener("click", () => {
-  const next = THEMES[(THEMES.indexOf(currentTheme()) + 1) % THEMES.length]!;
-  if (next === "system") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = next;
-  try {
-    if (next === "system") localStorage.removeItem("theme");
-    else localStorage.setItem("theme", next);
-  } catch {}
-  showTheme(next);
+  const next = THEMES[(THEMES.indexOf(chosen) + 1) % THEMES.length]!;
+  chosen = next;
+  const apply = () => {
+    if (next === "system") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
+    try {
+      if (next === "system") localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
+    } catch {}
+    showTheme(next);
+  };
+  // The new theme grows out of the button as a circle. The theme changes either way:
+  // without View Transitions, or with reduced motion, it just switches.
+  if (reduced() || !document.startViewTransition) {
+    apply();
+    return;
+  }
+  const r = themeBtn.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const root = document.documentElement;
+  root.classList.add("theming");
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() =>
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 460, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)" },
+    ),
+  );
+  vt.finished.finally(() => root.classList.remove("theming"));
 });
 showTheme(currentTheme());
 
@@ -105,20 +132,38 @@ menuBtn.addEventListener("click", () => {
 
 // ── toast and copy ──
 const toastEl = document.getElementById("toast")!;
-let toastTimer = 0;
-export function toast(text: string) {
-  toastEl.textContent = text;
-  toastEl.classList.add("on");
-  clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toastEl.classList.remove("on"), 1600);
+const MAX_TOASTS = 3;
+// Toasts stack, newest at the bottom, at most three. The same text again does not add a
+// toast, it keeps the one on screen alive. A confirmation is a glance; an error is a
+// sentence to read, so it stays longer and is announced at once (role=alert).
+export function toast(text: string, error = false) {
+  const same = [...toastEl.children].find((n) => n.textContent === text) as HTMLElement | undefined;
+  const item = same ?? document.createElement("div");
+  if (!same) {
+    item.className = "toast-item";
+    item.textContent = text;
+    toastEl.append(item);
+    while (toastEl.children.length > MAX_TOASTS) toastEl.firstElementChild!.remove();
+  }
+  item.classList.toggle("error", error);
+  if (error) item.setAttribute("role", "alert");
+  clearTimeout(Number(item.dataset.timer));
+  item.dataset.timer = String(
+    window.setTimeout(() => {
+      item.classList.add("leaving");
+      setTimeout(() => item.remove(), reduced() ? 0 : 180);
+    }, error ? 6000 : 1600),
+  );
+  item.classList.remove("leaving");
 }
 
-export async function copy(text: string, what = tr("toast.copied")) {
+export async function copy(text: string, what = tr("toast.copied"), from?: HTMLElement) {
   try {
     await navigator.clipboard.writeText(text);
+    if (from) pulse(from);
     toast(what);
   } catch {
-    toast(tr("toast.copyFailed"));
+    toast(tr("toast.copyFailed"), true);
   }
 }
 
@@ -202,10 +247,19 @@ function move(step: number) {
   input.setAttribute("aria-activedescendant", `cmd-${selected}`);
 }
 
-export function openSearch(initial = "") {
+export function openSearch(initial = "", from?: HTMLElement) {
   if (dialog.open) return;
   input.value = initial;
   dialog.showModal();
+  // Opened from the button: the menu grows out of it, not out of thin air
+  if (from && !reduced()) {
+    const b = from.getBoundingClientRect();
+    const d = dialog.getBoundingClientRect();
+    dialog.style.transformOrigin = `${b.left + b.width / 2 - d.left}px ${b.top + b.height / 2 - d.top}px`;
+    dialog.classList.add("from-button");
+  } else {
+    dialog.classList.remove("from-button");
+  }
   input.focus();
   update();
 }
@@ -229,7 +283,7 @@ list.addEventListener("mousemove", (e) => {
 dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
 });
-document.querySelectorAll("[data-cmd-open]").forEach((b) => b.addEventListener("click", () => openSearch()));
+document.querySelectorAll("[data-cmd-open]").forEach((b) => b.addEventListener("click", () => openSearch("", b as HTMLElement)));
 
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {

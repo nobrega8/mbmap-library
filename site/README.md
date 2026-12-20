@@ -8,7 +8,8 @@ page, count and search index is built from the files in this repository
 site always matches `main`.
 
 Its look is Modbench's: `src/styles/modbench.css` is copied from
-`modbench/src/app.css`; update both together.
+`modbench/src/app.css`; update both together. One deliberate difference: `site.css`
+darkens `--fg-3` (light theme) and lightens it (dark theme) so small text reaches 4.5:1 contrast.
 
 ```sh
 cd site

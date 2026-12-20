@@ -155,7 +155,7 @@ body.addEventListener("click", (e) => {
   const target = e.target as HTMLElement;
   const copyBtn = target.closest<HTMLButtonElement>("button.copy");
   if (copyBtn) {
-    copy(copyBtn.dataset.copy!, trans("dev.copiedAddress", { n: copyBtn.dataset.copy! }));
+    copy(copyBtn.dataset.copy!, trans("dev.copiedAddress", { n: copyBtn.dataset.copy! }), copyBtn);
     return;
   }
   const nameBtn = target.closest<HTMLButtonElement>("button.reg-name");
@@ -202,6 +202,7 @@ function showRaw() {
     .then((t) => {
       if (t.length <= HIGHLIGHT_LIMIT) code.innerHTML = highlightJson(t);
       else code.textContent = t;
+      code.classList.add("handoff");
     })
     .catch(() => {
       rawShown = false;
@@ -211,8 +212,8 @@ function showRaw() {
 
 $("raw-copy")!.addEventListener("click", () =>
   fetchText().then(
-    (t) => copy(t, trans("dev.copiedMap")),
-    () => toast(trans("dev.fileFail")),
+    (t) => copy(t, trans("dev.copiedMap"), $("raw-copy")!),
+    () => toast(trans("dev.fileFail"), true),
   ),
 );
 

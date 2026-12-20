@@ -929,6 +929,23 @@ mark {
   background: none;
 }
 
+/* ───────────── contrast ─────────────
+   Modbench's --fg-3 is 2.9:1 on the light ground and 3.8:1 on a dark card, below
+   the 4.5:1 that small text needs. The site sets copy in it (footer, column
+   heads, dates), so it is darkened here (light) and lightened (dark). Modbench
+   keeps its own value. */
+:root {
+  --fg-3-rgb: 105 105 110;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fg-3-rgb: 143 143 149;
+  }
+}
+:root[data-theme="dark"] {
+  --fg-3-rgb: 143 143 149;
+}
+
 /* ───────────── footer ───────────── */
 
 .foot {
@@ -957,6 +974,13 @@ mark {
   text-decoration: none;
 }
 
+.foot nav a,
+.foot nav .linkbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .foot a:hover {
   color: var(--text);
 }
@@ -981,6 +1005,18 @@ mark {
 
 .cmd[open] {
   animation: rise 0.2s var(--ease);
+}
+
+/* Opened from the search button: grows out of it (transform-origin is set from script) */
+.cmd.from-button[open] {
+  animation: grow 0.26s var(--ease);
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
 }
 
 .cmd::backdrop {
@@ -1087,23 +1123,43 @@ mark {
   left: 50%;
   bottom: 24px;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast-item {
   padding: 8px 14px;
   border-radius: 10px;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 500;
   box-shadow: var(--e3);
-  transform: translate(-50%, 12px);
-  opacity: 0;
-  pointer-events: none;
+  animation: toast-in 0.2s var(--ease);
   transition:
     opacity 0.18s var(--ease),
     transform 0.18s var(--ease);
 }
 
-.toast.on {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.toast-item.error {
+  background: rgb(var(--alert-rgb));
+  color: rgb(var(--alert-fg-rgb));
+}
+
+.toast-item.leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
 }
 
 /* ───────────── scrollbars and motion, as the app ───────────── */
@@ -1213,6 +1269,16 @@ mark {
   transition:
     opacity 0.14s var(--ease),
     background-color 0.14s var(--ease);
+}
+
+.copy {
+  position: relative;
+}
+
+.copy::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
 }
 
 tr:hover .copy,
@@ -1829,10 +1895,13 @@ pre.json:focus-visible {
 /* split download button */
 .split { position: relative; display: inline-flex; }
 .split > .btn.big { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.split-more > summary {
+/* .btn.big sets radius and padding with the same weight as a bare class, so the summary repeats .btn.big */
+.split-more > summary.btn.big {
   list-style: none; cursor: pointer; padding: 0 10px; margin-left: 1px;
   border-top-left-radius: 0; border-bottom-left-radius: 0; display: inline-flex; align-items: center;
 }
+.split-more > summary svg { transition: transform 0.2s var(--ease); }
+.split-more[open] > summary svg { transform: rotate(180deg); }
 .split-more > summary::-webkit-details-marker { display: none; }
 .split-menu {
   position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 300px; margin: 0; padding: 6px; list-style: none;
@@ -1957,4 +2026,56 @@ pre.json:focus-visible {
 
 .langs abbr {
   text-decoration: none;
+}
+
+/* ───────────── motion details ───────────── */
+
+/* Theme change: the new theme is revealed as a circle from the button (shell.ts).
+   The bar leaves its own group so it is wiped with the page, not swapped. */
+.theming .bar {
+  view-transition-name: none;
+}
+
+.theming::view-transition-old(root),
+.theming::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theming::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Switch: the thumb stretches while pressed, then settles */
+.switch::after {
+  transition:
+    transform 0.2s var(--ease),
+    width 0.12s var(--ease);
+}
+
+.switch:active:not(:disabled)::after {
+  width: 21px;
+}
+
+.switch:checked:active:not(:disabled)::after {
+  transform: translateX(9px);
+}
+
+/* Checkbox: the mark pops in. The checked state is still shown by the filled box. */
+input[type="checkbox"]:checked:not(.switch) {
+  animation: check-pop 0.22s var(--ease);
+}
+
+@keyframes check-pop {
+  from {
+    background-size: 0;
+  }
+  60% {
+    background-size: 17px;
+  }
+}
+
+/* The map arrives where its skeleton was, without a jump */
+.handoff {
+  animation: field-in 0.22s var(--ease);
 }
