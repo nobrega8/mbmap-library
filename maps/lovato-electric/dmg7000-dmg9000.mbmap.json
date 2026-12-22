@@ -13,7 +13,8 @@
   ],
   "vendor_website": "lovatoelectric.com",
   "description": "Power analyzers (DMG7000, DMG7500, DMG8000, DMG9000) and EXS4 current measuring modules: voltages, currents, powers, power factors, THD, harmonics, min/max/average/demand values, energies by tariff and phase, power quality statistics, I/O status and commands",
-  "revision": 1,
+  "revision": 2,
+  "revised": "2026-12-22",
   "source": "Lovato Electric, DMG7000-7500-8000-9000 / EXS4… Modbus manual, I676 GB PL 03 22",
   "sources": [
     {
@@ -27,11 +28,29 @@
   "notes": [
     "Modbus RTU, ASCII or TCP (one TCP connection per port). Functions 03 and 04 read, 06 and 16 write; up to 120 registers per request. Big endian, high word first.",
     "Addresses are those of the manual; the address sent in the request is one less (address_base 1), as the manual's examples show (menu selection 0x5000 is written to 0x4FFF).",
-    "The model is reported by function 17 (Report Slave ID): 0x70 DMG7000, 0x75 DMG7500, 0x80 DMG8000, 0x90 DMG9000, 0x40 EXS4.",
+    "The model is reported by function 17 (Report Slave ID): 0x70 DMG7000, 0x75 DMG7500, 0x80 DMG8000, 0x90 DMG9000, 0x40 EXS4 (see identify). The answer is the byte count, then the model code, the software, hardware and parameter revisions, one byte each.",
     "Setup parameters are reached through the parameter access registers: write the menu, submenu and parameter numbers, then read or write the value, and save with 5 to 0x2F03.",
     "Not in this map: the 40-bit alarm, PLC, limit and remote variable status words (three registers each at 0x2120, 0x2130, 0x2140 and 0x4F00) and the Easy Branch and EXS4 channel blocks.",
     "Written from the manufacturer's manual; not tested on a device."
   ],
+  "enums": {
+    "type_codes": {
+      "0x70": "DMG7000",
+      "0x75": "DMG7500",
+      "0x80": "DMG8000",
+      "0x90": "DMG9000",
+      "0x40": "EXS4"
+    }
+  },
+  "identify": {
+    "function": 17,
+    "fields": [
+      {"name": "Type", "offset": 0, "type": "uint8", "role": "model", "enum": "type_codes"},
+      {"name": "Software revision", "offset": 1, "type": "uint8", "role": "firmware"},
+      {"name": "Hardware revision", "offset": 2, "type": "uint8"},
+      {"name": "Parameter revision", "offset": 3, "type": "uint8"}
+    ]
+  },
   "protocol": "tcp+rtu",
   "byte_order": "big",
   "word_order": "big",

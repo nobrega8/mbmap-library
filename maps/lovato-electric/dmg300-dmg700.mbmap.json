@@ -11,8 +11,8 @@
   ],
   "vendor_website": "lovatoelectric.com",
   "description": "Lovato DMG300 and DMG700 digital multimeters/power analysers; Modbus RTU, ASCII or TCP through the communication port or expansion modules",
-  "revision": 3,
-  "revised": "2026-11-14",
+  "revision": 4,
+  "revised": "2026-12-22",
   "source": "Lovato Electric, \"DMG series Modbus communication protocol\", I317IGB02_22",
   "sources": [
     {
@@ -25,8 +25,24 @@
   "notes": [
     "Addresses are the table addresses of the protocol, which are 1-based: the query uses the table address minus one.",
     "Measurements are read with FC04; 32-bit values are high word first.",
-    "Not in this map: the maximum, minimum and average blocks (0x0400-0x0A62), commands (0x2FF0), event log, setup parameters and waveforms."
+    "Not in this map: the maximum, minimum and average blocks (0x0400-0x0A62), commands (0x2FF0), event log, setup parameters and waveforms.",
+    "The model is reported by function 17 (Report Slave ID), see identify: type code 0x82 = DMG300, 0xAA = DMG700 (manual, not read on a device). The answer has no run-indicator byte, as the manual documents, so a Modbus library that expects one (0x00 or 0xFF) rejects it."
   ],
+  "enums": {
+    "type_codes": {
+      "0x82": "DMG300",
+      "0xAA": "DMG700"
+    }
+  },
+  "identify": {
+    "function": 17,
+    "fields": [
+      {"name": "Type", "offset": 0, "type": "uint8", "role": "model", "enum": "type_codes"},
+      {"name": "Software revision", "offset": 1, "type": "uint8", "role": "firmware"},
+      {"name": "Hardware revision", "offset": 2, "type": "uint8"},
+      {"name": "Parameter revision", "offset": 3, "type": "uint8"}
+    ]
+  },
   "protocol": "tcp+rtu",
   "unit_id": 1,
   "baudrate": 9600,
