@@ -8,8 +8,8 @@
   ],
   "vendor_website": "gavazziautomation.com",
   "description": "Pulse concentrator (2 S0 inputs, up to 3 VMU-OC input modules) with RS-485 Modbus RTU",
-  "revision": 2,
-  "revised": "2026-11-24",
+  "revision": 3,
+  "revised": "2026-12-22",
   "source": "Carlo Gavazzi, VMU-MC communication protocol, version 1 revision 2 (2018-02-15)",
   "sources": [
     {
@@ -26,7 +26,8 @@
     "Totalizers are raw counts: the decimal point and base unit registers say how to read them (they are only for interpretation; the device does not apply them).",
     "VMU-OC totalizers only have values when the corresponding input module is connected and configured.",
     "On one device with the input configuration set to counters (0), reads of the tariff set via serial register (8704) and of the totalizer reset registers (16384-16388) were refused with an illegal data address, although the protocol lists the resets as read and write and the tariff register as valid only when the input configuration is 3.",
-    "Tested on VMU-MC, version A revision 1, November 2026. Not tested: writes, the identification code read on its own, the tariff totalizers (all 0 on the device) and the overrun registers (65534 on several inputs, not explained).",
+    "Tested on VMU-MC, version A revision 1, November and December 2026. The identification code read on its own returns 105 (0x0069); read in a block with the totalizers it returns 0. Not tested: writes, the tariff totalizers (all 0 on the device) and the overrun registers (65534 on several inputs, not explained).",
+    "The tariff set via serial and the totalizer reset registers are read in a request of their own, so that a device that refuses them (illegal data address) does not fail the requests of the registers around them.",
     "Totalizers and status registers were read; the low-word-first order of the 32-bit totalizers agrees with the values read."
   ],
   "protocol": "rtu",
@@ -135,7 +136,7 @@
     {"name": "RS485 stop bits", "group": "Settings", "area": "holding", "address": 8195, "type": "uint16", "enum": {"0": "1", "1": "2"}, "description": "Serial settings apply after a power cycle", "access": "RW"},
     {"name": "VMU-MC input configuration", "group": "Settings", "area": "holding", "address": 8448, "type": "uint16", "bit": 0, "bits": 2, "enum": {"0": "Counters, no serial tariff", "1": "In1 tariff, In2 counter", "2": "In1 and In2 tariff", "3": "Counters, tariff by serial"}, "access": "RW"},
     {"name": "Connected VMU-OC modules", "group": "Settings", "area": "holding", "address": 8448, "type": "uint16", "bit": 2, "bits": 2, "access": "RW"},
-    {"name": "Tariff set via serial", "group": "Settings", "area": "holding", "address": 8704, "type": "uint16", "enum": {"0": "T1", "1": "T2", "2": "T3", "3": "T4", "0xFFFF": "No tariff"}, "description": "Only when the input configuration is 3; kept in RAM", "access": "RW"},
+    {"name": "Tariff set via serial", "group": "Settings", "area": "holding", "address": 8704, "type": "uint16", "enum": {"0": "T1", "1": "T2", "2": "T3", "3": "T4", "0xFFFF": "No tariff"}, "description": "Only when the input configuration is 3; kept in RAM", "read_alone": true, "access": "RW"},
     {"name": "Pulse weight VMU-MC In1", "group": "Input settings", "area": "holding", "address": 12288, "type": "uint16", "description": "Each pulse adds this value to the totalizers", "access": "RW"},
     {"name": "Pulse weight VMU-MC In2", "group": "Input settings", "area": "holding", "address": 12289, "type": "uint16", "description": "Each pulse adds this value to the totalizers", "access": "RW"},
     {"name": "Pulse weight VMU-OC pos. 1 In1", "group": "Input settings", "area": "holding", "address": 12290, "type": "uint16", "description": "Each pulse adds this value to the totalizers", "access": "RW"},
@@ -179,10 +180,10 @@
     {"name": "Input filter Toff VMU-OC pos. 3", "group": "Input settings", "area": "holding", "address": 12339, "type": "uint16", "bit": 8, "bits": 8, "enum": {"0": "Min", "1": "10 ms", "2": "20 ms", "3": "30 ms", "4": "40 ms", "5": "50 ms", "6": "100 ms", "7": "200 ms", "8": "300 ms"}, "access": "RW"},
     {"name": "Inverted input logic", "group": "Input settings", "area": "holding", "address": 12352, "type": "uint16", "description": "One bit per input, same order as the input status register", "access": "RW"},
     {"name": "Totalizer reset/overwrite enable mask", "group": "Input settings", "area": "holding", "address": 12368, "type": "uint16", "description": "One bit per input; reset and overwrite only work for enabled inputs", "access": "RW"},
-    {"name": "Reset totalizers total", "group": "Commands", "area": "holding", "address": 16384, "type": "uint16", "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
-    {"name": "Reset totalizers tariff T1", "group": "Commands", "area": "holding", "address": 16385, "type": "uint16", "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
-    {"name": "Reset totalizers tariff T2", "group": "Commands", "area": "holding", "address": 16386, "type": "uint16", "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
-    {"name": "Reset totalizers tariff T3", "group": "Commands", "area": "holding", "address": 16387, "type": "uint16", "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
-    {"name": "Reset totalizers tariff T4", "group": "Commands", "area": "holding", "address": 16388, "type": "uint16", "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"}
+    {"name": "Reset totalizers total", "group": "Commands", "area": "holding", "address": 16384, "type": "uint16", "read_alone": true, "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
+    {"name": "Reset totalizers tariff T1", "group": "Commands", "area": "holding", "address": 16385, "type": "uint16", "read_alone": true, "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
+    {"name": "Reset totalizers tariff T2", "group": "Commands", "area": "holding", "address": 16386, "type": "uint16", "read_alone": true, "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
+    {"name": "Reset totalizers tariff T3", "group": "Commands", "area": "holding", "address": 16387, "type": "uint16", "read_alone": true, "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"},
+    {"name": "Reset totalizers tariff T4", "group": "Commands", "area": "holding", "address": 16388, "type": "uint16", "read_alone": true, "access": "RW", "description": "Write 1 in the bit of each totalizer to reset (bit order in the protocol, table 2.10-1); bits clear themselves"}
   ]
 }
