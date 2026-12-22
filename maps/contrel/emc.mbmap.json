@@ -3,21 +3,24 @@
   "mbmap": 2,
   "vendor": "Contrel",
   "model": "EMC series",
-  "models": ["EMC series", "EMM-µD3h-485"],
+  "models": ["EMC series", "EMM-µD3h-485", "EMM-µD3h-p", "micro_d3h-485...", "micro_d3h-p....."],
   "vendor_website": "contrel.it",
   "description": "Multifunction electrical meter",
-  "revision": 3,
-  "revised": "2026-11-10",
+  "revision": 4,
+  "revised": "2026-12-22",
   "source": "Contrel EMC series communication protocol, instruction manual IM154-U v0.94",
   "sources": [
-    {"title": "EMC series electrical multifunction meter communication protocol", "version": "IM154-U v0.94", "note": "register tables, pages 8-11"}
+    {"title": "EMC series electrical multifunction meter communication protocol", "version": "IM154-U v0.94", "note": "register tables, pages 8-11"},
+    {"title": "EMM-µD3h, EMM-µD3h-p, EMM-µD3h-485 instruction manual", "version": "IM380-U v3.2", "note": "types, RS485 and digital output settings (no register map)"}
   ],
   "notes": [
     "Every value is a 32-bit integer in two registers, high word first.",
     "A value the meter cannot measure reads 0.",
     "The meter answers at most 32 registers (16 values) per read; a read must not split a value.",
     "Energy T1 is the total or time band 1 counter and T2 the partial or time band 2 counter, depending on the energy mode. Meters without these functions only have T1.",
-    "The model and firmware are reported by Report Slave ID (FC17), not by a register: slave ID 0x50, firmware in data bytes 19-20, options in bytes 17-18.",
+    "The model is reported by Report Slave ID (FC17), not by a register: slave ID 0x50, run indicator 0xFF, then 16 ASCII characters padded with dots (\"micro_d3h-485...\" on an EMM-µD3h-485, \"micro_d3h-p.....\" on an EMM-µD3h-p), then a few bytes that differ between the two (4C 14 15 DF and 4C 10 17 07 07 10). A reader does not trim the dots, which is why models lists both texts as sent. The meters answer FC43 with illegal function.",
+    "The firmware is not read: IM154-U puts it in data bytes 19-20 and the options in bytes 17-18, but that layout could not be matched with certainty to what the EMM-µD3h meters send, and no Contrel manual found for the EMM-µD3h (IM380-U v3.2) describes the FC17 answer.",
+    "The EMM-µD3h manual (IM380-U v3.2) lists three types: EMM-µD3h (display only), EMM-µD3h-p (two digital outputs for pulses or alarms) and EMM-µD3h-485 (RS485, Modbus RTU, 2400 to 19200 baud, address 1 to 247). It gives no register map and no RS485 on the -p. Meters that identify as micro_d3h-p nevertheless answered on RS485 with the same register layout, so the map applies to them too.",
     "The manual does not give the scale of the power factor and cos phi registers. On a device they read as thousandths (574 = 0.574, equal to active / apparent power), so the map scales them by 0.001.",
     "Tested on an EMM-µD3h-485 (EMM-µD3), read over a Modbus TCP gateway, November 2026: all 80 registers read without errors. Checked: voltages, currents, power, energy (T1, T2 empty), frequency, status, settings and the 32-bit word order (big). The Max voltage L1-L3 registers (0x1072-0x1076) read 105145, 1009514 and 675279 with 226 V on the line, so they do not fit any scale and were not verified. Temperature, hour counter and neutral current read 0 on this meter."
   ],
@@ -30,6 +33,12 @@
     "do_mode_1": {"1": "Active energy pulses", "2": "Three-phase alarm", "3": "Max/min L1-L2-L3 alarm", "4": "Remote control"},
     "do_mode_2": {"1": "Reactive energy pulses", "2": "Three-phase alarm", "3": "Max/min L1-L2-L3 alarm", "4": "Remote control"},
     "do_control": {"0x000055AA": "Off", "0x010055AA": "On"}
+  },
+  "identify": {
+    "function": 17,
+    "fields": [
+      {"name": "Model", "offset": 2, "type": "string", "length": 16, "role": "model"}
+    ]
   },
   "x_status": "verified",
   "registers": [
