@@ -8,8 +8,8 @@
   ],
   "vendor_website": "lovatoelectric.com",
   "description": "Digital multimeter",
-  "revision": 3,
-  "revised": "2026-11-10",
+  "revision": 4,
+  "revised": "2026-12-22",
   "source": "Lovato Electric, DMG series Modbus communication protocol, I317 I GB 02_22",
   "sources": [
     {
@@ -23,10 +23,24 @@
   "notes": [
     "Addresses are those of the manual; the address sent in the request is one less (address_base 1).",
     "Function 03 and 04 both read the measurements. 32- and 64-bit values are sent high word first.",
-    "The model is reported by function 17 (Report Slave ID): type code 0x79.",
+    "The model is reported by function 17 (Report Slave ID), see identify: type code 0x79 = DMG210. A DMG210 answered 11 04 79 08 00 02 (byte count 4, type 0x79, software revision 8, hardware revision 0, parameter revision 2), read with raw requests over a Modbus TCP gateway. The answer has no run-indicator byte, as the manual documents, so a Modbus library that expects one (0x00 or 0xFF) rejects it.",
     "Max (HI), min (LO), average and max demand values, harmonics, I/O and setup parameters (tables 4-8 of the manual) are not listed here.",
     "Tested on a DMG210 read over a Modbus TCP gateway, November 2026: all 65 registers read without errors. Checked: voltages, currents, power, power factor, THD, neutral current, asymmetry, the 32-bit and 64-bit energy counters (same values), hour meters, phase sequence and the word order (big). Frequency read 5003, so its scale is 0.01 (50.03 Hz), not 0.001 as this map had before."
   ],
+  "enums": {
+    "type_codes": {
+      "0x79": "DMG210"
+    }
+  },
+  "identify": {
+    "function": 17,
+    "fields": [
+      {"name": "Type", "offset": 0, "type": "uint8", "role": "model", "enum": "type_codes"},
+      {"name": "Software revision", "offset": 1, "type": "uint8", "role": "firmware"},
+      {"name": "Hardware revision", "offset": 2, "type": "uint8"},
+      {"name": "Parameter revision", "offset": 3, "type": "uint8"}
+    ]
+  },
   "protocol": "rtu",
   "unit_id": 1,
   "byte_order": "big",
