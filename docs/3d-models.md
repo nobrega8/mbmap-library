@@ -79,10 +79,13 @@ dark themes.
 | `case` | Light housing |
 | `case-dark` | Dark housing and bezels |
 | `screen` | Display |
+| `lcd-green` | Green display |
 | `metal` | Terminals and screws |
 | `control` | Buttons |
 | `signal` | LEDs |
 | `accent` | A coloured band, marking or keypad that makes the meter recognisable |
+| `marking` | A blue band or tag |
+| `connector` | Green terminal blocks |
 
 ## What a model must not have
 

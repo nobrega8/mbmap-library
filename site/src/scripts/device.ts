@@ -240,3 +240,34 @@ $("raw-copy")!.addEventListener("click", () =>
 // The 3D model, where the map has one; its code is loaded only then.
 const m3d = document.querySelector<HTMLElement>(".m3d");
 if (m3d) import("./model3d.ts").then((m) => m.draw(m3d));
+
+// Folded sections open and close by growing and shrinking. Without this script,
+// or with reduced motion, the <details> element just toggles.
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll<HTMLDetailsElement>("details.fold").forEach((fold) => {
+  const summary = fold.querySelector("summary")!;
+  let running: Animation | null = null;
+  let closing = false;
+  summary.addEventListener("click", (e) => {
+    if (still.matches) return;
+    e.preventDefault();
+    const from = fold.offsetHeight;
+    running?.cancel();
+    const open = !fold.open || closing;
+    closing = !open;
+    fold.open = true;
+    // the chevron turns as soon as the section starts moving
+    fold.classList.toggle("closing", closing);
+    const shut = summary.offsetHeight + (fold.previousElementSibling ? 1 : 0);
+    const to = open ? fold.offsetHeight : shut;
+    fold.style.overflow = "hidden";
+    running = fold.animate({ height: [`${from}px`, `${to}px`] }, { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    running.onfinish = () => {
+      if (closing) fold.open = false;
+      closing = false;
+      fold.classList.remove("closing");
+      fold.style.overflow = "";
+      running = null;
+    };
+  });
+});
