@@ -174,6 +174,7 @@ export const it: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Produttori",
   "home.statRegisters": "Registri",
   "home.recent": "Aggiunti di recente",
+  "home.updated": "Ultimi aggiornamenti",
   "home.allByDate": "Tutti per data",
   "home.manufacturers": "Produttori",
   "home.allN": "Tutti i {n}",

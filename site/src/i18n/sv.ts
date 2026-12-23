@@ -161,6 +161,7 @@ export const sv: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Tillverkare",
   "home.statRegisters": "Register",
   "home.recent": "Senast tillagda",
+  "home.updated": "Senaste uppdateringar",
   "home.allByDate": "Alla efter datum",
   "home.manufacturers": "Tillverkare",
   "home.allN": "Alla {n}",

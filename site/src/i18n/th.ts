@@ -174,6 +174,7 @@ export const th: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "ผู้ผลิต",
   "home.statRegisters": "รีจิสเตอร์",
   "home.recent": "เพิ่มล่าสุด",
+  "home.updated": "อัปเดตล่าสุด",
   "home.allByDate": "ทั้งหมดตามวันที่",
   "home.manufacturers": "ผู้ผลิต",
   "home.allN": "ทั้งหมด {n}",

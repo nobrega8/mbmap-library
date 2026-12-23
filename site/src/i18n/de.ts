@@ -173,6 +173,7 @@ export const de: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Hersteller",
   "home.statRegisters": "Register",
   "home.recent": "Zuletzt hinzugefügt",
+  "home.updated": "Letzte Änderungen",
   "home.allByDate": "Alle nach Datum",
   "home.manufacturers": "Hersteller",
   "home.allN": "Alle {n}",

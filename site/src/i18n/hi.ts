@@ -173,6 +173,7 @@ export const hi: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "निर्माता",
   "home.statRegisters": "रजिस्टर",
   "home.recent": "हाल में जोड़े गए",
+  "home.updated": "नवीनतम अपडेट",
   "home.allByDate": "तारीख़ के अनुसार सभी",
   "home.manufacturers": "निर्माता",
   "home.allN": "सभी {n}",

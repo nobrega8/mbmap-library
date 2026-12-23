@@ -161,6 +161,7 @@ export const ro: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Producători",
   "home.statRegisters": "Registre",
   "home.recent": "Adăugate recent",
+  "home.updated": "Ultimele actualizări",
   "home.allByDate": "Toate după dată",
   "home.manufacturers": "Producători",
   "home.allN": "Toți cei {n}",

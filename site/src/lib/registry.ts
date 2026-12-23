@@ -38,6 +38,8 @@ export interface Device {
   size: number;
   /** When the file was first added to the library (ISO 8601, UTC), from git */
   added: string | null;
+  /** When the file was last changed after being added (ISO 8601, UTC), from git */
+  updated: string | null;
   info: MapInfo;
   status: Status | null;
   registerCount: number;
@@ -147,6 +149,23 @@ function addedDates(dir: string, warnings: string[]): Map<string, string> {
   return dates;
 }
 
+/** Last date each map path was changed; maps untouched since they were added have none. */
+function changedDates(dir: string): Map<string, string> {
+  const dates = new Map<string, string>();
+  try {
+    const log = git(dir, "log", "--no-renames", "--diff-filter=M", "--name-only", "--format=@%cI", "--", "maps");
+    let date = "";
+    for (const line of log.split("\n")) {
+      if (line.startsWith("@")) date = new Date(line.slice(1)).toISOString();
+      // newest first, so the first date seen for a path is its last change
+      else if (line.endsWith(".mbmap.json") && !dates.has(line)) dates.set(line, date);
+    }
+  } catch {
+    // addedDates has already warned that there is no history
+  }
+  return dates;
+}
+
 function commitInfo(dir: string): [string | null, string | null] {
   try {
     const [hash, date] = git(dir, "log", "-1", "--format=%H %cI").trim().split(" ");
@@ -200,6 +219,7 @@ function load(): Registry {
   const warnings: string[] = [];
   const dir = locateLibrary();
   const dates = addedDates(dir, warnings);
+  const changes = changedDates(dir); // after addedDates, which deepens a shallow checkout
   const [commit, commitDate] = commitInfo(dir);
   const devices: Device[] = [];
 
@@ -242,6 +262,7 @@ function load(): Registry {
       sha256,
       size: bytes.length,
       added: dates.get(path) ?? null,
+      updated: changes.get(path) ?? null,
       info,
       status: info.status ?? mapStatus(status),
       registerCount: info.registers.length,

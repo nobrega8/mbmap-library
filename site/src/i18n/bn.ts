@@ -173,6 +173,7 @@ export const bn: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "নির্মাতা",
   "home.statRegisters": "রেজিস্টার",
   "home.recent": "সম্প্রতি যোগ হয়েছে",
+  "home.updated": "সাম্প্রতিক হালনাগাদ",
   "home.allByDate": "তারিখ অনুযায়ী সব",
   "home.manufacturers": "নির্মাতা",
   "home.allN": "সব {n}",

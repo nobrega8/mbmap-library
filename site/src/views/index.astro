@@ -47,6 +47,10 @@ const recent = devices
   .filter((d) => d.added)
   .sort((a, b) => b.added!.localeCompare(a.added!) || a.info.vendor.localeCompare(b.info.vendor))
   .slice(0, 8);
+const updated = devices
+  .filter((d) => d.updated)
+  .sort((a, b) => b.updated!.localeCompare(a.updated!) || (b.info.revised ?? "").localeCompare(a.info.revised ?? "") || a.info.vendor.localeCompare(b.info.vendor))
+  .slice(0, 8);
 const topMakers = [...manufacturers]
   .sort((a, b) => b.devices.length - a.devices.length || a.name.localeCompare(b.name))
   .slice(0, 16);
@@ -214,7 +218,33 @@ const jsonLd = [
       )
     }
 
-    <section class="card pad fill" aria-labelledby="makers-title" data-reveal>
+    {
+      updated.length > 0 && (
+        <section class="card pad" aria-labelledby="updated-title" data-reveal>
+          <div class="section-row">
+            <h2 id="updated-title">{t("home.updated")}</h2>
+          </div>
+          <ul class="recent">
+            {updated.map((d) => (
+              <li>
+                <a href={localizeUrl(d.url, locale)}>
+                  <VendorTile name={d.info.vendor} slug={d.vendorSlug} />
+                  <span class="r-text">
+                    <span class="r-model">{d.info.model}</span>
+                    <span class="faint">{d.info.vendor}</span>
+                  </span>
+                  {d.info.revision && <span class="faint mono r-rev">{t("home.rev", { n: d.info.revision })}</span>}
+                  <time class="faint" datetime={d.updated} title={fmtDate(d.updated!)} data-relative>{fmtDate(d.updated!)}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+
+    <section class="card pad makers-wide" aria-labelledby="makers-title" data-reveal>
       <div class="section-row">
         <h2 id="makers-title">{t("home.manufacturers")}</h2>
         <a class="btn ghost" href={pageHref("/manufacturers", locale)}>{t("home.allN", { n: manufacturers.length })} <Icon name="next" size={14} /></a>
@@ -233,7 +263,6 @@ const jsonLd = [
         }
       </ul>
     </section>
-  </div>
 
   <section class="block" aria-labelledby="how-title" data-reveal>
     <p class="key">{t("home.howKey")}</p>
@@ -555,18 +584,19 @@ const jsonLd = [
     white-space: nowrap;
   }
 
-  .makers {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 8px;
-    /* The rows share the height the card gets beside "Recently added" */
-    grid-auto-rows: 1fr;
-    flex: 1;
+  .r-rev {
+    flex: none;
+    font-size: 12px;
   }
 
-  .fill {
-    display: flex;
-    flex-direction: column;
+  .makers-wide {
+    margin-top: 16px;
+  }
+
+  .makers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    column-gap: 8px;
   }
 
   .m-name {

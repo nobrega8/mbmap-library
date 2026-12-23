@@ -174,6 +174,7 @@ export const id: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Produsen",
   "home.statRegisters": "Register",
   "home.recent": "Baru ditambahkan",
+  "home.updated": "Pembaruan terbaru",
   "home.allByDate": "Semua menurut tanggal",
   "home.manufacturers": "Produsen",
   "home.allN": "Semua {n}",

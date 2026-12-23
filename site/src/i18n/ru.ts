@@ -181,6 +181,7 @@ export const ru: Partial<Record<keyof typeof en | `${string}.few`, string>> = {
   "home.statManufacturers": "Производители",
   "home.statRegisters": "Регистры",
   "home.recent": "Недавно добавленные",
+  "home.updated": "Последние обновления",
   "home.allByDate": "Все по дате",
   "home.manufacturers": "Производители",
   "home.allN": "Все {n}",

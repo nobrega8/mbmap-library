@@ -172,6 +172,7 @@ export const en = {
   "home.statManufacturers": "Manufacturers",
   "home.statRegisters": "Registers",
   "home.recent": "Recently added",
+  "home.updated": "Latest updates",
   "home.allByDate": "All by date",
   "home.manufacturers": "Manufacturers",
   "home.allN": "All {n}",

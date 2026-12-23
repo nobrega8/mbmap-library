@@ -174,6 +174,7 @@ export const hu: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Gyártók",
   "home.statRegisters": "Regiszterek",
   "home.recent": "Nemrég hozzáadott",
+  "home.updated": "Legutóbbi frissítések",
   "home.allByDate": "Mind dátum szerint",
   "home.manufacturers": "Gyártók",
   "home.allN": "Mind a(z) {n}",

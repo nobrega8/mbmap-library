@@ -174,6 +174,7 @@ export const tr: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "Üretici",
   "home.statRegisters": "Register",
   "home.recent": "Son eklenenler",
+  "home.updated": "Son güncellemeler",
   "home.allByDate": "Tümü, tarihe göre",
   "home.manufacturers": "Üreticiler",
   "home.allN": "Tümü ({n})",

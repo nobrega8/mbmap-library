@@ -173,6 +173,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   "home.statManufacturers": "制造商",
   "home.statRegisters": "寄存器",
   "home.recent": "最近添加",
+  "home.updated": "最近更新",
   "home.allByDate": "按日期查看全部",
   "home.manufacturers": "制造商",
   "home.allN": "全部 {n} 家",
