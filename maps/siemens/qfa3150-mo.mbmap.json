@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Siemens",
+  "model": "QFA3150/MO",
+  "models": [
+    "QFA3150/MO"
+  ],
+  "vendor_website": "https://www.siemens.com",
+  "description": "Room temperature and relative humidity sensor with Modbus RTU",
+  "revision": 1,
+  "source": "Siemens QFA3150/MO data sheet, A6V12297475_en--_a",
+  "sources": [
+    {
+      "title": "Room temperature and humidity sensor QFA3150/MO, A6V12297475_en--_a",
+      "url": "https://sid.siemens.com/api/khub/documents/wrAPGtzMEtAbUJc00QyHYA/content",
+      "note": "Register table in section 4.3 and communication settings in section 4.2.",
+      "accessed": "2026-12-23",
+      "sha256": "e643c2bfce577f83bf0728d817da9831962769031249b7ea6f0c06dad1d95dd5",
+      "date": "2021-01-20"
+    }
+  ],
+  "notes": [
+    "Register numbers are counted from 1 in the document.",
+    "Factory settings: address 1, even parity, baud rate auto. The map lists 19200 baud as a starting point.",
+    "The address, baud rate and format registers cannot be written by the master when the DIP switches set them.",
+    "Written from the manufacturer's manual; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 19200,
+  "parity": "E",
+  "stopbits": 1,
+  "address_base": 1,
+  "x_status": "official",
+  "enums": {
+    "reliability": {"0": "No error", "1": "Bad reliability or unavailable"},
+    "unit": {"0": "Celsius", "1": "Fahrenheit"},
+    "baud": {"0": "Auto", "1": "9600", "2": "19200", "3": "38400", "4": "57600", "5": "76800", "6": "115200"},
+    "format": {"0": "8E1", "1": "8O1", "2": "8N1", "3": "8N2"},
+    "buscfg": {"0": "Ready", "1": "Load", "2": "Discard"}
+  },
+  "registers": [
+    {"name": "Temperature", "group": "Measurements", "area": "holding", "address": 1, "type": "int16", "access": "R", "scale": 0.01, "unit": "°C", "description": "°F when the system unit is Fahrenheit"},
+    {"name": "Temperature reliability", "group": "Measurements", "area": "holding", "address": 2, "type": "uint16", "access": "R", "enum": "reliability"},
+    {"name": "Relative humidity", "group": "Measurements", "area": "holding", "address": 3, "type": "uint16", "access": "R", "scale": 0.01, "unit": "%"},
+    {"name": "Relative humidity reliability", "group": "Measurements", "area": "holding", "address": 4, "type": "uint16", "access": "R", "enum": "reliability"},
+    {"name": "System unit", "group": "Configuration", "area": "holding", "address": 401, "type": "uint16", "access": "RW", "enum": "unit", "description": "Default Celsius"},
+    {"name": "Modbus address", "group": "Communication", "area": "holding", "address": 764, "type": "uint16", "access": "RW", "description": "1 to 247, default 1"},
+    {"name": "Baud rate", "group": "Communication", "area": "holding", "address": 765, "type": "uint16", "access": "RW", "enum": "baud", "description": "Default auto"},
+    {"name": "Transmission format", "group": "Communication", "area": "holding", "address": 766, "type": "uint16", "access": "RW", "enum": "format"},
+    {"name": "Bus configuration command", "group": "Communication", "area": "holding", "address": 768, "type": "uint16", "access": "RW", "enum": "buscfg", "description": "Load applies the new communication settings"},
+    {"name": "Software version major and minor", "group": "Device", "area": "holding", "address": 1286, "type": "uint16", "access": "R", "description": "Major in the high byte, minor in the low byte"},
+    {"name": "Software version build", "group": "Device", "area": "holding", "address": 1287, "type": "uint16", "access": "R"}
+  ]
+}
