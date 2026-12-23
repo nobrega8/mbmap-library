@@ -26,9 +26,11 @@ interface Props {
   noindex?: boolean;
   /** The page has no translation: it is shown in English, with a note */
   untranslated?: boolean;
+  /** The same page as Markdown, for tools that read pages (offered as <link rel="alternate">) */
+  markdownUrl?: string;
 }
 
-const { title, fullTitle = false, description, nav, jsonLd = [], ogType = "website", noindex = false, untranslated = false } = Astro.props;
+const { title, fullTitle = false, description, nav, jsonLd = [], ogType = "website", noindex = false, untranslated = false, markdownUrl } = Astro.props;
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const t = useT(locale);
 // The same page in every language, for the switcher and the hreflang links
@@ -68,6 +70,7 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
     <link rel="canonical" href={canonical} />
     {alternates.map(([l, url]) => <link rel="alternate" hreflang={LOCALE_TAG[l as Locale]} href={url} />)}
     <link rel="alternate" hreflang="x-default" href={alternates[0]![1]} />
+    {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     {
       // First visit to the English page: open it in the language of the browser, unless the visitor
       // already chose a language in the menu. Pages in other languages are never redirected.
@@ -229,6 +232,7 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
 
     <script>
       import "../scripts/shell.ts";
+      import "../scripts/events.ts";
     </script>
   </body>
 </html>

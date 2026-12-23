@@ -9,10 +9,11 @@ import StatusBadge from "../../components/StatusBadge.astro";
 import VendorTile from "../../components/VendorTile.astro";
 import { type Device, otherModels as others, rawUrl, registry } from "../../lib/registry.ts";
 import { REGISTER_COLUMNS, REGISTER_PAGE, registerRow, roleTitle } from "../../lib/register-row.ts";
-import { AREAS, AREA_TAG, IDENTIFY_FUNCTION, OBJECT_NAME, ROLE_INFO, orderTag, typeLabel } from "../../lib/mbmap.ts";
+import { AREAS, AREA_TAG, IDENTIFY_FUNCTION, hex, OBJECT_NAME, ROLE_INFO, orderTag, typeLabel } from "../../lib/mbmap.ts";
 import { languageNameIn } from "../../lib/languages.ts";
 import { LINKS, SITE_NAME, deviceLinks } from "../../lib/site.ts";
 import { EXPORTS, exportPath } from "../../lib/exports.ts";
+import { overview, similarDevices } from "../../lib/overview.ts";
 
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const t = useT(locale);
@@ -39,6 +40,19 @@ const hasRtu = info.protocol.includes("rtu");
 const firstRows = info.registers.slice(0, REGISTER_PAGE).map((r) => registerRow(r, "", locale)).join("");
 const pages = Math.ceil(info.registers.length / REGISTER_PAGE);
 const kb = (n: number) => (n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+
+// Text of its own for the English page, from the map: the register table has the same shape on every page
+const isEn = locale === DEFAULT_LOCALE;
+const ov = isEn ? overview(d) : null;
+const similar = isEn ? similarDevices(d) : [];
+const GUIDE_LINKS = [
+  ["modbus-address-off-by-one", "Addresses off by one"],
+  ["byte-and-word-order", "Byte and word order"],
+  ["scaling-and-units", "Scaling and units"],
+  ["modbus-timeout-no-response", "Timeouts, no response"],
+] as const;
+const markdownUrl = isEn ? new URL(`${localizeUrl(d.url, locale)}.md`.replace(/\/+\.md$/, ".md"), Astro.site).href : undefined;
+const pageTitle = isEn ? `${name} Modbus Register Map: ${num(d.registerCount)} registers` : t("d.title", { name });
 
 const areaCount = (a: (typeof AREAS)[number], n: number) => count(locale, n, `areaN.${a}`);
 const areaSummary = areas.map((a) => areaCount(a, d.areaCounts[a]!)).join(", ");
@@ -113,14 +127,14 @@ const accessCounts = { R: 0, W: 0, RW: 0 };
 for (const r of info.registers) accessCounts[r.access]++;
 ---
 
-<Base title={t("d.title", { name })} description={description} nav="devices" jsonLd={jsonLd} ogType="article">
+<Base title={pageTitle} description={description} nav="devices" jsonLd={jsonLd} ogType="article" markdownUrl={markdownUrl}>
   <ol class="crumbs">
     <li><a href={pageHref("/devices", locale)}>{t("nav.devices")}</a></li>
     <li><a href={pageHref(`/manufacturers/${d.vendorSlug}`, locale)}>{info.vendor}</a></li>
     <li aria-current="page">{info.model}</li>
   </ol>
 
-  <article class="stack">
+  <article class="stack" data-map-path={d.path}>
     <header class="card pad dev-head">
       <div class="dev-title">
         <VendorTile name={info.vendor} slug={d.vendorSlug} large />
@@ -204,6 +218,38 @@ for (const r of info.registers) accessCounts[r.access]++;
         <a class="btn big" href={links.problem}><Icon name="issue" /> {t("d.report")}</a>
       </div>
     </header>
+
+    {
+      ov && (
+        <section class="card pad prose overview" aria-labelledby="ov-title">
+          <h2 id="ov-title" class="key">About this map</h2>
+          {ov.paragraphs.map((p) => <p>{p}</p>)}
+          {ov.keyRegisters.length > 0 && (
+            <>
+              <h3>Registers you are likely to read first</h3>
+              <ul class="key-regs">
+                {ov.keyRegisters.map((r) => (
+                  <li>
+                    <strong>{r.name}</strong>
+                    <span class="faint"> · {AREA_TAG[r.area]} {r.address} · {typeLabel(r)}{r.unit ? ` · ${r.unit}` : ""}{r.scale && r.scale !== 1 ? ` · ×${r.scale}` : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {ov.example && (
+            <>
+              <h3>Example: reading {ov.example.register.name}</h3>
+              <p>
+                Send function <code>{String(ov.example.fn).padStart(2, "0")}</code> to unit <code>{ov.example.unitId}</code>, start address <code>{ov.example.wire}</code> (<code>{hex(ov.example.wire)}</code>
+                {ov.example.modicon ? <>, Modicon <code>{ov.example.modicon}</code></> : null}), quantity <code>{ov.example.quantity}</code>. The request, before the CRC on a serial line or behind the MBAP header on TCP:
+                <code>{ov.example.hexBytes}</code>. If the value comes back shifted by one register or a 32-bit value looks wrong, see <a href={pageHref("/guides/modbus-address-off-by-one", locale)}>addresses off by one</a> and <a href={pageHref("/guides/byte-and-word-order", locale)}>byte and word order</a>.
+              </p>
+            </>
+          )}
+        </section>
+      )
+    }
 
     <div class="dev-grid">
       <section class="card pad" aria-labelledby="conn-title">
@@ -451,6 +497,32 @@ for (const r of info.registers) accessCounts[r.access]++;
       )
     }
 
+    {
+      similar.length > 0 && (
+        <section class="card pad" aria-labelledby="sim-title">
+          <h2 id="sim-title" class="key">Devices with similar registers</h2>
+          <ul class="related">
+            {similar.map((x) => (
+              <li><a href={localizeUrl(x.url, locale)}>{x.info.vendor} {x.info.model}</a></li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      isEn && (
+        <section class="card pad" aria-labelledby="gd-title">
+          <h2 id="gd-title" class="key">Troubleshooting a {name}</h2>
+          <ul class="related">
+            {GUIDE_LINKS.map(([slug, label]) => (
+              <li><a href={pageHref(`/guides/${slug}`, locale)}>{label}</a></li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
     <section class="card pad help" aria-labelledby="help-title">
       <h2 id="help-title" class="key">{t("d.helpTitle")}</h2>
       <ul class="help-list">
@@ -468,6 +540,38 @@ for (const r of info.registers) accessCounts[r.access]++;
 </script>
 
 <style>
+  .overview h3 {
+    margin: 16px 0 4px;
+    font-size: 14px;
+  }
+
+  .overview p {
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+
+  .key-regs {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+
+  .overview h3 {
+    margin: 16px 0 4px;
+    font-size: 14px;
+  }
+
+  .overview p {
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+
+  .key-regs {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+
   .related {
     display: flex;
     flex-wrap: wrap;

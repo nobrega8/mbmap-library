@@ -194,6 +194,7 @@ function itemHtml(h: Hit, i: number, q: string): string {
 
 function render(q: string, note = "") {
   if (!hits.length) {
+    if (q) document.dispatchEvent(new CustomEvent("mb:nomatch", { detail: q }));
     list.innerHTML = q
       ? `<li class="empty"><strong>${tr("search.noMatch", { q: escapeHtml(q) })}</strong>${note || `${tr("search.noMatchHint")} <a href="${pageHref("/contribute", locale)}">${tr("search.requestOrAdd")}</a>.`}</li>`
       : `<li class="empty">${note || tr("search.type")}</li>`;
