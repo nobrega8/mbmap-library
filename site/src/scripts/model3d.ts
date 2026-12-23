@@ -64,6 +64,8 @@ const MATERIAL: Record<string, [number, number, number]> = {
   accent: [0.4, 0.12, 0],
   marking: [0.4, 0.12, 0],
   connector: [0.3, 0, 0],
+  highlight: [0.4, 0.15, 0],
+  "led-display": [0.6, 0.2, 0],
 };
 
 /** Triangles (position and normal) and edge lines of one solid. */
@@ -165,7 +167,7 @@ export function draw(host: HTMLElement) {
   const readColors = () => {
     const style = getComputedStyle(host);
     colors = {};
-    for (const role of ["case", "case-dark", "screen", "lcd-green", "metal", "control", "signal", "accent", "marking", "connector", "edge"]) {
+    for (const role of ["case", "case-dark", "screen", "lcd-green", "metal", "control", "signal", "accent", "marking", "connector", "highlight", "led-display", "edge"]) {
       const hex = style.getPropertyValue(`--m3d-${role}`).trim().slice(1);
       colors[role] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Vec;
     }
