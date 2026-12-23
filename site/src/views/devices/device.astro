@@ -370,7 +370,7 @@ for (const r of info.registers) accessCounts[r.access]++;
       {
         (info.sources.length > 0 || info.source || info.notes.length > 0) && (
         <details class="fold dev-src">
-          <summary><h2 id="src-title">{t("d.sourcesNotes")}</h2><span class="count-n mono">{info.notes.length || ""}</span><Icon name="down" size={16} /></summary>
+          <summary><h2 id="src-title"><Icon name="library" size={18} /> {t("d.sourcesNotes")}</h2><span class="count-n mono">{info.notes.length || ""}</span><Icon name="down" size={16} /></summary>
           <div class="fold-body" id="sources">
             {info.sources.length > 0 && (
               <ul class="sources">
@@ -400,7 +400,7 @@ for (const r of info.registers) accessCounts[r.access]++;
       {
         hasIdentity && (
         <details class="fold dev-ident">
-          <summary><h2 id="id-title">{t("d.identity")}</h2><Icon name="down" size={16} /></summary>
+          <summary><h2 id="id-title"><Icon name="fingerprint" size={18} /> {t("d.identity")}</h2><Icon name="down" size={16} /></summary>
           <div class="fold-body" id="identity">
             <p class="faint small">
               {t("d.identityIntro", { and48: identify ? t("d.identityIntroAnd") : "" })}
@@ -456,7 +456,7 @@ for (const r of info.registers) accessCounts[r.access]++;
       }
 
         <details class="fold dev-facts">
-          <summary><h2 id="map-title">{t("d.map")}</h2><Icon name="down" size={16} /></summary>
+          <summary><h2 id="map-title"><Icon name="mapFile" size={18} /> {t("d.map")}</h2><Icon name="down" size={16} /></summary>
           <div class="fold-body">
         <dl class="facts">
           <dt>{t("d.registers")}</dt>
@@ -486,7 +486,7 @@ for (const r of info.registers) accessCounts[r.access]++;
       {
         ov && (
         <details class="fold overview">
-          <summary><h2 id="ov-title">About this map</h2><Icon name="down" size={16} /></summary>
+          <summary><h2 id="ov-title"><Icon name="about" size={18} /> About this map</h2><Icon name="down" size={16} /></summary>
           <div class="fold-body">
           <div class="ov-cols">
           <div class="ov-text">
@@ -528,7 +528,7 @@ for (const r of info.registers) accessCounts[r.access]++;
     {
       related.length > 0 && (
         <section class="more" aria-labelledby="rel-title">
-          <h2 id="rel-title" class="key">{t("d.moreMaps", { vendor: info.vendor })}</h2>
+          <h2 id="rel-title" class="key"><Icon name="layers" size={14} /> {t("d.moreMaps", { vendor: info.vendor })}</h2>
           <ul class="related">
             {related.map((x) => (
               <li><a href={localizeUrl(x.url, locale)}>{x.info.model}</a></li>
@@ -544,7 +544,7 @@ for (const r of info.registers) accessCounts[r.access]++;
     {
       similar.length > 0 && (
         <section class="more" aria-labelledby="sim-title">
-          <h2 id="sim-title" class="key">Devices with similar registers</h2>
+          <h2 id="sim-title" class="key"><Icon name="similar" size={14} /> Devices with similar registers</h2>
           <ul class="related">
             {similar.map((x) => (
               <li><a href={localizeUrl(x.url, locale)}>{x.info.vendor} {x.info.model}</a></li>
@@ -557,7 +557,7 @@ for (const r of info.registers) accessCounts[r.access]++;
     {
       isEn && (
         <section class="more" aria-labelledby="gd-title">
-          <h2 id="gd-title" class="key">Troubleshooting a {name}</h2>
+          <h2 id="gd-title" class="key"><Icon name="wrench" size={14} /> Troubleshooting a {name}</h2>
           <ul class="related">
             {GUIDE_LINKS.map(([slug, label]) => (
               <li><a href={pageHref(`/guides/${slug}`, locale)}>{label}</a></li>
@@ -568,7 +568,7 @@ for (const r of info.registers) accessCounts[r.access]++;
     }
 
     <section class="more help" aria-labelledby="help-title">
-      <h2 id="help-title" class="key">{t("d.helpTitle")}</h2>
+      <h2 id="help-title" class="key"><Icon name="helping" size={14} /> {t("d.helpTitle")}</h2>
       <ul class="help-list">
         <li><a href={links.testReport}><Icon name="verified" /> {t("d.helpTested")}</a><span class="faint">{t("d.helpTestedHint")}</span></li>
         <li><a href={links.edit}><Icon name="edit" /> {t("d.suggest")}</a><span class="faint">{t("d.helpEditHint")}</span></li>
@@ -811,23 +811,38 @@ for (const r of info.registers) accessCounts[r.access]++;
     display: none;
   }
 
+  .fold summary h2,
+  .more h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .more h2 {
+    gap: 7px;
+  }
+
+  .fold summary h2 :global(.icon) {
+    color: var(--text-2);
+  }
+
   .fold summary h2 {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
   }
 
-  .fold summary :global(.icon) {
+  .fold summary > :global(.icon) {
     margin-left: auto;
     color: var(--text-3);
     transition: transform 0.2s var(--ease);
   }
 
-  .fold[open] summary :global(.icon) {
+  .fold[open] summary > :global(.icon) {
     transform: rotate(180deg);
   }
 
-  .fold:global(.closing) summary :global(.icon) {
+  .fold:global(.closing) summary > :global(.icon) {
     transform: none;
   }
 
