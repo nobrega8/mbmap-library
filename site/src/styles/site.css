@@ -1195,50 +1195,81 @@ mark {
 
 .table.regs {
   table-layout: fixed;
-  min-width: 920px;
+  min-width: 720px;
 }
 
-.regs th.c-area {
-  width: 52px;
-}
 .regs th.c-address {
-  width: 96px;
-}
-.regs th.c-name {
-  width: 30%;
+  width: 128px;
 }
 .regs th.c-type {
-  width: 148px;
+  width: 176px;
+}
+.regs th.c-value {
+  width: 128px;
 }
 .regs th.c-access {
-  width: 64px;
-}
-.regs th.c-unit {
-  width: 64px;
-}
-.regs th.c-scale {
-  width: 96px;
+  width: 72px;
 }
 
 .regs td {
-  padding-top: 4px;
-  padding-bottom: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
 }
 
 .regs .mono {
   font-size: 12.5px;
 }
 
-.regs .c-desc {
-  color: var(--text-3);
+.regs .c-address {
+  white-space: nowrap;
+}
+.regs .c-address .area {
+  display: inline-block;
+  min-width: 26px;
+}
+.regs .c-address .addr {
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.regs .c-access,
-.regs .c-scale {
+.regs .desc {
+  display: -webkit-box;
+  margin-top: 3px;
+  max-width: 68ch;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.regs .unit {
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+.regs .c-access {
   color: var(--text-2);
+}
+
+/* sixteen cells, bit 15 on the left; the taken ones are inked */
+.bitmap {
+  display: block;
+  position: relative;
+  width: 111px;
+  height: 8px;
+  margin-top: 6px;
+  background: repeating-linear-gradient(90deg, rgb(var(--fg-rgb) / 0.12) 0 6px, transparent 6px 7px);
+}
+.bitmap::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(var(--from) * 7px);
+  width: calc(var(--n) * 7px - 1px);
+  background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 7px);
 }
 
 .area {
@@ -1295,6 +1326,22 @@ tr:hover .copy,
   .copy {
     opacity: 1;
   }
+}
+
+.table .reg-group th {
+  position: static;
+  padding: 26px 10px 8px;
+  border-bottom: 1px solid var(--border-strong, var(--border));
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-transform: none;
+}
+
+.table tbody.grouped .grp {
+  display: none;
 }
 
 .reg-name {
@@ -1421,14 +1468,17 @@ tr.open td {
     display: none;
   }
   .table.regs,
-  .table.regs tbody {
+  .table.regs tbody,
+  .table.regs .reg-group,
+  .table.regs .reg-group th {
     display: block;
   }
-  .table.regs tbody tr:not(.reg-detail) {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    gap: 0 8px;
-    padding: 8px 2px;
+  .table.regs tbody tr:not(.reg-detail, .reg-group) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding: 14px 2px;
     border-bottom: 1px solid var(--border);
   }
   .table.regs td {
@@ -1436,39 +1486,23 @@ tr.open td {
     border: 0;
     background: none !important;
   }
-  .regs .c-area {
-    grid-row: 1;
-    grid-column: 1;
-    align-self: center;
-  }
-  .regs .c-addr {
-    grid-row: 1;
-    grid-column: 2;
-  }
   .regs .c-name {
-    grid-row: 1;
-    grid-column: 3;
+    order: -1;
+    flex: 1 0 100%;
   }
-  .regs .c-type,
-  .regs .c-access,
-  .regs .c-unit,
-  .regs .c-scale {
-    grid-row: 2;
-    display: inline;
-    font-size: 12px;
+  .regs .reg-name {
+    flex-wrap: wrap;
+    row-gap: 0;
   }
-  .regs .c-type {
-    grid-column: 1 / 3;
+  .regs .reg-name .nm {
+    white-space: normal;
+    text-align: left;
   }
-  .regs .c-access,
-  .regs .c-unit,
-  .regs .c-scale {
+  .regs .c-access {
+    margin-left: auto;
+  }
+  .regs .bitmap {
     display: none;
-  }
-  .regs .c-desc {
-    grid-row: 2;
-    grid-column: 3;
-    font-size: 12px;
   }
   .regs .copy {
     display: none;

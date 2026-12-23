@@ -4,7 +4,7 @@
 // read with the same code the build uses.
 
 import { parseMap, type MapInfo, type Register } from "../lib/normalize.ts";
-import { REGISTER_COLUMNS, REGISTER_PAGE, registerDetail, registerRow } from "../lib/register-row.ts";
+import { REGISTER_COLUMNS, REGISTER_PAGE, registerDetail, registerRow, registerRows } from "../lib/register-row.ts";
 import { fold, parseInteger } from "../lib/mbmap.ts";
 import { count as countOf } from "../i18n/index.ts";
 import { LOCALE_TAG } from "../i18n/locales.ts";
@@ -76,6 +76,15 @@ document.querySelectorAll<HTMLAnchorElement>("[data-tab-link]").forEach((a) =>
 );
 if (location.hash === "#raw") selectTab("raw");
 
+// A link to a folded section opens it.
+function openTarget() {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  const fold = el ? el.closest("details") : null;
+  if (fold) fold.open = true;
+}
+addEventListener("hashchange", openTarget);
+openTarget();
+
 // ── registers ──
 function matches(r: Register, words: string[], num: number | null): boolean {
   if (num != null && (r.address === num || r.wire === num)) return true;
@@ -108,16 +117,17 @@ function render(animate = true) {
   page = Math.min(page, pages);
   const query = q.value.trim();
   const mark = /^0x/i.test(query) ? "" : query;
-  body.innerHTML = regs
-    .slice((page - 1) * REGISTER_PAGE, page * REGISTER_PAGE)
-    .map((r) => {
-      const row = registerRow(r, mark, locale);
-      return open.has(r.i)
-        ? row.replace('aria-expanded="false"', 'aria-expanded="true"').replace("<tr ", '<tr class="open" ') +
-            registerDetail(r, addressBase, REGISTER_COLUMNS.length, locale)
-        : row;
-    })
-    .join("");
+  const shown = regs.slice((page - 1) * REGISTER_PAGE, page * REGISTER_PAGE);
+  const one = (r: Register) => {
+    const row = registerRow(r, mark, locale);
+    return open.has(r.i)
+      ? row.replace('aria-expanded="false"', 'aria-expanded="true"').replace("<tr ", '<tr class="open" ') +
+          registerDetail(r, addressBase, REGISTER_COLUMNS.length, locale)
+      : row;
+  };
+  // Group headings only in the map's own order: any other order scatters the groups.
+  body.classList.toggle("grouped", !sort.value);
+  body.innerHTML = sort.value ? shown.map(one).join("") : registerRows(shown, one);
   if (animate) staggerRows(body);
   const total = map.registers.length;
   count.textContent = regs.length === total ? countOf(locale, total, "register") : trans("count.of", { n: countOf(locale, regs.length, "register"), total: total.toLocaleString(LOCALE_TAG[locale]) });
@@ -226,3 +236,7 @@ $("raw-copy")!.addEventListener("click", () =>
     more.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setTimeout(() => (more.open = false), 50)));
   }
 }
+
+// The 3D model, where the map has one; its code is loaded only then.
+const m3d = document.querySelector<HTMLElement>(".m3d");
+if (m3d) import("./model3d.ts").then((m) => m.draw(m3d));

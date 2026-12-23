@@ -361,6 +361,15 @@ export function mapFile(d: Device): Buffer {
   return readFileSync(join(registry().libraryDir, d.path));
 }
 
+/** The 3D model of a map (site/models3d, docs/3d-models.md), or null. */
+export function modelFile(mapPath: string): string | null {
+  try {
+    return readFileSync(join(siteRoot(), mapPath.replace(/^maps\//, "models3d/").replace(/\.mbmap\.json$/, ".mb3d.json")), "utf8");
+  } catch {
+    return null;
+  }
+}
+
 export function libraryFile(name: string): string | null {
   try {
     return readFileSync(join(registry().libraryDir, name), "utf8");

@@ -7,8 +7,8 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import VendorTile from "../../components/VendorTile.astro";
-import { type Device, otherModels as others, rawUrl, registry } from "../../lib/registry.ts";
-import { REGISTER_COLUMNS, REGISTER_PAGE, registerRow, roleTitle } from "../../lib/register-row.ts";
+import { type Device, modelFile, otherModels as others, rawUrl, registry } from "../../lib/registry.ts";
+import { REGISTER_COLUMNS, REGISTER_PAGE, registerRow, registerRows, roleTitle } from "../../lib/register-row.ts";
 import { AREAS, AREA_TAG, IDENTIFY_FUNCTION, hex, OBJECT_NAME, ROLE_INFO, orderTag, typeLabel } from "../../lib/mbmap.ts";
 import { languageNameIn } from "../../lib/languages.ts";
 import { LINKS, SITE_NAME, deviceLinks } from "../../lib/site.ts";
@@ -31,13 +31,16 @@ const original = d.variants.find((v) => v.tag === "en");
 const stem = fileName.replace(/\.mbmap\.json$/, "");
 const exportsList = EXPORTS.map((f) => ({ ...f, url: href(`/${exportPath(d.path, f.ext)}`), blurb: t(f.ext === ".csv" ? "d.csvDesc" : "d.haDesc"), file: `${stem}${f.ext}` }));
 const otherModels = others(d);
+// A translation of a map shows the model of the English original
+const originalPath = d.variants.find((v) => v.tag === "en")?.path ?? d.path;
+const model = modelFile(originalPath);
 const maker = registry().manufacturers.find((m) => m.slug === d.vendorSlug);
 const related = (maker?.devices ?? []).filter((x) => x.path !== d.path).slice(0, 12);
 const relatedMore = (maker?.devices.length ?? 1) - 1 - related.length;
 const areas = AREAS.filter((a) => d.areaCounts[a]);
 const hasTcp = info.protocol.includes("tcp");
 const hasRtu = info.protocol.includes("rtu");
-const firstRows = info.registers.slice(0, REGISTER_PAGE).map((r) => registerRow(r, "", locale)).join("");
+const firstRows = registerRows(info.registers.slice(0, REGISTER_PAGE), (r) => registerRow(r, "", locale));
 const pages = Math.ceil(info.registers.length / REGISTER_PAGE);
 const kb = (n: number) => (n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
 
@@ -135,26 +138,122 @@ for (const r of info.registers) accessCounts[r.access]++;
   </ol>
 
   <article class="stack" data-map-path={d.path}>
-    <header class="card pad dev-head">
-      <div class="dev-title">
-        <VendorTile name={info.vendor} slug={d.vendorSlug} large />
-        <div class="dev-name">
-          <h1>
-            <a class="vendor-link" href={pageHref(`/manufacturers/${d.vendorSlug}`, locale)}>{info.vendor}</a>
-            {info.model}
-            <span class="h1-sub">{t("d.h1sub")}</span>
-          </h1>
-          {otherModels.length > 0 && <p class="faint covers">{t("d.alsoCovers", { list: otherModels.join(", ") })}</p>}
+    <header class="dev-head">
+      <div class="dev-intro">
+        <div class="dev-title">
+          <VendorTile name={info.vendor} slug={d.vendorSlug} large />
+          <div class="dev-name">
+            <h1>
+              <a class="vendor-link" href={pageHref(`/manufacturers/${d.vendorSlug}`, locale)}>{info.vendor}</a>
+              {info.model}
+              <span class="h1-sub">{t("d.h1sub")}</span>
+            </h1>
+            {otherModels.length > 0 && <p class="faint covers">{t("d.alsoCovers", { list: otherModels.join(", ") })}</p>}
+          </div>
+        </div>
+        {info.description && <p class="dev-desc" lang={d.language}>{info.description}</p>}
+        <ul class="chips" aria-label={t("d.summary")}>
+          <li><StatusBadge status={d.status} /></li>
+          <li><span class="mono">{num(d.registerCount)}</span> {t("d.registersChip")}</li>
+          {hasIdentity && <li title={t("d.identityTitle")}><a href="#identity">{t("d.identityChip", { list: identityRoles.map(roleLabel).join(", ").toLowerCase() })}</a></li>}
+          {info.notes.length > 0 && <li><a href="#sources">{t("d.sourcesNotes")} <span class="mono">{info.notes.length}</span></a></li>}
+        </ul>
+        <div class="actions">
+        <div class="split">
+          <a class="btn primary big" href={fileUrl} download={fileName}>
+            <Icon name="download" /> {t("d.download")}
+          </a>
+          <details class="split-more">
+            <summary class="btn primary big" aria-label={t("d.otherFormats")}><Icon name="down" size={16} /></summary>
+            <ul class="split-menu">
+              {exportsList.map((f) => (
+                <li>
+                  <a href={f.url} download={f.file}>
+                    <strong>{f.label}</strong>
+                    <small>{f.blurb}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+          <a class="btn big" href="#raw" data-tab-link="raw"><Icon name="raw" /> {t("d.rawJson")}</a>
+          <a class="btn big" href={links.source}><Icon name="github" /> {t("d.viewGithub")}</a>
         </div>
       </div>
-      {info.description && <p class="dev-desc" lang={d.language}>{info.description}</p>}
-      <ul class="chips" aria-label={t("d.summary")}>
-        <li><StatusBadge status={d.status} /></li>
-        <li><span class="mono">{num(d.registerCount)}</span> {t("d.registersChip")}</li>
-        {said("protocol") && <li>{protocolName(locale, info.protocol)}</li>}
-        {info.revision && <li>{t("d.revision")} <span class="mono">{info.revision}</span>{info.revised && <span class="faint"> · {info.revised}</span>}</li>}
-        {hasIdentity && <li title={t("d.identityTitle")}>{t("d.identityChip", { list: identityRoles.map(roleLabel).join(", ").toLowerCase() })}</li>}
-      </ul>
+      {model && (
+        <div class="m3d" data-model={model} hidden>
+          <canvas tabindex="0" role="img" aria-label={t("d.model3d", { name })}></canvas>
+          <p class="faint">
+            <button type="button" data-pause={t("d.model3dPause")} data-play={t("d.model3dPlay")}>{t("d.model3dPause")}</button>
+          </p>
+        </div>
+      )}
+    </header>
+
+      <section class="card dev-conn" aria-labelledby="conn-title">
+        <h2 id="conn-title" class="sr-only">{t("d.communication")}</h2>
+        <dl class="conn">
+          <div>
+            <dt>{t("d.protocol")}</dt>
+            <dd><span class="big">{protocolName(locale, info.protocol)}</span>{!said("protocol") && <span class="def">{t("d.default")}</span>}</dd>
+          </div>
+          <div>
+            <dt>{t("d.unitId")}</dt>
+            <dd><span class="big mono">{info.unitId}</span>{!said("unit_id") && <span class="def">{t("d.default")}</span>}</dd>
+          </div>
+          {hasTcp && (
+            <div>
+              <dt>{t("d.tcpPort")}</dt>
+              <dd><span class="big mono">{info.port}</span>{!said("port") && <span class="def">{t("d.default")}</span>}</dd>
+            </div>
+          )}
+          {hasRtu && (
+            <div>
+              <dt>{t("d.serial")}</dt>
+              <dd>
+                <span class="big mono">{info.baudrate} {info.databits}{info.parity}{info.stopbits}</span>
+                <span class="sub">{t("d.serialLong", { baud: info.baudrate, data: info.databits, parity: parityName(locale, info.parity).toLowerCase(), stop: info.stopbits, stopWord: t(pluralKey(locale, info.stopbits, "d.stopBit")) })}</span>
+                {!["baudrate", "parity", "databits", "stopbits"].some(said) && <span class="def">{t("d.defaults")}</span>}
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>{t("d.byteWord")}</dt>
+            <dd>
+              <span class="big mono">{orderTag(info.byteOrder, info.wordOrder)}</span>
+              <span class="sub">{t("d.orderLong", { bytes: info.byteOrder, words: t(info.wordOrder === "big" ? "d.wordsHigh" : "d.wordsLow") })}</span>
+              {!said("byte_order") && !said("word_order") && <span class="def">{t("d.default")}</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("d.addresses")}</dt>
+            <dd>
+              <span class="big">{t("d.baseN", { n: info.addressBase })}</span>
+              {info.addressBase === 1 && <span class="sub">{t("d.wireAddress")}</span>}
+              {!said("address_base") && <span class="def">{t("d.default")}</span>}
+            </dd>
+          </div>
+          {said("max_read_registers") && (
+            <div><dt>{t("d.maxRead")}</dt><dd><Fragment set:html={t("d.maxReadValue", { n: `<span class="big mono">${info.maxReadRegisters}</span>` })} /></dd></div>
+          )}
+          {said("max_read_bits") && (
+            <div><dt>{t("d.maxReadBits")}</dt><dd><Fragment set:html={t("d.maxReadBitsValue", { n: `<span class="big mono">${info.maxReadBits}</span>` })} /></dd></div>
+          )}
+        </dl>
+        <p class="faint conn-note">{t("d.connDefaults")}</p>
+      </section>
+
+      <div class="dev-trust">
+      <div class={`note ${d.status ?? "unofficial"}`}>
+        <Icon name={d.status === "verified" ? "verified" : "warning"} size={15} />
+        <p>
+          <strong>{d.status ? statusLabel(locale, d.status) : t("status.none")}:</strong>
+          {statusNote}
+          {d.status !== "verified" && ` ${t("d.checkBefore")}`}
+          {d.status !== "verified" && <> {t("d.testedIt")} <a href={links.testReport}>{t("d.reportTest")}</a>.</>}
+        </p>
+      </div>
       {
         d.variants.length > 1 && (
           <nav class="langswitch" aria-label={t("d.langLabel")}>
@@ -184,218 +283,7 @@ for (const r of info.registers) accessCounts[r.access]++;
           </div>
         )
       }
-      <div class={`note ${d.status ?? "unofficial"}`}>
-        <Icon name={d.status === "verified" ? "verified" : "warning"} size={15} />
-        <p>
-          <strong>{d.status ? statusLabel(locale, d.status) : t("status.none")}:</strong>
-          {statusNote}
-          {d.status !== "verified" && ` ${t("d.checkBefore")}`}
-          {d.status !== "verified" && <> {t("d.testedIt")} <a href={links.testReport}>{t("d.reportTest")}</a>.</>}
-        </p>
       </div>
-      <div class="actions">
-        <div class="split">
-          <a class="btn primary big" href={fileUrl} download={fileName}>
-            <Icon name="download" /> {t("d.download")}
-          </a>
-          <details class="split-more">
-            <summary class="btn primary big" aria-label={t("d.otherFormats")}><Icon name="down" size={16} /></summary>
-            <ul class="split-menu">
-              {exportsList.map((f) => (
-                <li>
-                  <a href={f.url} download={f.file}>
-                    <strong>{f.label}</strong>
-                    <small>{f.blurb}</small>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </div>
-        <a class="btn big" href="#raw" data-tab-link="raw"><Icon name="raw" /> {t("d.rawJson")}</a>
-        <a class="btn big" href={links.source}><Icon name="github" /> {t("d.viewGithub")}</a>
-        <a class="btn big" href={links.edit} title={t("d.suggestTitle")}><Icon name="edit" /> {t("d.suggest")}</a>
-        <a class="btn big" href={links.problem}><Icon name="issue" /> {t("d.report")}</a>
-      </div>
-    </header>
-
-    {
-      ov && (
-        <section class="card pad prose overview" aria-labelledby="ov-title">
-          <h2 id="ov-title" class="key">About this map</h2>
-          {ov.paragraphs.map((p) => <p>{p}</p>)}
-          {ov.keyRegisters.length > 0 && (
-            <>
-              <h3>Registers you are likely to read first</h3>
-              <ul class="key-regs">
-                {ov.keyRegisters.map((r) => (
-                  <li>
-                    <strong>{r.name}</strong>
-                    <span class="faint"> · {AREA_TAG[r.area]} {r.address} · {typeLabel(r)}{r.unit ? ` · ${r.unit}` : ""}{r.scale && r.scale !== 1 ? ` · ×${r.scale}` : ""}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          {ov.example && (
-            <>
-              <h3>Example: reading {ov.example.register.name}</h3>
-              <p>
-                Send function <code>{String(ov.example.fn).padStart(2, "0")}</code> to unit <code>{ov.example.unitId}</code>, start address <code>{ov.example.wire}</code> (<code>{hex(ov.example.wire)}</code>
-                {ov.example.modicon ? <>, Modicon <code>{ov.example.modicon}</code></> : null}), quantity <code>{ov.example.quantity}</code>. The request, before the CRC on a serial line or behind the MBAP header on TCP:
-                <code>{ov.example.hexBytes}</code>. If the value comes back shifted by one register or a 32-bit value looks wrong, see <a href={pageHref("/guides/modbus-address-off-by-one", locale)}>addresses off by one</a> and <a href={pageHref("/guides/byte-and-word-order", locale)}>byte and word order</a>.
-              </p>
-            </>
-          )}
-        </section>
-      )
-    }
-
-    <div class="dev-grid">
-      <section class="card pad" aria-labelledby="conn-title">
-        <h2 id="conn-title" class="key">{t("d.communication")}</h2>
-        <dl class="facts">
-          <dt>{t("d.protocol")}</dt>
-          <dd>{protocolName(locale, info.protocol)}{!said("protocol") && <span class="def">{t("d.default")}</span>}</dd>
-          <dt>{t("d.unitId")}</dt>
-          <dd class="mono">{info.unitId}{!said("unit_id") && <span class="def">{t("d.default")}</span>}</dd>
-          {hasTcp && <><dt>{t("d.tcpPort")}</dt><dd class="mono">{info.port}{!said("port") && <span class="def">{t("d.default")}</span>}</dd></>}
-          {
-            hasRtu && (
-              <>
-                <dt>{t("d.serial")}</dt>
-                <dd>
-                  <span class="mono">{info.baudrate} {info.databits}{info.parity}{info.stopbits}</span>
-                  <span class="faint"> · {t("d.serialLong", { baud: info.baudrate, data: info.databits, parity: parityName(locale, info.parity).toLowerCase(), stop: info.stopbits, stopWord: t(pluralKey(locale, info.stopbits, "d.stopBit")) })}</span>
-                  {!["baudrate", "parity", "databits", "stopbits"].some(said) && <span class="def">{t("d.defaults")}</span>}
-                </dd>
-              </>
-            )
-          }
-          <dt>{t("d.byteWord")}</dt>
-          <dd>
-            <span class="mono">{orderTag(info.byteOrder, info.wordOrder)}</span>
-            <span class="faint"> · {t("d.orderLong", { bytes: info.byteOrder, words: t(info.wordOrder === "big" ? "d.wordsHigh" : "d.wordsLow") })}</span>
-            {!said("byte_order") && !said("word_order") && <span class="def">{t("d.default")}</span>}
-          </dd>
-          <dt>{t("d.addresses")}</dt>
-          <dd>{t("d.baseN", { n: info.addressBase })}{info.addressBase === 1 && <span class="faint"> · {t("d.wireAddress")}</span>}{!said("address_base") && <span class="def">{t("d.default")}</span>}</dd>
-          {said("max_read_registers") && <><dt>{t("d.maxRead")}</dt><dd><Fragment set:html={t("d.maxReadValue", { n: `<span class="mono">${info.maxReadRegisters}</span>` })} /></dd></>}
-          {said("max_read_bits") && <><dt>{t("d.maxReadBits")}</dt><dd><Fragment set:html={t("d.maxReadBitsValue", { n: `<span class="mono">${info.maxReadBits}</span>` })} /></dd></>}
-        </dl>
-        <p class="faint small">{t("d.connDefaults")}</p>
-      </section>
-
-      <section class="card pad" aria-labelledby="map-title">
-        <h2 id="map-title" class="key">{t("d.map")}</h2>
-        <dl class="facts">
-          <dt>{t("d.registers")}</dt>
-          <dd>
-            {areas.map((a, i) => <>{i > 0 && ", "}<span class="mono">{d.areaCounts[a]}</span> {translate(locale, pluralKey(locale, d.areaCounts[a]!, `areaN.${a}`))}</>)}
-            {info.skipped > 0 && <span class="faint"> · {t("d.notShown", { n: info.skipped })}</span>}
-          </dd>
-          {groups.length > 0 && <><dt>{t("d.groups")}</dt><dd>{groups.length}</dd></>}
-          {info.enumCount > 0 && <><dt>{t("d.enumTables")}</dt><dd>{info.enumCount}</dd></>}
-          {info.revision && <><dt>{t("d.revision")}</dt><dd><span class="mono">{info.revision}</span>{info.revised && <span class="faint"> · {info.revised}</span>}</dd></>}
-          {(info.firmware || info.firmwareMin || info.firmwareMax) && (
-            <><dt>{t("d.firmware")}</dt><dd>
-              {info.firmwareMin && `${translate(locale, "reg.from", { v: info.firmwareMin })} `}{info.firmwareMax && `${translate(locale, "reg.upTo", { v: info.firmwareMax })} `}
-              {info.firmware && <span class={info.firmwareMin || info.firmwareMax ? "faint" : ""}>{info.firmware}</span>}
-            </dd></>
-          )}
-          {d.added && <><dt>{t("d.added")}</dt><dd><time datetime={d.added}>{d.added.slice(0, 10)}</time> <span class="faint">(<time datetime={d.added} data-relative>{d.added.slice(0, 10)}</time>)</span></dd></>}
-          <dt>{t("d.file")}</dt>
-          <dd><a href={links.source} class="mono">{d.path}</a> <span class="faint">· {kb(d.size)}</span> · <a href={links.history}>{t("d.history")}</a></dd>
-          <dt>SHA-256</dt>
-          <dd class="mono sha" title={d.sha256}>{d.sha256}</dd>
-          {info.vendorWebsite && <><dt>{t("d.manufacturer")}</dt><dd><a href={/^https?:/.test(info.vendorWebsite) ? info.vendorWebsite : `https://${info.vendorWebsite}`} rel="nofollow">{info.vendorWebsite.replace(/^https?:\/\//, "")}</a></dd></>}
-        </dl>
-      </section>
-
-      {
-        hasIdentity && (
-          <section class="card pad span" aria-labelledby="id-title" id="identity">
-            <h2 id="id-title" class="key">{t("d.identity")}</h2>
-            <p class="faint small">
-              {t("d.identityIntro", { and48: identify ? t("d.identityIntroAnd") : "" })}
-              {identityRegisters.length > 0 && ` ${t("d.identityRoleNote")}`}
-            </p>
-            {identityRegisters.length > 0 && (
-              <div class="table-wrap id-wrap">
-                <table class="table id-table">
-                  <caption class="id-cap">{t("d.idRegisters")}</caption>
-                  <thead>
-                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idRegister")}</th><th scope="col">{t("d.idAddress")}</th><th scope="col">{t("d.idType")}</th><th scope="col">{t("d.idValues")}</th></tr>
-                  </thead>
-                  <tbody>
-                    {identityRegisters.map((r) => (
-                      <tr>
-                        <td><span class="tag role" title={roleTitle(r.role!, locale)}>{roleLabel(r.role!)}</span></td>
-                        <td>{r.name}</td>
-                        <td class="mono">{r.area} {r.address}</td>
-                        <td class="mono">{typeLabel(r)}</td>
-                        <td class="faint">{r.enumTable ? labels(r.enumTable) : ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {identify && (
-              <div class="table-wrap id-wrap">
-                <table class="table id-table">
-                  <caption class="id-cap">
-                    {t("d.idFrom")} <span class="mono">{IDENTIFY_FUNCTION[identify.func].code}</span> {IDENTIFY_FUNCTION[identify.func].name}
-                    <span class="faint"> · {t("d.idAnswered")}</span>
-                  </caption>
-                  <thead>
-                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idField")}</th><th scope="col">{t("d.idWhere")}</th><th scope="col">{t("d.idValues")}</th></tr>
-                  </thead>
-                  <tbody>
-                    {identify.fields.map((f) => (
-                      <tr>
-                        <td>{f.role ? <span class="tag role" title={roleTitle(f.role, locale)}>{roleLabel(f.role)}</span> : <span class="faint">—</span>}</td>
-                        <td>{f.name}</td>
-                        <td class="mono">{where(f)}</td>
-                        <td class="faint">{f.enumTable ? labels(f.enumTable) : ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-        )
-      }
-
-      {
-        (info.sources.length > 0 || info.source || info.notes.length > 0) && (
-          <section class="card pad span" aria-labelledby="src-title">
-            <h2 id="src-title" class="key">{t("d.sourcesNotes")}</h2>
-            {info.sources.length > 0 && (
-              <ul class="sources">
-                {info.sources.map((s) => (
-                  <li>
-                    {s.url ? <a href={s.url} rel="nofollow">{s.title}</a> : <span>{s.title}</span>}
-                    {(s.version || s.date) && <span class="faint"> · {[s.version && t("d.version", { v: s.version }), s.date].filter(Boolean).join(", ")}</span>}
-                    {s.note && <div class="faint">{s.note}</div>}
-                    {(s.accessed || s.sha256) && (
-                      <div class="faint src-meta">
-                        {s.accessed && <>{t("d.accessed")} <time datetime={s.accessed}>{s.accessed}</time></>}
-                        {s.accessed && s.sha256 && " · "}
-                        {s.sha256 && <span title={t("d.sha256Title", { sha: s.sha256 })}>SHA-256 <span class="mono">{s.sha256.slice(0, 12)}…</span></span>}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {info.source && <p class="muted"><span class="faint">{t("d.source")}</span> {info.source}</p>}
-            {info.notes.length > 0 && <ul class="notes">{info.notes.map((n) => <li>{n}</li>)}</ul>}
-          </section>
-        )
-      }
-    </div>
 
     <section class="card pad tabs-card" aria-label={t("d.registersAndRaw")}>
       <div class="segmented" role="tablist" aria-label={t("d.view")}>
@@ -451,7 +339,7 @@ for (const r of info.registers) accessCounts[r.access]++;
             <thead>
               <tr>{REGISTER_COLUMNS.map(([cls, key]) => <th scope="col" class={`c-${cls}`}>{t(key)}</th>)}</tr>
             </thead>
-            <tbody id="reg-body" lang={d.language} set:html={firstRows} />
+            <tbody id="reg-body" class="grouped" lang={d.language} set:html={firstRows} />
           </table>
         </div>
         <div class="empty" id="reg-empty" hidden>
@@ -481,9 +369,168 @@ for (const r of info.registers) accessCounts[r.access]++;
       </div>
     </section>
 
+    <div class="card folds">
+      {
+        (info.sources.length > 0 || info.source || info.notes.length > 0) && (
+        <details class="fold dev-src">
+          <summary><h2 id="src-title">{t("d.sourcesNotes")}</h2><span class="count-n mono">{info.notes.length || ""}</span><Icon name="down" size={16} /></summary>
+          <div class="fold-body" id="sources">
+            {info.sources.length > 0 && (
+              <ul class="sources">
+                {info.sources.map((s) => (
+                  <li>
+                    {s.url ? <a href={s.url} rel="nofollow">{s.title}</a> : <span>{s.title}</span>}
+                    {(s.version || s.date) && <span class="faint"> · {[s.version && t("d.version", { v: s.version }), s.date].filter(Boolean).join(", ")}</span>}
+                    {s.note && <div class="faint">{s.note}</div>}
+                    {(s.accessed || s.sha256) && (
+                      <div class="faint src-meta">
+                        {s.accessed && <>{t("d.accessed")} <time datetime={s.accessed}>{s.accessed}</time></>}
+                        {s.accessed && s.sha256 && " · "}
+                        {s.sha256 && <span title={t("d.sha256Title", { sha: s.sha256 })}>SHA-256 <span class="mono">{s.sha256.slice(0, 12)}…</span></span>}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {info.source && <p class="muted"><span class="faint">{t("d.source")}</span> {info.source}</p>}
+            {info.notes.length > 0 && <ul class="notes">{info.notes.map((n) => <li>{n}</li>)}</ul>}
+          </div>
+        </details>
+        )
+      }
+
+      {
+        hasIdentity && (
+        <details class="fold dev-ident">
+          <summary><h2 id="id-title">{t("d.identity")}</h2><Icon name="down" size={16} /></summary>
+          <div class="fold-body" id="identity">
+            <p class="faint small">
+              {t("d.identityIntro", { and48: identify ? t("d.identityIntroAnd") : "" })}
+              {identityRegisters.length > 0 && ` ${t("d.identityRoleNote")}`}
+            </p>
+            {identityRegisters.length > 0 && (
+              <div class="table-wrap id-wrap">
+                <table class="table id-table">
+                  <caption class="id-cap">{t("d.idRegisters")}</caption>
+                  <thead>
+                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idRegister")}</th><th scope="col">{t("d.idAddress")}</th><th scope="col">{t("d.idType")}</th><th scope="col">{t("d.idValues")}</th></tr>
+                  </thead>
+                  <tbody>
+                    {identityRegisters.map((r) => (
+                      <tr>
+                        <td><span class="tag role" title={roleTitle(r.role!, locale)}>{roleLabel(r.role!)}</span></td>
+                        <td>{r.name}</td>
+                        <td class="mono">{r.area} {r.address}</td>
+                        <td class="mono">{typeLabel(r)}</td>
+                        <td class="faint">{r.enumTable ? labels(r.enumTable) : ""}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {identify && (
+              <div class="table-wrap id-wrap">
+                <table class="table id-table">
+                  <caption class="id-cap">
+                    {t("d.idFrom")} <span class="mono">{IDENTIFY_FUNCTION[identify.func].code}</span> {IDENTIFY_FUNCTION[identify.func].name}
+                    <span class="faint"> · {t("d.idAnswered")}</span>
+                  </caption>
+                  <thead>
+                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idField")}</th><th scope="col">{t("d.idWhere")}</th><th scope="col">{t("d.idValues")}</th></tr>
+                  </thead>
+                  <tbody>
+                    {identify.fields.map((f) => (
+                      <tr>
+                        <td>{f.role ? <span class="tag role" title={roleTitle(f.role, locale)}>{roleLabel(f.role)}</span> : <span class="faint">—</span>}</td>
+                        <td>{f.name}</td>
+                        <td class="mono">{where(f)}</td>
+                        <td class="faint">{f.enumTable ? labels(f.enumTable) : ""}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </details>
+        )
+      }
+
+        <details class="fold dev-facts">
+          <summary><h2 id="map-title">{t("d.map")}</h2><Icon name="down" size={16} /></summary>
+          <div class="fold-body">
+        <dl class="facts">
+          <dt>{t("d.registers")}</dt>
+          <dd>
+            {areas.map((a, i) => <>{i > 0 && ", "}<span class="mono">{d.areaCounts[a]}</span> {translate(locale, pluralKey(locale, d.areaCounts[a]!, `areaN.${a}`))}</>)}
+            {info.skipped > 0 && <span class="faint"> · {t("d.notShown", { n: info.skipped })}</span>}
+          </dd>
+          {groups.length > 0 && <><dt>{t("d.groups")}</dt><dd>{groups.length}</dd></>}
+          {info.enumCount > 0 && <><dt>{t("d.enumTables")}</dt><dd>{info.enumCount}</dd></>}
+          {info.revision && <><dt>{t("d.revision")}</dt><dd><span class="mono">{info.revision}</span>{info.revised && <span class="faint"> · {info.revised}</span>}</dd></>}
+          {(info.firmware || info.firmwareMin || info.firmwareMax) && (
+            <><dt>{t("d.firmware")}</dt><dd>
+              {info.firmwareMin && `${translate(locale, "reg.from", { v: info.firmwareMin })} `}{info.firmwareMax && `${translate(locale, "reg.upTo", { v: info.firmwareMax })} `}
+              {info.firmware && <span class={info.firmwareMin || info.firmwareMax ? "faint" : ""}>{info.firmware}</span>}
+            </dd></>
+          )}
+          {d.added && <><dt>{t("d.added")}</dt><dd><time datetime={d.added}>{d.added.slice(0, 10)}</time> <span class="faint">(<time datetime={d.added} data-relative>{d.added.slice(0, 10)}</time>)</span></dd></>}
+          <dt>{t("d.file")}</dt>
+          <dd><a href={links.source} class="mono">{d.path}</a> <span class="faint">· {kb(d.size)}</span> · <a href={links.history}>{t("d.history")}</a></dd>
+          <dt>SHA-256</dt>
+          <dd class="mono sha" title={d.sha256}>{d.sha256}</dd>
+          {info.vendorWebsite && <><dt>{t("d.manufacturer")}</dt><dd><a href={/^https?:/.test(info.vendorWebsite) ? info.vendorWebsite : `https://${info.vendorWebsite}`} rel="nofollow">{info.vendorWebsite.replace(/^https?:\/\//, "")}</a></dd></>}
+        </dl>
+      </div>
+        </details>
+
+      {
+        ov && (
+        <details class="fold overview">
+          <summary><h2 id="ov-title">About this map</h2><Icon name="down" size={16} /></summary>
+          <div class="fold-body">
+          <div class="ov-cols">
+          <div class="ov-text">
+          {ov.paragraphs.map((p) => <p>{p}</p>)}
+          {ov.example && (
+            <>
+              <h3>Example: reading {ov.example.register.name}</h3>
+              <p>
+                Send function <code>{String(ov.example.fn).padStart(2, "0")}</code> to unit <code>{ov.example.unitId}</code>, start address <code>{ov.example.wire}</code> (<code>{hex(ov.example.wire)}</code>
+                {ov.example.modicon ? <>, Modicon <code>{ov.example.modicon}</code></> : null}), quantity <code>{ov.example.quantity}</code>. The request, before the CRC on a serial line or behind the MBAP header on TCP:
+                <code>{ov.example.hexBytes}</code>. If the value comes back shifted by one register or a 32-bit value looks wrong, see <a href={pageHref("/guides/modbus-address-off-by-one", locale)}>addresses off by one</a> and <a href={pageHref("/guides/byte-and-word-order", locale)}>byte and word order</a>.
+              </p>
+            </>
+          )}
+          </div>
+          <div>
+          {ov.keyRegisters.length > 0 && (
+            <>
+              <h3>Registers you are likely to read first</h3>
+              <ul class="key-regs">
+                {ov.keyRegisters.map((r) => (
+                  <li>
+                    <strong>{r.name}</strong>
+                    <span class="faint"> · {AREA_TAG[r.area]} {r.address} · {typeLabel(r)}{r.unit ? ` · ${r.unit}` : ""}{r.scale && r.scale !== 1 ? ` · ×${r.scale}` : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          </div>
+          </div>
+        </div>
+        </details>
+        )
+      }
+    </div>
+
+    <div class="elsewhere">
     {
       related.length > 0 && (
-        <section class="card pad" aria-labelledby="rel-title">
+        <section class="more" aria-labelledby="rel-title">
           <h2 id="rel-title" class="key">{t("d.moreMaps", { vendor: info.vendor })}</h2>
           <ul class="related">
             {related.map((x) => (
@@ -499,7 +546,7 @@ for (const r of info.registers) accessCounts[r.access]++;
 
     {
       similar.length > 0 && (
-        <section class="card pad" aria-labelledby="sim-title">
+        <section class="more" aria-labelledby="sim-title">
           <h2 id="sim-title" class="key">Devices with similar registers</h2>
           <ul class="related">
             {similar.map((x) => (
@@ -512,7 +559,7 @@ for (const r of info.registers) accessCounts[r.access]++;
 
     {
       isEn && (
-        <section class="card pad" aria-labelledby="gd-title">
+        <section class="more" aria-labelledby="gd-title">
           <h2 id="gd-title" class="key">Troubleshooting a {name}</h2>
           <ul class="related">
             {GUIDE_LINKS.map(([slug, label]) => (
@@ -523,7 +570,7 @@ for (const r of info.registers) accessCounts[r.access]++;
       )
     }
 
-    <section class="card pad help" aria-labelledby="help-title">
+    <section class="more help" aria-labelledby="help-title">
       <h2 id="help-title" class="key">{t("d.helpTitle")}</h2>
       <ul class="help-list">
         <li><a href={links.testReport}><Icon name="verified" /> {t("d.helpTested")}</a><span class="faint">{t("d.helpTestedHint")}</span></li>
@@ -532,6 +579,7 @@ for (const r of info.registers) accessCounts[r.access]++;
         <li><a href={LINKS.spec}><Icon name="library" /> {t("d.helpFormat")}</a><span class="faint">{t("d.helpFormatHint")}</span></li>
       </ul>
     </section>
+    </div>
   </article>
 </Base>
 
@@ -540,60 +588,140 @@ for (const r of info.registers) accessCounts[r.access]++;
 </script>
 
 <style>
-  .overview h3 {
-    margin: 16px 0 4px;
-    font-size: 14px;
+  h1 {
+    font-size: clamp(30px, 4.5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
-  .overview p {
-    margin: 8px 0 0;
-    font-size: 14px;
+  article.stack {
+    gap: 20px;
   }
 
-  .key-regs {
-    margin: 6px 0 0;
-    padding-left: 18px;
-    font-size: 13.5px;
+  .dev-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 16px 0 8px;
   }
 
-  .overview h3 {
-    margin: 16px 0 4px;
-    font-size: 14px;
+  .dev-intro {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
-  .overview p {
-    margin: 8px 0 0;
-    font-size: 14px;
+  .m3d {
+    flex: 0 0 360px;
+    --m3d-case: #d9dbde;
+    --m3d-case-dark: #3a3c41;
+    --m3d-screen: #a9d4f5;
+    --m3d-metal: #b9bec6;
+    --m3d-control: #5b5e65;
+    --m3d-signal: #d64040;
+    --m3d-accent: #eb6834;
+    --m3d-edge: #26282c;
+    text-align: center;
   }
 
-  .key-regs {
-    margin: 6px 0 0;
-    padding-left: 18px;
-    font-size: 13.5px;
+  .m3d canvas {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border-radius: var(--radius-card);
+    cursor: grab;
+    touch-action: pan-y;
   }
 
-  .related {
+  .m3d canvas:active {
+    cursor: grabbing;
+  }
+
+  .m3d canvas:focus-visible {
+    outline: none;
+    box-shadow: var(--ring-focus);
+  }
+
+  .m3d p {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .related a {
-    display: inline-flex;
+    justify-content: center;
     align-items: center;
-    min-height: 32px;
-    padding: 0 12px;
-    border-radius: 8px;
-    background: var(--subtle);
-    font-size: 13px;
-    text-decoration: none;
+    gap: 4px 10px;
+    margin: 0;
+    font-size: 12px;
   }
 
-  .related a:hover {
-    background: var(--accent-soft);
+  .m3d button {
+    min-height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--field);
+    color: var(--text-2);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* a soft shadow under the meter; the canvas itself is transparent */
+  .m3d canvas {
+    background: radial-gradient(34% 7% at 50% 91%, rgb(0 0 0 / 0.22), transparent 100%);
+  }
+
+  .dev-head .actions {
+    margin-top: 20px;
+  }
+
+  .dev-conn {
+    padding: 24px 28px 18px;
+  }
+
+  .conn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    margin: 0;
+  }
+
+  .conn > div {
+    max-width: 300px;
+  }
+
+  .conn dt {
+    color: var(--text-3);
+    font-size: 12px;
+  }
+
+  .conn dd {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 6px 0 0;
+  }
+
+  .conn :global(.big) {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .conn .sub,
+  .conn .def {
+    margin-top: 4px;
+    color: var(--text-3);
+    font-size: 12px;
+  }
+
+  .conn-note {
+    margin: 18px 0 0;
+    font-size: 12px;
+  }
+
+  .dev-trust {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .dev-title {
@@ -604,11 +732,6 @@ for (const r of info.registers) accessCounts[r.access]++;
 
   .dev-name {
     min-width: 0;
-  }
-
-  h1 {
-    font-size: 26px;
-    letter-spacing: -0.02em;
   }
 
   .vendor-link {
@@ -636,13 +759,15 @@ for (const r of info.registers) accessCounts[r.access]++;
   }
 
   .dev-desc {
-    margin: 14px 0 0;
-    max-width: 80ch;
+    margin: 12px 0 0;
+    max-width: 72ch;
     color: var(--text-2);
     font-size: 15px;
+    text-wrap: pretty;
   }
 
-  .chips {
+  .chips,
+  .related {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -655,28 +780,89 @@ for (const r of info.registers) accessCounts[r.access]++;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    height: 26px;
+    min-height: 26px;
     padding: 0 10px;
     border-radius: 7px;
     background: var(--field);
     font-size: 13px;
   }
 
-  .dev-head .note {
-    margin-bottom: 16px;
+  .related {
+    margin: 8px 0 0;
   }
 
-  .dev-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--subtle);
+    font-size: 13px;
+    text-decoration: none;
   }
 
-  .dev-grid .span {
-    grid-column: 1 / -1;
+  .related a:hover {
+    background: var(--accent-soft);
   }
 
-  .dev-grid h2 {
+  .folds {
+    padding: 4px 28px;
+  }
+
+  .fold + .fold {
+    border-top: 1px solid var(--border);
+  }
+
+  .fold summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 6px;
+  }
+
+  .fold summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fold summary h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .fold summary :global(.icon) {
+    margin-left: auto;
+    color: var(--text-3);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .fold[open] summary :global(.icon) {
+    transform: rotate(180deg);
+  }
+
+  .fold summary:focus-visible {
+    outline: none;
+    box-shadow: var(--ring-focus);
+  }
+
+  .count-n {
+    color: var(--text-3);
+    font-size: 13px;
+  }
+
+  .fold-body {
+    padding: 0 0 24px;
+  }
+
+  .dev-facts .facts {
+    max-width: 720px;
+  }
+
+  .more h2 {
     margin-bottom: 6px;
   }
 
@@ -694,6 +880,7 @@ for (const r of info.registers) accessCounts[r.access]++;
   .notes {
     margin: 6px 0 0;
     padding-left: 18px;
+    max-width: 75ch;
     font-size: 13px;
   }
 
@@ -710,7 +897,7 @@ for (const r of info.registers) accessCounts[r.access]++;
     font-size: 12px;
   }
 
-  .span p {
+  .fold-body p {
     margin: 8px 0 0;
     font-size: 13px;
   }
@@ -721,6 +908,52 @@ for (const r of info.registers) accessCounts[r.access]++;
 
   .reg-tools {
     margin-bottom: 8px;
+  }
+
+  .reg-tools .count {
+    white-space: normal;
+  }
+
+  .ov-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0 32px;
+  }
+
+  .ov-text {
+    max-width: 72ch;
+  }
+
+  .overview h3 {
+    margin: 16px 0 4px;
+    font-size: 14px;
+  }
+
+  .overview p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .overview h3:first-child {
+    margin-top: 8px;
+  }
+
+  .key-regs {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+
+  .elsewhere {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 24px 32px;
+    padding: 16px 0 0;
+  }
+
+  .help {
+    grid-column: 1 / -1;
   }
 
   .help-list {
@@ -751,21 +984,66 @@ for (const r of info.registers) accessCounts[r.access]++;
     text-decoration: underline;
   }
 
+  /* The column heads stay under the top bar while the registers scroll */
+  @media (min-width: 1040px) {
+    .reg-wrap {
+      overflow: visible;
+    }
+
+    .reg-wrap :global(thead th) {
+      position: sticky;
+      top: var(--bar-h);
+      z-index: 2;
+      background: var(--card);
+    }
+  }
+
   @media (max-width: 860px) {
-    .dev-grid {
+    .ov-cols {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (max-width: 720px) {
-    h1 {
-      font-size: 21px;
+    .dev-head {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .dev-intro {
+      flex-basis: auto;
+    }
+    .m3d {
+      flex-basis: auto;
+    }
+    .m3d canvas {
+      height: 240px;
     }
     .dev-title :global(.vtile) {
       display: none;
     }
+    .dev-conn {
+      padding: 18px 16px 14px;
+    }
+    .conn {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+    .conn :global(.big) {
+      font-size: 20px;
+    }
+    .folds {
+      padding: 2px 16px;
+    }
     .dev-head .actions .btn {
       flex: 1 1 auto;
+    }
+    .dev-head .split-menu {
+      left: 0;
+      right: auto;
+      min-width: 0;
+      width: calc(100vw - 2 * var(--gutter) - 32px);
     }
   }
 </style>

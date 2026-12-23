@@ -14,15 +14,20 @@ export const REGISTER_PAGE = 100;
 
 /** The columns of the table: the class suffix and the key of the heading. */
 export const REGISTER_COLUMNS = [
-  ["area", "reg.colArea"],
   ["address", "reg.colAddress"],
   ["name", "reg.colName"],
   ["type", "reg.colType"],
+  ["value", "reg.colUnit"],
   ["access", "reg.colAccess"],
-  ["unit", "reg.colUnit"],
-  ["scale", "reg.colScale"],
-  ["description", "reg.colDescription"],
 ] as const;
+
+/** Which of the 16 bits a bit field takes, drawn with bit 15 on the left. The type text says the same. */
+function bitStrip(r: Register): string {
+  if (r.bit == null || !["uint16", "int16", "bool"].includes(r.type)) return "";
+  const n = r.type === "bool" ? 1 : (r.bits ?? 0);
+  if (n < 1 || r.bit + n > 16) return "";
+  return `<span class="bitmap" aria-hidden="true" style="--from:${16 - r.bit - n};--n:${n}"></span>`;
+}
 
 function scaleText(r: Register): string {
   const parts: string[] = [];
@@ -42,6 +47,7 @@ export function registerRow(r: Register, query = "", locale: Locale = DEFAULT_LO
   const mark = (s: string) => (query ? highlight(s, query) : escapeHtml(s));
   const group = r.group ? ` <span class="grp">${mark(r.group)}</span>` : "";
   const desc = r.description ?? "";
+  const scale = scaleText(r);
   const tags = [
     r.enumTable ? `<span class="tag" title="${T("reg.tagEnum")}">enum</span>` : "",
     r.parts ? `<span class="tag" title="${T("reg.tagParts")}">parts</span>` : "",
@@ -49,15 +55,24 @@ export function registerRow(r: Register, query = "", locale: Locale = DEFAULT_LO
     r.firmwareMin || r.firmwareMax ? `<span class="tag" title="${T("reg.tagFw")}">fw</span>` : "",
   ].join("");
   return `<tr data-i="${r.i}">
-<td class="c-area"><span class="area" title="${areaName(locale, r.area)}">${AREA_TAG[r.area]}</span></td>
-<td class="c-addr"><span class="addr mono">${mark(String(r.address))}</span><button type="button" class="copy" data-copy="${r.address}" title="${T("reg.copyAddress", { n: r.address })}" aria-label="${T("reg.copyAddress", { n: r.address })}">${icon("copy", 13)}</button></td>
-<td class="c-name"><button type="button" class="reg-name" aria-expanded="false" aria-controls="reg-d-${r.i}"><span class="nm">${mark(r.name)}</span>${group}${tags}</button></td>
-<td class="c-type mono">${escapeHtml(typeLabel(r))}</td>
+<td class="c-address"><span class="area" title="${areaName(locale, r.area)}">${AREA_TAG[r.area]}</span><span class="addr mono">${mark(String(r.address))}</span><button type="button" class="copy" data-copy="${r.address}" title="${T("reg.copyAddress", { n: r.address })}" aria-label="${T("reg.copyAddress", { n: r.address })}">${icon("copy", 13)}</button></td>
+<td class="c-name"><button type="button" class="reg-name" aria-expanded="false" aria-controls="reg-d-${r.i}"><span class="nm">${mark(r.name)}</span>${group}${tags}</button>${desc ? `<span class="desc" title="${escapeHtml(desc)}">${mark(desc)}</span>` : ""}</td>
+<td class="c-type mono">${escapeHtml(typeLabel(r))}${bitStrip(r)}</td>
+<td class="c-value">${r.unit ? `<span class="unit">${escapeHtml(r.unit)}</span>` : ""}${scale ? `<span class="scale mono">${escapeHtml(scale)}</span>` : ""}</td>
 <td class="c-access mono" title="${accessName(locale, r.access)}">${r.access}</td>
-<td class="c-unit">${r.unit ? escapeHtml(r.unit) : ""}</td>
-<td class="c-scale mono">${escapeHtml(scaleText(r))}</td>
-<td class="c-desc"${desc ? ` title="${escapeHtml(desc)}"` : ""}>${mark(desc)}</td>
 </tr>`;
+}
+
+/** Rows with a heading wherever the group changes; `row` renders one register. */
+export function registerRows(regs: Register[], row: (r: Register) => string): string {
+  let last: string | undefined;
+  return regs
+    .map((r) => {
+      const head = r.group && r.group !== last ? `<tr class="reg-group"><th colspan="${REGISTER_COLUMNS.length}" scope="colgroup">${escapeHtml(r.group)}</th></tr>` : "";
+      last = r.group;
+      return head + row(r);
+    })
+    .join("");
 }
 
 /** Everything the map says about one register, shown under its row. */
