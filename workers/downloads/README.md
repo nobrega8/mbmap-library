@@ -14,6 +14,10 @@ It counts from the day it is switched on. Downloads taken straight from GitHub
 are not seen, and a script that forges the `Origin` header can inflate a
 number (30 a minute per address at most).
 
+D1's free plan limits the rows read and written a day for the whole account,
+other databases included. Past it the Worker answers 503 until midnight UTC:
+the site shows no counts and the hits of that time are lost.
+
 ## Switch it on
 
 In this folder:
