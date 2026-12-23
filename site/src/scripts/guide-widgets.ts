@@ -19,9 +19,10 @@ import { ID } from "./guide-widgets-id.ts";
 import { NL } from "./guide-widgets-nl.ts";
 import { IT } from "./guide-widgets-it.ts";
 import { PL } from "./guide-widgets-pl.ts";
+import { SV } from "./guide-widgets-sv.ts";
 
 // Translations of the figures per language; a language without an entry shows English.
-const TEXT: Record<string, Record<string, string> | undefined> = { pt: PT, zh: ZH, hi: HI, es: ES, fr: FR, bn: BN, ru: RU, de: DE, tr: TR, th: TH, hu: HU, id: ID, nl: NL, it: IT, pl: PL };
+const TEXT: Record<string, Record<string, string> | undefined> = { pt: PT, zh: ZH, hi: HI, es: ES, fr: FR, bn: BN, ru: RU, de: DE, tr: TR, th: TH, hu: HU, id: ID, nl: NL, it: IT, pl: PL, sv: SV };
 
 /** Text of the figures in the language of the page; English is the key. {name} placeholders are filled from vars. */
 const tx = (en: string, vars?: Record<string, string | number>) => {
