@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Wilo",
+  "model": "Stratos MAXO",
+  "models": [
+    "Stratos MAXO",
+    "Para MAXO"
+  ],
+  "vendor_website": "https://wilo.com",
+  "description": "Wilo Stratos MAXO circulator over Modbus RTU (CIF Modbus module).",
+  "revision": 1,
+  "source": "WILO datapoint list MODBUS (wilo458422)",
+  "sources": [
+    {
+      "title": "WILO datapoint list MODBUS",
+      "url": "https://cms.media.wilo.com/cdndoc/wilo458422/9310881/wilo458422.html",
+      "note": "Manufacturer datapoint list, common to several Wilo pump families",
+      "accessed": "2026-12-23",
+      "sha256": "b85a7201c9f27fea33ba8c9c5fed45d03ad7b6e6277b0eb25eab4dd70b9f4d8f"
+    }
+  ],
+  "notes": [
+    "The list is shared by several pump families; the signals a pump supports depend on model and module version.",
+    "Register numbers are taken as 1-based (wire address = number - 1). If values look shifted by one, use address_base 0.",
+    "The list gives no factory serial settings or word order; big-endian with the high word first is assumed.",
+    "Written from the manufacturer's manual; not tested on a device."
+  ],
+  "protocol": "rtu",
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 1,
+  "x_status": "official",
+  "enums": {
+    "units": {"5": "V", "19": "kWh", "47": "W", "55": "bar", "62": "°C", "63": "K", "73": "s", "80": "m³", "104": "rpm", "135": "m³/h"},
+    "bus_timer": {"1": "Off", "2": "Set", "3": "Active", "4": "Reset", "5": "Manual", "6": "Set preset", "7": "Active preset", "8": "Reset preset", "9": "Manual preset"},
+    "baud": {"0": "300", "1": "600", "2": "1200", "3": "2400", "4": "4800", "5": "9600", "6": "19200", "7": "38400", "8": "57600", "9": "115200", "10": "76800"},
+    "frame": {"2": "8N1", "3": "8N2", "6": "8E1", "10": "8O1"}
+  },
+  "registers": [
+    {"name": "Pressure", "group": "Measurements", "area": "input", "address": 1, "type": "uint16", "access": "R", "scale": 10, "unit": "cmH2O"},
+    {"name": "Flow", "group": "Measurements", "area": "input", "address": 2, "type": "uint16", "access": "R", "scale": 0.1, "unit": "m³/h"},
+    {"name": "Energy consumption", "group": "Measurements", "area": "input", "address": 3, "type": "uint16", "access": "R", "unit": "kWh"},
+    {"name": "Power input", "group": "Measurements", "area": "input", "address": 4, "type": "uint16", "access": "R", "unit": "W"},
+    {"name": "Operating time", "group": "Measurements", "area": "input", "address": 5, "type": "uint16", "access": "R", "scale": 10, "unit": "h"},
+    {"name": "Speed", "group": "Measurements", "area": "input", "address": 7, "type": "int16", "access": "R", "unit": "rpm"},
+    {"name": "Active control function", "group": "Status", "area": "input", "address": 10, "type": "uint16", "access": "R"},
+    {"name": "Speed at maximum pressure", "group": "Limits", "area": "input", "address": 18, "type": "uint16", "access": "R", "unit": "rpm"},
+    {"name": "Speed at minimum pressure", "group": "Limits", "area": "input", "address": 19, "type": "uint16", "access": "R", "unit": "rpm"},
+    {"name": "Flow at maximum pressure", "group": "Limits", "area": "input", "address": 24, "type": "uint16", "access": "R", "scale": 0.1, "unit": "m³/h"},
+    {"name": "Flow at minimum pressure", "group": "Limits", "area": "input", "address": 25, "type": "uint16", "access": "R", "scale": 0.1, "unit": "m³/h"},
+    {"name": "Duty point output", "group": "Setpoint", "area": "input", "address": 200, "type": "int16", "access": "R", "scale": 0.5, "unit": "%"},
+    {"name": "Duty point maximum output", "group": "Setpoint", "area": "input", "address": 202, "type": "int16", "access": "R", "scale": 0.5, "unit": "%"},
+    {"name": "Duty point minimum output", "group": "Setpoint", "area": "input", "address": 204, "type": "int16", "access": "R", "scale": 0.5, "unit": "%"},
+    {"name": "Duty point value at 100%", "group": "Setpoint", "area": "input", "address": 206, "type": "float32", "access": "R"},
+    {"name": "Duty point units", "group": "Setpoint", "area": "input", "address": 208, "type": "uint16", "access": "R", "enum": "units"},
+    {"name": "Duty point active", "group": "Setpoint", "area": "input", "address": 400, "type": "int16", "access": "R", "scale": 0.5, "unit": "%"},
+    {"name": "Pump command active", "group": "Status", "area": "input", "address": 402, "type": "uint16", "access": "R"},
+    {"name": "Ready for operation", "group": "Status", "area": "input", "address": 404, "type": "bool", "access": "R", "bit": 0},
+    {"name": "Device on", "group": "Status", "area": "input", "address": 404, "type": "bool", "access": "R", "bit": 1},
+    {"name": "Warning present", "group": "Status", "area": "input", "address": 404, "type": "bool", "access": "R", "bit": 3},
+    {"name": "Error present", "group": "Status", "area": "input", "address": 404, "type": "bool", "access": "R", "bit": 4},
+    {"name": "Final error present", "group": "Status", "area": "input", "address": 404, "type": "bool", "access": "R", "bit": 5},
+    {"name": "Operation status", "group": "Status", "area": "input", "address": 404, "type": "uint16", "access": "R"},
+    {"name": "Heartbeat counter", "group": "Device", "area": "input", "address": 500, "type": "uint32", "access": "R"},
+    {"name": "Bus command timer remaining", "group": "Status", "area": "input", "address": 504, "type": "uint16", "access": "R", "unit": "s"},
+    {"name": "Application version", "group": "Device", "area": "input", "address": 700, "type": "uint32", "access": "R", "role": "firmware"},
+    {"name": "Vendor ID", "group": "Device", "area": "input", "address": 702, "type": "uint32", "access": "R"},
+    {"name": "Warning or error message", "group": "Status", "area": "input", "address": 940, "type": "uint16", "access": "R", "description": "0 is no error; other codes are listed in the Wilo datapoint list"},
+    {"name": "Duty point setpoint", "group": "Setpoint", "area": "holding", "address": 1, "type": "int16", "access": "RW", "scale": 0.5, "unit": "%"},
+    {"name": "Pump command", "group": "Commands", "area": "holding", "address": 40, "type": "uint16", "access": "RW", "description": "Bit 0 switches the pump on; other bits override to minimum or maximum"},
+    {"name": "Control function", "group": "Commands", "area": "holding", "address": 42, "type": "uint16", "access": "RW"},
+    {"name": "Bus command timer", "group": "Commands", "area": "holding", "address": 300, "type": "uint16", "access": "RW", "enum": "bus_timer"},
+    {"name": "Bus command timer timeout", "group": "Commands", "area": "holding", "address": 400, "type": "uint16", "access": "RW", "unit": "s"},
+    {"name": "Duty point setpoint preset", "group": "Presets", "area": "holding", "address": 402, "type": "int16", "access": "RW", "scale": 0.5, "unit": "%"},
+    {"name": "Control function preset", "group": "Presets", "area": "holding", "address": 403, "type": "uint16", "access": "RW"},
+    {"name": "Pump command preset", "group": "Presets", "area": "holding", "address": 404, "type": "uint16", "access": "RW"},
+    {"name": "Baud rate", "group": "Communication", "area": "holding", "address": 61441, "type": "uint16", "access": "RW", "enum": "baud"},
+    {"name": "Serial frame", "group": "Communication", "area": "holding", "address": 61442, "type": "uint16", "access": "RW", "enum": "frame"}
+  ]
+}
