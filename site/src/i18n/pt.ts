@@ -274,8 +274,6 @@ export const pt: Partial<Record<keyof typeof en, string>> = {
   "d.datasetName": "Mapa de registos Modbus de {name}",
   "d.h1sub": "Mapa de registos Modbus",
   "d.model3d": "Modelo 3D de {name}",
-  "d.model3dPause": "Parar",
-  "d.model3dPlay": "Rodar",
   "d.alsoCovers": "Cobre também {list}",
   "d.summary": "Resumo",
   "d.registersChip": "registos",

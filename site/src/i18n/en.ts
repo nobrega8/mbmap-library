@@ -293,8 +293,6 @@ export const en = {
   "d.datasetName": "{name} Modbus register map",
   "d.h1sub": "Modbus register map",
   "d.model3d": "3D model of {name}",
-  "d.model3dPause": "Pause",
-  "d.model3dPlay": "Turn",
   "d.alsoCovers": "Also covers {list}",
   "d.summary": "Summary",
   "d.registersChip": "registers",

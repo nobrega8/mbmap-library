@@ -1,7 +1,7 @@
 // The low-poly model of a meter (docs/3d-models.md), drawn with plain WebGL:
 // boxes and 12-sided cylinders with flat faces, lit per pixel, with their
-// edges. It turns on its own until paused (not with reduced motion), and by
-// dragging or with the arrow keys.
+// edges. It turns on its own (not with reduced motion) and carries on as soon as
+// it is let go; the space bar stops and restarts it.
 
 type Vec = [number, number, number];
 export interface Part {
@@ -187,8 +187,8 @@ export function draw(host: HTMLElement) {
   }
 
   // One turn in about 18 seconds, only while on screen. A drag or a key holds it
-  // for a moment; the button stops it for good. Reduced motion starts it stopped.
-  const button = host.querySelector("button")!;
+  // (released, it carries on at once); the space bar stops it. Reduced motion
+  // starts it stopped.
   let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let visible = false;
   let held = 0;
@@ -207,13 +207,12 @@ export function draw(host: HTMLElement) {
     cancelAnimationFrame(frame);
     before = 0;
     if (playing && visible) frame = requestAnimationFrame(tick);
-    button.textContent = playing ? button.dataset.pause! : button.dataset.play!;
   };
-  button.addEventListener("click", () => {
+  const toggle = () => {
     playing = !playing;
     held = 0;
     run();
-  });
+  };
   new IntersectionObserver(([entry]) => ((visible = entry!.isIntersecting), run())).observe(canvas);
 
   const turn = (dx: number, dy: number) => {
@@ -232,8 +231,13 @@ export function draw(host: HTMLElement) {
     turn((e.clientX - last[0]) * 0.012, (e.clientY - last[1]) * 0.012);
     last = [e.clientX, e.clientY];
   });
-  for (const type of ["pointerup", "pointercancel"]) canvas.addEventListener(type, () => (last = null));
+  for (const type of ["pointerup", "pointercancel"]) canvas.addEventListener(type, () => ((last = null), (held = 0)));
   canvas.addEventListener("keydown", (e) => {
+    if (e.key === " ") {
+      e.preventDefault();
+      toggle();
+      return;
+    }
     const step: Record<string, [number, number]> = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] };
     const by = step[e.key];
     if (!by) return;

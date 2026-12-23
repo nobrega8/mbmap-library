@@ -98,9 +98,9 @@ Like the maps, a model is public domain (CC0 1.0). Credit goes in the file, in
 
 - A device page with a model shows it beside the name; a page without one looks
   as it does today.
-- It turns slowly on its own, with a button to stop it, and not at all for a
-  reader who asks for reduced motion. It also turns when dragged and with the
-  arrow keys.
+- It turns slowly on its own, and not at all for a reader who asks for reduced
+  motion. It can be turned by dragging or with the arrow keys, and carries on
+  when let go; the space bar stops and restarts it.
 - The text alternative names the device. Nothing is said only by the model.
 - The page is usable before the model is drawn: the drawing code loads after
   the content, only on pages that have a model.

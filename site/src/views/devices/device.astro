@@ -184,9 +184,6 @@ for (const r of info.registers) accessCounts[r.access]++;
       {model && (
         <div class="m3d" data-model={model} hidden>
           <canvas tabindex="0" role="img" aria-label={t("d.model3d", { name })}></canvas>
-          <p class="faint">
-            <button type="button" data-pause={t("d.model3dPause")} data-play={t("d.model3dPlay")}>{t("d.model3dPause")}</button>
-          </p>
         </div>
       )}
     </header>
@@ -612,6 +609,8 @@ for (const r of info.registers) accessCounts[r.access]++;
   }
 
   .m3d {
+    position: relative;
+    align-self: stretch;
     flex: 0 0 360px;
     --m3d-case: #d9dbde;
     --m3d-case-dark: #3a3c41;
@@ -625,9 +624,11 @@ for (const r of info.registers) accessCounts[r.access]++;
   }
 
   .m3d canvas {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: 300px;
+    height: 100%;
     border-radius: var(--radius-card);
     cursor: grab;
     touch-action: pan-y;
@@ -640,27 +641,6 @@ for (const r of info.registers) accessCounts[r.access]++;
   .m3d canvas:focus-visible {
     outline: none;
     box-shadow: var(--ring-focus);
-  }
-
-  .m3d p {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 4px 10px;
-    margin: 0;
-    font-size: 12px;
-  }
-
-  .m3d button {
-    min-height: 28px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: 7px;
-    background: var(--field);
-    color: var(--text-2);
-    font: inherit;
-    cursor: pointer;
   }
 
   /* a soft shadow under the meter; the canvas itself is transparent */
@@ -998,6 +978,87 @@ for (const r of info.registers) accessCounts[r.access]++;
     }
   }
 
+  /* The page arrives once, top to bottom: the name, the meter, the connection
+     values one after another, then the registers. */
+  .dev-intro,
+  .m3d,
+  .dev-conn,
+  .conn > div,
+  .dev-trust,
+  .tabs-card {
+    animation: arrive 0.45s var(--ease) backwards;
+  }
+
+  .m3d {
+    animation-name: arrive-model;
+    animation-duration: 0.7s;
+    animation-delay: 0.08s;
+  }
+
+  .dev-conn {
+    animation-delay: 0.08s;
+  }
+
+  .conn > div:nth-child(1) { animation-delay: 0.14s; }
+  .conn > div:nth-child(2) { animation-delay: 0.18s; }
+  .conn > div:nth-child(3) { animation-delay: 0.22s; }
+  .conn > div:nth-child(4) { animation-delay: 0.26s; }
+  .conn > div:nth-child(5) { animation-delay: 0.3s; }
+  .conn > div:nth-child(n + 6) { animation-delay: 0.34s; }
+
+  .dev-trust {
+    animation-delay: 0.16s;
+  }
+
+  .tabs-card {
+    animation-delay: 0.22s;
+  }
+
+  /* bit fields fill from bit 0 */
+  .tabs-card :global(.bitmap::after) {
+    animation: fill-bits 0.5s var(--ease) 0.5s backwards;
+  }
+
+  .fold[open] .fold-body {
+    animation: arrive 0.25s var(--ease);
+  }
+
+  .related a,
+  .chips li,
+  .dev-head .actions .btn {
+    transition:
+      transform 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+
+  .related a:hover {
+    transform: translateY(-2px);
+  }
+
+  .dev-head .actions .btn:active {
+    transform: scale(0.97);
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes arrive-model {
+    from {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+  }
+
+  @keyframes fill-bits {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+
   @media (max-width: 860px) {
     .ov-cols {
       grid-template-columns: minmax(0, 1fr);
@@ -1017,7 +1078,8 @@ for (const r of info.registers) accessCounts[r.access]++;
       flex-basis: auto;
     }
     .m3d canvas {
-      height: 240px;
+      position: static;
+      height: 220px;
     }
     .dev-title :global(.vtile) {
       display: none;
