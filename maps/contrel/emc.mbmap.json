@@ -6,8 +6,8 @@
   "models": ["EMC series", "EMM-µD3h-485", "EMM-µD3h-p", "micro_d3h-485...", "micro_d3h-p....."],
   "vendor_website": "contrel.it",
   "description": "Multifunction electrical meter",
-  "revision": 4,
-  "revised": "2026-12-22",
+  "revision": 5,
+  "revised": "2026-12-23",
   "source": "Contrel EMC series communication protocol, instruction manual IM154-U v0.94",
   "sources": [
     {"title": "EMC series electrical multifunction meter communication protocol", "version": "IM154-U v0.94", "note": "register tables, pages 8-11"},
@@ -22,7 +22,7 @@
     "The firmware is not read: IM154-U puts it in data bytes 19-20 and the options in bytes 17-18, but that layout could not be matched with certainty to what the EMM-µD3h meters send, and no Contrel manual found for the EMM-µD3h (IM380-U v3.2) describes the FC17 answer.",
     "The EMM-µD3h manual (IM380-U v3.2) lists three types: EMM-µD3h (display only), EMM-µD3h-p (two digital outputs for pulses or alarms) and EMM-µD3h-485 (RS485, Modbus RTU, 2400 to 19200 baud, address 1 to 247). It gives no register map and no RS485 on the -p. Meters that identify as micro_d3h-p nevertheless answered on RS485 with the same register layout, so the map applies to them too.",
     "The manual does not give the scale of the power factor and cos phi registers. On a device they read as thousandths (574 = 0.574, equal to active / apparent power), so the map scales them by 0.001.",
-    "Tested on an EMM-µD3h-485 (EMM-µD3), read over a Modbus TCP gateway, November 2026: all 80 registers read without errors. Checked: voltages, currents, power, energy (T1, T2 empty), frequency, status, settings and the 32-bit word order (big). The Max voltage L1-L3 registers (0x1072-0x1076) read 105145, 1009514 and 675279 with 226 V on the line, so they do not fit any scale and were not verified. Temperature, hour counter and neutral current read 0 on this meter."
+    "Tested on an EMM-µD3h-485 (EMM-µD3), read over a Modbus TCP gateway, November 2026: all 80 registers read without errors. Checked: voltages, currents, power, energy (T1, T2 empty), frequency, status, settings and the 32-bit word order (big). The Max voltage L1-L3 registers (0x1072-0x1076) read 105145, 1009514 and 675279 on that meter, with 226 V on the line, and did not fit any scale then.", "Tested again in December 2026 on 24 meters on RS485 (20 that identify as micro_d3h-485 and 4 as micro_d3h-p): all registers read, except the cos phi to apparent energy block of one meter whose reads timed out. Max voltage L1-L3 read 259 to 287 V on the micro_d3h-485 meters (one peak of 378 V), so the unscaled value in volts is right there; on the micro_d3h-p meters they read values such as 485228 and 1009499, or 251, 258 and 6799 on one, so do not rely on them on that model. Active, reactive and apparent energy T2, the neutral current registers and the hour counter read 0 on all 24 meters, and the temperature 0 on 21 of them (1 and 23 on two others), so those registers are not verified. The power factor and cos phi read 1 with no load."
   ],
   "protocol": "rtu",
   "byte_order": "big",
@@ -90,9 +90,9 @@
     {"name": "Max demand current L2", "group": "Max and average values", "area": "holding", "address": "0x106C", "type": "uint32", "scale": 0.001, "unit": "A", "description": "Highest average value"},
     {"name": "Max demand current L3", "group": "Max and average values", "area": "holding", "address": "0x106E", "type": "uint32", "scale": 0.001, "unit": "A", "description": "Highest average value"},
     {"name": "Max demand system active power", "group": "Max and average values", "area": "holding", "address": "0x1070", "type": "uint32", "unit": "W", "description": "Highest average value"},
-    {"name": "Max voltage L1", "group": "Max and average values", "area": "holding", "address": "0x1072", "type": "uint32", "unit": "V", "description": "Maximum instantaneous value"},
-    {"name": "Max voltage L2", "group": "Max and average values", "area": "holding", "address": "0x1074", "type": "uint32", "unit": "V", "description": "Maximum instantaneous value"},
-    {"name": "Max voltage L3", "group": "Max and average values", "area": "holding", "address": "0x1076", "type": "uint32", "unit": "V", "description": "Maximum instantaneous value"},
+    {"name": "Max voltage L1", "group": "Max and average values", "area": "holding", "address": "0x1072", "type": "uint32", "unit": "V", "description": "Maximum instantaneous value; reads nonsense on the micro_d3h-p"},
+    {"name": "Max voltage L2", "group": "Max and average values", "area": "holding", "address": "0x1074", "type": "uint32", "unit": "V", "description": "Maximum instantaneous value; reads nonsense on the micro_d3h-p"},
+    {"name": "Max voltage L3", "group": "Max and average values", "area": "holding", "address": "0x1076", "type": "uint32", "unit": "V", "description": "Maximum instantaneous value; reads nonsense on the micro_d3h-p"},
     {"name": "Max system reactive power", "group": "Max and average values", "area": "holding", "address": "0x1078", "type": "uint32", "unit": "var", "description": "Maximum instantaneous value"},
     {"name": "Max demand system reactive power", "group": "Max and average values", "area": "holding", "address": "0x107A", "type": "uint32", "unit": "var", "description": "Highest average value"},
     {"name": "Max demand system apparent power", "group": "Max and average values", "area": "holding", "address": "0x107C", "type": "uint32", "unit": "VA", "description": "Highest average value"},
