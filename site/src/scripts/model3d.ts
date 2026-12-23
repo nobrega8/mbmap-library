@@ -28,7 +28,8 @@ void main() {
   q = r * p;
   normal = r * n;
   float w = 1.0 - q.z * 0.18;
-  gl_Position = vec4(q.xy * s, -q.z * 0.5 * w, w);
+  // Depth is not multiplied by w: it must end up linear in 1/w, or big faces cover what lies just above them.
+  gl_Position = vec4(q.xy * s, -q.z * 0.5, w);
 }`;
 // The lights stay with the reader, so the highlights slide over the meter as it turns.
 const FRAGMENT = `precision mediump float;
