@@ -1,11 +1,13 @@
 // The low-poly model of a meter (docs/3d-models.md), drawn with plain WebGL:
-// boxes and 12-sided cylinders with flat faces, lit per pixel, with their
+// boxes (with rounded corners if asked) and 12-sided cylinders with flat faces, lit per pixel, with their
 // edges. It turns on its own (not with reduced motion) and carries on as soon as
 // it is let go; the space bar stops and restarts it.
 
 type Vec = [number, number, number];
 export interface Part {
   box?: Vec;
+  /** rounds the four corners of a box, as seen from the front */
+  radius?: number;
   cylinder?: [number, number];
   /** a cylinder stands along z unless this is "y" */
   axis?: "y";
@@ -81,7 +83,15 @@ function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
   let depth: number;
   if (part.box) {
     const [w, h] = part.box;
-    ring = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
+    const r = Math.min(part.radius ?? 0, w / 2, h / 2);
+    // Counter-clockwise from the bottom right corner; a rounded one is a quarter circle in four steps.
+    const corners = [[1, -1], [1, 1], [-1, 1], [-1, -1]] as const;
+    ring = corners.flatMap(([sx, sy], c) =>
+      Array.from({ length: r ? 5 : 1 }, (_, i): [number, number] => {
+        const a = ((c - 1 + i / 4) * Math.PI) / 2;
+        return [sx * (w / 2 - r) + r * Math.cos(a), sy * (h / 2 - r) + r * Math.sin(a)];
+      }),
+    );
     depth = part.box[2];
   } else {
     const [radius, length] = part.cylinder!;
@@ -98,7 +108,8 @@ function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
     vertex(a, far, n), vertex(b, far, n), vertex(b, near, n);
     vertex(a, far, n), vertex(b, near, n), vertex(a, near, n);
     for (const pz of [near, far]) lines.push(x + a[0], y + a[1], pz, 0, 0, 0, x + b[0], y + b[1], pz, 0, 0, 0);
-    if (part.box) lines.push(x + a[0], y + a[1], near, 0, 0, 0, x + a[0], y + a[1], far, 0, 0, 0);
+    // Only a sharp box has edges front to back; on a curve they would show the facets.
+    if (part.box && !part.radius) lines.push(x + a[0], y + a[1], near, 0, 0, 0, x + a[0], y + a[1], far, 0, 0, 0);
     if (i > 0 && i < ring.length - 1) {
       for (const [pz, s] of [[near, 1], [far, -1]] as const) {
         vertex(ring[0]!, pz, [0, 0, s]), vertex(a, pz, [0, 0, s]), vertex(b, pz, [0, 0, s]);

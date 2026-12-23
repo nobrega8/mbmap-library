@@ -62,13 +62,14 @@ the reader. `at` is the **centre** of a part.
 |---|---|
 | `name` | `body`, `front`, `display`, `button`, `led`, `terminal`, `port`, `clip` or `detail` |
 | `box` | `[width, height, depth]` |
+| `radius` | Optional, on a box: rounds its four corners as seen from the front |
 | `cylinder` | `[radius, length]`, along `z`; drawn with 12 sides |
 | `axis` | `"y"` stands a cylinder upright |
 | `at` | Centre, `[x, y, z]` |
 | `color` | One of the names below |
 | `repeat` | `{"count": n, "step": [x, y, z]}` |
 
-Only boxes and cylinders. A shape that needs more is left out: the outline, the
+Only boxes (sharp or with rounded corners) and cylinders. A shape that needs more is left out: the outline, the
 position of the display and the terminals are what people recognise.
 
 ## Colours
