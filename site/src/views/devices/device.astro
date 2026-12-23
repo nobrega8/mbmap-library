@@ -290,6 +290,66 @@ for (const r of info.registers) accessCounts[r.access]++;
       }
       </div>
 
+    {
+      hasIdentity && (
+      <div class="card folds">
+        <details class="fold dev-ident">
+          <summary><h2 id="id-title"><Icon name="fingerprint" size={18} /> {t("d.identity")}</h2><Icon name="down" size={16} /></summary>
+          <div class="fold-body" id="identity">
+            <p class="faint small">
+              {t("d.identityIntro", { and48: identify ? t("d.identityIntroAnd") : "" })}
+              {identityRegisters.length > 0 && ` ${t("d.identityRoleNote")}`}
+            </p>
+            {identityRegisters.length > 0 && (
+              <div class="table-wrap id-wrap">
+                <table class="table id-table">
+                  <caption class="id-cap">{t("d.idRegisters")}</caption>
+                  <thead>
+                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idRegister")}</th><th scope="col">{t("d.idAddress")}</th><th scope="col">{t("d.idType")}</th><th scope="col">{t("d.idValues")}</th></tr>
+                  </thead>
+                  <tbody>
+                    {identityRegisters.map((r) => (
+                      <tr>
+                        <td><span class="tag role" title={roleTitle(r.role!, locale)}>{roleLabel(r.role!)}</span></td>
+                        <td>{r.name}</td>
+                        <td class="mono">{r.area} {r.address}</td>
+                        <td class="mono">{typeLabel(r)}</td>
+                        <td class="faint">{r.enumTable ? labels(r.enumTable) : ""}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {identify && (
+              <div class="table-wrap id-wrap">
+                <table class="table id-table">
+                  <caption class="id-cap">
+                    {t("d.idFrom")} <span class="mono">{IDENTIFY_FUNCTION[identify.func].code}</span> {IDENTIFY_FUNCTION[identify.func].name}
+                    <span class="faint"> · {t("d.idAnswered")}</span>
+                  </caption>
+                  <thead>
+                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idField")}</th><th scope="col">{t("d.idWhere")}</th><th scope="col">{t("d.idValues")}</th></tr>
+                  </thead>
+                  <tbody>
+                    {identify.fields.map((f) => (
+                      <tr>
+                        <td>{f.role ? <span class="tag role" title={roleTitle(f.role, locale)}>{roleLabel(f.role)}</span> : <span class="faint">—</span>}</td>
+                        <td>{f.name}</td>
+                        <td class="mono">{where(f)}</td>
+                        <td class="faint">{f.enumTable ? labels(f.enumTable) : ""}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </details>
+      </div>
+      )
+    }
+
     <section class="card pad tabs-card" aria-label={t("d.registersAndRaw")}>
       <div class="segmented" role="tablist" aria-label={t("d.view")}>
         <button type="button" role="tab" id="tab-registers" aria-selected="true" aria-controls="registers" class="on">
@@ -400,64 +460,6 @@ for (const r of info.registers) accessCounts[r.access]++;
             )}
             {info.source && <p class="muted"><span class="faint">{t("d.source")}</span> {info.source}</p>}
             {info.notes.length > 0 && <ul class="notes">{info.notes.map((n) => <li>{n}</li>)}</ul>}
-          </div>
-        </details>
-        )
-      }
-
-      {
-        hasIdentity && (
-        <details class="fold dev-ident">
-          <summary><h2 id="id-title"><Icon name="fingerprint" size={18} /> {t("d.identity")}</h2><Icon name="down" size={16} /></summary>
-          <div class="fold-body" id="identity">
-            <p class="faint small">
-              {t("d.identityIntro", { and48: identify ? t("d.identityIntroAnd") : "" })}
-              {identityRegisters.length > 0 && ` ${t("d.identityRoleNote")}`}
-            </p>
-            {identityRegisters.length > 0 && (
-              <div class="table-wrap id-wrap">
-                <table class="table id-table">
-                  <caption class="id-cap">{t("d.idRegisters")}</caption>
-                  <thead>
-                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idRegister")}</th><th scope="col">{t("d.idAddress")}</th><th scope="col">{t("d.idType")}</th><th scope="col">{t("d.idValues")}</th></tr>
-                  </thead>
-                  <tbody>
-                    {identityRegisters.map((r) => (
-                      <tr>
-                        <td><span class="tag role" title={roleTitle(r.role!, locale)}>{roleLabel(r.role!)}</span></td>
-                        <td>{r.name}</td>
-                        <td class="mono">{r.area} {r.address}</td>
-                        <td class="mono">{typeLabel(r)}</td>
-                        <td class="faint">{r.enumTable ? labels(r.enumTable) : ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {identify && (
-              <div class="table-wrap id-wrap">
-                <table class="table id-table">
-                  <caption class="id-cap">
-                    {t("d.idFrom")} <span class="mono">{IDENTIFY_FUNCTION[identify.func].code}</span> {IDENTIFY_FUNCTION[identify.func].name}
-                    <span class="faint"> · {t("d.idAnswered")}</span>
-                  </caption>
-                  <thead>
-                    <tr><th scope="col">{t("d.idRole")}</th><th scope="col">{t("d.idField")}</th><th scope="col">{t("d.idWhere")}</th><th scope="col">{t("d.idValues")}</th></tr>
-                  </thead>
-                  <tbody>
-                    {identify.fields.map((f) => (
-                      <tr>
-                        <td>{f.role ? <span class="tag role" title={roleTitle(f.role, locale)}>{roleLabel(f.role)}</span> : <span class="faint">—</span>}</td>
-                        <td>{f.name}</td>
-                        <td class="mono">{where(f)}</td>
-                        <td class="faint">{f.enumTable ? labels(f.enumTable) : ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         </details>
         )
