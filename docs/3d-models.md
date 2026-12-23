@@ -48,6 +48,7 @@ The numbers above only show the syntax. They are not the dimensions of any meter
 | `size` | Width, height and depth of the whole meter, in millimetres |
 | `credit` | Who made the model |
 | `source` | Where the dimensions come from |
+| `tilt` | Optional: how far the top tips towards the reader at first, in radians (0.22) |
 | `parts` | The solids, at most 40 (a repeated part counts once) |
 
 ## Coordinates
@@ -62,6 +63,7 @@ the reader. `at` is the **centre** of a part.
 | `name` | `body`, `front`, `display`, `button`, `led`, `terminal`, `port`, `clip` or `detail` |
 | `box` | `[width, height, depth]` |
 | `cylinder` | `[radius, length]`, along `z`; drawn with 12 sides |
+| `axis` | `"y"` stands a cylinder upright |
 | `at` | Centre, `[x, y, z]` |
 | `color` | One of the names below |
 | `repeat` | `{"count": n, "step": [x, y, z]}` |

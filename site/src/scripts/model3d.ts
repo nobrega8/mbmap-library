@@ -7,12 +7,16 @@ type Vec = [number, number, number];
 export interface Part {
   box?: Vec;
   cylinder?: [number, number];
+  /** a cylinder stands along z unless this is "y" */
+  axis?: "y";
   at: Vec;
   color: string;
   repeat?: { count: number; step: Vec };
 }
 export interface Model {
   size: Vec;
+  /** how far the top is tipped towards the reader at first, in radians */
+  tilt?: number;
   parts: Part[];
 }
 
@@ -66,7 +70,9 @@ const MATERIAL: Record<string, [number, number, number]> = {
 function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
   const tris: number[] = [];
   const lines: number[] = [];
-  const [x, y, z] = at;
+  // An upright cylinder is built along z and then has y and z swapped.
+  const upright = part.axis === "y" && !part.box;
+  const [x, y, z] = upright ? [at[0], at[2], at[1]] : at;
   // A solid is a polygon in x/y pushed along z.
   let ring: [number, number][];
   let depth: number;
@@ -96,6 +102,11 @@ function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
       }
     }
   });
+  if (upright) {
+    for (const data of [tris, lines]) {
+      for (let k = 0; k < data.length; k += 3) [data[k + 1], data[k + 2]] = [data[k + 2]!, data[k + 1]!];
+    }
+  }
   return { tris, lines };
 }
 
@@ -161,7 +172,7 @@ export function draw(host: HTMLElement) {
   };
 
   let yaw = -0.5;
-  let pitch = 0.22;
+  let pitch = model.tilt ?? 0.22;
   function render() {
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(canvas.clientWidth * scale);
