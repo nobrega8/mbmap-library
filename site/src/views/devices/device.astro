@@ -14,6 +14,7 @@ import { languageNameIn } from "../../lib/languages.ts";
 import { LINKS, SITE_NAME, deviceLinks } from "../../lib/site.ts";
 import { EXPORTS, exportPath } from "../../lib/exports.ts";
 import { overview, similarDevices } from "../../lib/overview.ts";
+import { DOWNLOADS_URL } from "../../lib/downloads.ts";
 
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const t = useT(locale);
@@ -155,6 +156,11 @@ for (const r of info.registers) accessCounts[r.access]++;
         <ul class="chips" aria-label={t("d.summary")}>
           <li><StatusBadge status={d.status} /></li>
           <li><span class="mono">{num(d.registerCount)}</span> {t("d.registersChip")}</li>
+          {DOWNLOADS_URL && (
+            <li hidden data-downloads-url={DOWNLOADS_URL} data-one={t("d.downloads.one")} data-few={t("d.downloads.few")} data-many={t("d.downloads.many")}>
+              <span></span>
+            </li>
+          )}
           {hasIdentity && <li title={t("d.identityTitle")}><a href="#identity">{t("d.identityChip", { list: identityRoles.map(roleLabel).join(", ").toLowerCase() })}</a></li>}
           {info.notes.length > 0 && <li><a href="#sources">{t("d.sourcesNotes")} <span class="mono">{info.notes.length}</span></a></li>}
         </ul>
@@ -1173,3 +1179,7 @@ for (const r of info.registers) accessCounts[r.access]++;
     }
   }
 </style>
+
+<script>
+  import "../../scripts/downloads.ts";
+</script>
