@@ -88,6 +88,7 @@ dark themes.
 | `accent` | A coloured band, marking or keypad that makes the meter recognisable |
 | `marking` | A blue band or tag |
 | `connector` | Green terminal blocks |
+| `board` | Bare circuit boards |
 | `highlight` | Yellow keys and stripes |
 | `led-display` | The dark window of a LED display |
 
