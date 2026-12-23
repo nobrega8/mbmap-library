@@ -237,6 +237,23 @@ $("raw-copy")!.addEventListener("click", () =>
   }
 }
 
+// After a download, a note says it started and asks for a coffee. It leaves by
+// itself, but not while the pointer or the focus is on it.
+{
+  const note = $("dl-note")!;
+  let timer = 0;
+  const close = () => ((note.hidden = true), clearTimeout(timer));
+  const wait = () => (clearTimeout(timer), (timer = window.setTimeout(close, 12000)));
+  const stay = () => clearTimeout(timer);
+  document.querySelectorAll("a[download]").forEach((a) => a.addEventListener("click", () => ((note.hidden = false), wait())));
+  note.querySelector(".dl-close")!.addEventListener("click", close);
+  note.addEventListener("pointerenter", stay);
+  note.addEventListener("pointerleave", wait);
+  note.addEventListener("focusin", stay);
+  note.addEventListener("focusout", wait);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+}
+
 // The 3D model, where the map has one; its code is loaded only then.
 const m3d = document.querySelector<HTMLElement>(".m3d");
 if (m3d) import("./model3d.ts").then((m) => m.draw(m3d));

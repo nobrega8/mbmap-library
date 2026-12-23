@@ -177,12 +177,22 @@ code {
 .bar-tools {
   display: flex;
   align-items: center;
+  flex: 1;
+  justify-content: flex-end;
   gap: 6px;
-  margin-left: auto;
+  min-width: 0;
 }
 
+.bar-tools > :not(.search-open) {
+  flex: none;
+}
+
+/* Gives way to the tabs, which are longer in some languages */
 .search-open {
-  width: 240px;
+  flex: 0 1 240px;
+  min-width: 30px;
+  overflow: hidden;
+  white-space: nowrap;
   justify-content: flex-start;
   color: var(--text-3);
   font-weight: 400;
@@ -207,8 +217,30 @@ kbd {
   display: none;
 }
 
-@media (max-width: 1040px) {
+/* The one yellow thing on the page, the same in both themes */
+.btn.coffee {
+  background: #ffdd00;
+  color: #171717;
+  font-weight: 600;
+}
+
+.btn.coffee:hover:not(:disabled) {
+  background: #f2d100;
+  color: #171717;
+}
+
+.foot .btn.coffee {
+  align-self: center;
+}
+
+/* .foot a:hover would turn the text light on the yellow */
+.foot .btn.coffee:hover {
+  color: #171717;
+}
+
+@media (max-width: 1240px) {
   .search-open {
+    flex: none;
     width: 30px;
     padding: 0;
     justify-content: center;
@@ -219,7 +251,7 @@ kbd {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .btn.menu-btn {
     display: inline-flex;
   }
@@ -2112,4 +2144,49 @@ input[type="checkbox"]:checked:not(.switch) {
 /* The map arrives where its skeleton was, without a jump */
 .handoff {
   animation: field-in 0.22s var(--ease);
+}
+
+/* ───────────── the note after a download ───────────── */
+
+.dl-note {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: min(340px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--e3);
+  animation: toast-in 0.2s var(--ease);
+}
+
+.dl-note p {
+  margin: 0 0 8px;
+  color: var(--text-2);
+}
+
+.dl-note p.dl-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 34px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dl-note .btn.coffee {
+  margin-top: 4px;
+}
+
+.dl-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-note {
+    animation: none;
+  }
 }

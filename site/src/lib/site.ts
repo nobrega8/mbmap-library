@@ -12,6 +12,7 @@ export const MODBENCH_URL = "https://github.com/nobrega8/modbench";
 
 export const LINKS = {
   repo: REPO_URL,
+  coffee: "https://buymeacoffee.com/nobrega8",
   spec: blobUrl("SPEC.md"),
   schema: blobUrl("schema/mbmap-2.schema.json"),
   contributing: blobUrl("CONTRIBUTING.md"),
