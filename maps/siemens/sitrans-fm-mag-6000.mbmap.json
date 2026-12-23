@@ -8,7 +8,8 @@
   ],
   "vendor_website": "https://www.siemens.com",
   "description": "SITRANS F M MAG 6000 electromagnetic flow transmitter with the Modbus RTU RS 485 add-on module: flow, totalizers, settings, outputs and diagnostics.",
-  "revision": 1,
+  "revision": 2,
+  "revised": "2026-12-23",
   "source": "Siemens SITRANS F Communication Modules Modbus RTU RS 485 Operating Instructions, A5E00753974-AB, 03/2021",
   "sources": [
     {
@@ -34,6 +35,10 @@
   "parity": "E",
   "stopbits": 1,
   "x_status": "official",
+  "enums": {
+    "product_code": {"24": "MAG 6000", "25": "MASS 6000"}
+  },
+  "identify": {"function": 17, "fields": [{"name": "Slave ID", "offset": 0, "type": "uint8"}, {"name": "Product code", "offset": 2, "type": "uint8", "role": "model", "enum": "product_code"}, {"name": "Software code number", "offset": 3, "type": "string", "length": 9}, {"name": "Manufacturer name", "offset": 15, "type": "string", "length": 12}]},
   "registers": [
     {"name": "Absolute Volumeflow", "group": "Process data", "area": "holding", "address": 3003, "type": "float32", "access": "R"},
     {"name": "Totalizer 1", "group": "Process data", "area": "holding", "address": 3015, "type": "float64", "access": "R"},
@@ -54,7 +59,7 @@
     {"name": "Parity/framing", "group": "Modbus driver settings", "area": "holding", "address": 531, "type": "uint16", "access": "RW", "description": "0 = 8, E, 1   1 = 8, O, 1   2 = 8, N, 2   3 = 8, N, 1"},
     {"name": "Slave ID", "group": "Slave ID", "area": "holding", "address": 601, "type": "uint16", "access": "R", "description": "0x2A = Siemens"},
     {"name": "Run indicator", "group": "Slave ID", "area": "holding", "address": 602, "type": "uint16", "access": "R", "description": "0x00 = not running   0xFF = running"},
-    {"name": "Product code", "group": "Slave ID", "area": "holding", "address": 603, "type": "uint16", "access": "R", "description": "24 = MAG 6000   25 = MASS 6000"},
+    {"name": "Product code", "group": "Slave ID", "area": "holding", "address": 603, "type": "uint16", "access": "R", "description": "24 = MAG 6000   25 = MASS 6000", "role": "model", "enum": "product_code"},
     {"name": "Capability bits", "group": "Slave ID", "area": "holding", "address": 604, "type": "uint16", "access": "R"},
     {"name": "Flowmeter revision", "group": "Slave ID", "area": "holding", "address": 606, "type": "uint16", "access": "R"},
     {"name": "MODBUS revision", "group": "Slave ID", "area": "holding", "address": 607, "type": "uint16", "access": "R"},
@@ -120,8 +125,8 @@
     {"name": "Excitation frequency", "group": "Sensor characteristics", "area": "holding", "address": 2421, "type": "uint16", "access": "RW", "description": "0 = 3.125 Hz (50 Hz)   1 = 6.25 Hz (50 Hz)   2 = 12.5 Hz (50 Hz)   3 = 25 Hz (50 Hz)   4 = 1.5625 Hz (50 Hz)   5 = 44 Hz (only SV)   6 = 2.0833 Hz   7 = 1.875 Hz (60 Hz)   8 = 3.75 Hz (60 Hz)   9 = 7.5 Hz (60 Hz)   10 = 15 Hz (60 Hz)   11 = 30 Hz (60 Hz)"},
     {"name": "Converter type", "group": "Product identity", "area": "holding", "address": 2501, "type": "string", "access": "R", "length": 10},
     {"name": "Converter code no.", "group": "Product identity", "area": "holding", "address": 2511, "type": "string", "access": "R", "length": 10},
-    {"name": "Converter serial no.", "group": "Product identity", "area": "holding", "address": 2521, "type": "string", "access": "R", "length": 10},
-    {"name": "Converter SW version", "group": "Product identity", "area": "holding", "address": 2531, "type": "string", "access": "R", "length": 10},
+    {"name": "Converter serial no.", "group": "Product identity", "area": "holding", "address": 2521, "type": "string", "access": "R", "length": 10, "role": "serial"},
+    {"name": "Converter SW version", "group": "Product identity", "area": "holding", "address": 2531, "type": "string", "access": "R", "length": 10, "role": "firmware"},
     {"name": "Sensor type", "group": "Product identity", "area": "holding", "address": 2541, "type": "string", "access": "R", "length": 10},
     {"name": "Sensor code no.", "group": "Product identity", "area": "holding", "address": 2551, "type": "string", "access": "R", "length": 10},
     {"name": "Sensor serial no.", "group": "Product identity", "area": "holding", "address": 2561, "type": "string", "access": "R", "length": 10},
