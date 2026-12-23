@@ -254,6 +254,7 @@ export function draw(host: HTMLElement) {
   canvas.addEventListener("pointerdown", (e) => {
     last = [e.clientX, e.clientY];
     canvas.setPointerCapture(e.pointerId);
+    document.dispatchEvent(new Event("mb:model3d"));
   });
   canvas.addEventListener("pointermove", (e) => {
     if (!last) return;
@@ -272,6 +273,7 @@ export function draw(host: HTMLElement) {
     if (!by) return;
     e.preventDefault();
     turn(...by);
+    document.dispatchEvent(new Event("mb:model3d"));
   });
 
   host.hidden = false;
