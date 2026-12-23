@@ -5,10 +5,12 @@
 
 import type { MapInfo, Register } from "./normalize.ts";
 import { modicon, orderTag, registerCount } from "./mbmap.ts";
+import type { IconName } from "./icons.ts";
 
 export interface ExportFormat {
   /** Extension added to the map's file name */
   ext: string;
+  icon: IconName;
   label: string;
   mime: string;
   build: (info: MapInfo, pageUrl: string) => string;
@@ -186,8 +188,8 @@ export function toHomeAssistant(info: MapInfo, pageUrl: string): string {
 }
 
 export const EXPORTS: ExportFormat[] = [
-  { ext: ".csv", label: "CSV", mime: "text/csv; charset=utf-8", build: (info) => toCsv(info) },
-  { ext: ".ha.yaml", label: "Home Assistant", mime: "text/yaml; charset=utf-8", build: toHomeAssistant },
+  { ext: ".csv", icon: "sheet", label: "CSV", mime: "text/csv; charset=utf-8", build: (info) => toCsv(info) },
+  { ext: ".ha.yaml", icon: "homeAssistant", label: "Home Assistant", mime: "text/yaml; charset=utf-8", build: toHomeAssistant },
 ];
 
 /** /exports/<vendor>/<model><ext> */

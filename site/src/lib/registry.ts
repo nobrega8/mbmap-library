@@ -19,6 +19,7 @@ import { type Area, type Status, AREAS, STATUSES, fold, mapStatus } from "./mbma
 import type { DeviceEntry } from "../scripts/search-core.ts";
 import { href } from "./base.ts";
 import { LANG_PREFIX, languageName } from "./languages.ts";
+import { DOWNLOADS_URL } from "./downloads.ts";
 
 export const REPO = "nobrega8/mbmap-library";
 export const REPO_URL = `https://github.com/${REPO}`;
@@ -437,6 +438,7 @@ export function deviceEntry(d: Device, icons?: Map<string, { file: string }>): D
   // Only what the map states: a missing protocol is a default, not a fact
   if (d.info.stated.includes("protocol")) e.p = d.info.protocol;
   if (d.added) e.a = d.added;
+  if (DOWNLOADS_URL) e.f = d.path.replace(/^maps\/|\.mbmap\.json$/g, "");
   const written = d.variants.filter((v) => v.tag !== "en").map((v) => v.tag);
   if (written.length) e.l = written;
   const icon = icons?.get(d.vendorSlug);

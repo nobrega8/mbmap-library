@@ -4,9 +4,10 @@
 //
 //   POST /hit    body {"map": "maps/vendor/model.mbmap.json", "format": "csv"}
 //   GET  /count?map=maps/vendor/model.mbmap.json   ->  {"count": 12}
+//   GET  /counts   ->  {"total": 40, "maps": {"maps/vendor/model.mbmap.json": 12}}
 
 const MAP = /^maps\/[a-z0-9-]+\/[a-z0-9._+-]+\.mbmap\.json$/;
-const FORMATS = new Set(["mbmap.json", "json", "csv", "yaml", "yml", "file"]);
+const FORMATS = new Set(["mbmap.json", "json", "csv", "yaml", "yml", "file", "copy", "github", "ha.yaml"]);
 
 export default {
   async fetch(request, env) {
@@ -18,6 +19,13 @@ export default {
       if (!MAP.test(map) || map.length > 200) return new Response("Bad request", { status: 400, headers: cors });
       const row = await env.DB.prepare("SELECT SUM(count) AS count FROM downloads WHERE map = ?").bind(map).first();
       return Response.json({ count: row?.count ?? 0 }, { headers: { ...cors, "Cache-Control": "public, max-age=60" } });
+    }
+
+    if (request.method === "GET" && url.pathname === "/counts") {
+      const { results } = await env.DB.prepare("SELECT map, SUM(count) AS count FROM downloads GROUP BY map").all();
+      const maps = Object.fromEntries(results.map((r) => [r.map, r.count]));
+      const total = results.reduce((sum, r) => sum + r.count, 0);
+      return Response.json({ total, maps }, { headers: { ...cors, "Cache-Control": "public, max-age=60" } });
     }
 
     if (request.method === "POST" && url.pathname === "/hit") {

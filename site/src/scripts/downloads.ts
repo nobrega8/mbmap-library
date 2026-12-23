@@ -26,13 +26,21 @@ if (chip && mapPath) {
     })
     .catch(() => {});
 
-  document.addEventListener("click", (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[download]");
-    if (!a) return;
-    const format = /\.(mbmap\.json|csv|yaml|yml|json)(?:$|\?)/.exec(a.href)?.[1] ?? "file";
+  // A download link, or what takes the file another way (data-track): the raw
+  // JSON copied, the file opened on GitHub
+  const hit = (e: MouseEvent) => {
+    const el = (e.target as Element).closest<HTMLElement>("a[download], [data-track]");
+    if (!el) return;
+    const format =
+      el.dataset.track ?? /\.(mbmap\.json|ha\.yaml|csv|yaml|yml|json)(?:$|\?)/.exec((el as HTMLAnchorElement).href)?.[1] ?? "file";
     // A string body is sent as text/plain, which needs no preflight
     navigator.sendBeacon(`${base}/hit`, JSON.stringify({ map: mapPath, format }));
     count = (count ?? 0) + 1;
     show();
+  };
+  document.addEventListener("click", hit);
+  // A link opened in a new tab with the middle button
+  document.addEventListener("auxclick", (e) => {
+    if (e.button === 1 && (e.target as Element).closest("a[href]")) hit(e);
   });
 }

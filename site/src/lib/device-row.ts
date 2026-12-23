@@ -9,7 +9,7 @@ import { icon } from "./icons.ts";
 import { languageCode, languageNameIn } from "./languages.ts";
 import { escapeHtml, highlight, type DeviceEntry } from "../scripts/search-core.ts";
 
-export function deviceRow(e: DeviceEntry, opts: { query?: string; line?: string; vendor?: boolean; locale?: Locale } = {}): string {
+export function deviceRow(e: DeviceEntry, opts: { query?: string; line?: string; vendor?: boolean; locale?: Locale; downloads?: number } = {}): string {
   const locale = opts.locale ?? DEFAULT_LOCALE;
   const q = opts.query ?? "";
   const mark = (s: string) => (q ? highlight(s, q) : escapeHtml(s));
@@ -20,12 +20,16 @@ export function deviceRow(e: DeviceEntry, opts: { query?: string; line?: string;
   const langs = e.l?.length
     ? `<span class="langs" title="${escapeHtml(translate(locale, "list.alsoIn", { list: e.l.map((l) => languageNameIn(l, LOCALE_TAG[locale])).join(", ") }))}">${icon("globe", 12)}${e.l.map((l) => `<abbr>${languageCode(l)}</abbr>`).join("")}<span class="sr-only">${escapeHtml(translate(locale, "list.alsoIn", { list: e.l.map((l) => languageNameIn(l, LOCALE_TAG[locale])).join(", ") }))}</span></span>`
     : "";
+  const n = opts.downloads;
+  const downloaded = n
+    ? `<span class="dl-count" title="${escapeHtml(translate(locale, n === 1 ? "d.downloads.one" : "d.downloads.many", { n: n.toLocaleString(LOCALE_TAG[locale]) }))}">${icon("download", 12)}${n.toLocaleString(LOCALE_TAG[locale])}</span>`
+    : "";
   const match = opts.line ? `<span class="match">${translate(locale, "search.registerLine", { line: highlight(opts.line, q) })}</span>` : "";
   const vendor =
     opts.vendor === false
       ? ""
       : `<td class="c-vendor"><span class="vendor-cell">${vendorTile(e.v, e.i)}<span class="vendor-name">${mark(e.v)}</span></span></td>`;
-  return `<tr class="linked">${vendor}<td class="c-model"><a class="row-link" href="${registerLink(localizeUrl(e.u, locale), opts.line)}">${mark(e.m)}</a>${others}${langs}${match}</td><td class="desc-cell"${e.d ? ` title="${escapeHtml(e.d)}"` : ""}>${e.d ? mark(e.d) : ""}</td><td class="c-status">${status}</td><td class="c-proto faint">${e.p ? escapeHtml(protocolName(locale, e.p).replace("Modbus ", "")) : ""}</td><td class="c-regs num">${e.r.toLocaleString(LOCALE_TAG[locale])}</td></tr>`;
+  return `<tr class="linked">${vendor}<td class="c-model"><a class="row-link" href="${registerLink(localizeUrl(e.u, locale), opts.line)}">${mark(e.m)}</a>${others}${langs}${downloaded}${match}</td><td class="desc-cell"${e.d ? ` title="${escapeHtml(e.d)}"` : ""}>${e.d ? mark(e.d) : ""}</td><td class="c-status">${status}</td><td class="c-proto faint">${e.p ? escapeHtml(protocolName(locale, e.p).replace("Modbus ", "")) : ""}</td><td class="c-regs num">${e.r.toLocaleString(LOCALE_TAG[locale])}</td></tr>`;
 }
 
 export function deviceHead(vendor = true, locale: Locale = DEFAULT_LOCALE): string {

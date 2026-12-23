@@ -6,6 +6,7 @@
 import { CATALOGUE_PAGE, deviceRow } from "../lib/device-row.ts";
 import { count as countOf } from "../i18n/index.ts";
 import { LOCALE_TAG } from "../i18n/locales.ts";
+import { loadCounts } from "../lib/downloads.ts";
 import { locale, t as tr } from "./i18n.ts";
 import { flipRows, staggerRows } from "./motion.ts";
 import { type DeviceEntry, type Hit, REGISTER_QUERY_MIN, loadDevices, loadRegisters, search } from "./search-core.ts";
@@ -27,6 +28,8 @@ const next = $<HTMLButtonElement>("cat-next");
 let entries: DeviceEntry[] = [];
 let regs: string[][] | null = null;
 let status = "";
+/** Downloads per map, loaded only when the list is sorted by them */
+let downloads: Map<string, number> | null = null;
 let page = 1;
 
 function readUrl() {
@@ -60,6 +63,8 @@ function showStatus() {
   });
 }
 
+const downloadsOf = (e: DeviceEntry) => downloads?.get(e.f ?? "") ?? 0;
+
 const byName = (a: DeviceEntry, b: DeviceEntry) =>
   a.v.localeCompare(b.v, "en", { sensitivity: "base", numeric: true }) ||
   a.m.localeCompare(b.m, "en", { sensitivity: "base", numeric: true });
@@ -73,6 +78,7 @@ function results(): Hit[] {
   if (s === "name" || (!s && !query)) hits.sort((a, b) => byName(a.entry, b.entry));
   else if (s === "added") hits.sort((a, b) => (b.entry.a ?? "").localeCompare(a.entry.a ?? "") || byName(a.entry, b.entry));
   else if (s === "registers") hits.sort((a, b) => b.entry.r - a.entry.r || byName(a.entry, b.entry));
+  else if (s === "downloads") hits.sort((a, b) => downloadsOf(b.entry) - downloadsOf(a.entry) || byName(a.entry, b.entry));
   return hits;
 }
 
@@ -83,7 +89,7 @@ function render(animate = true) {
   page = Math.min(page, pages);
   const shown = hits.slice((page - 1) * CATALOGUE_PAGE, page * CATALOGUE_PAGE);
   const draw = () => {
-    body.innerHTML = shown.map((h) => deviceRow(h.entry, { query, line: h.line, locale })).join("");
+    body.innerHTML = shown.map((h) => deviceRow(h.entry, { query, line: h.line, locale, downloads: sort.value === "downloads" ? downloadsOf(h.entry) : 0 })).join("");
   };
   // Rows that stay (a new sort, a narrower filter) slide to their new place; a new set of rows fades in
   if (animate && !flipRows(body, draw)) staggerRows(body);
@@ -108,6 +114,13 @@ let seq = 0;
 async function update(resetPage = true, animate = true) {
   if (resetPage) page = 1;
   render(animate);
+  if (sort.value === "downloads" && !downloads) {
+    // Without the counter's answer the list stays in name order
+    loadCounts().then((c) => {
+      downloads = c.maps;
+      render();
+    }, () => {});
+  }
   if (q.value.trim().length >= REGISTER_QUERY_MIN && !regs) {
     const mine = ++seq;
     try {

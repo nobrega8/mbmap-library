@@ -1,6 +1,12 @@
 # Download counter
 
-Counts the downloads of each map from the website, per format. It stores no
+Counts the downloads of each map from the website, per format. Copying the raw
+JSON (`copy`) and opening the file on GitHub from a device page (`github`) count
+too.
+
+Every way of taking a map adds to the same total, but the table keeps one number
+per map and type: `mbmap.json`, `csv`, `ha.yaml` (Home Assistant), `copy` and
+`github`. It stores no
 data about visitors. The site shows the count and sends a hit only when it is
 built with `PUBLIC_DOWNLOADS_URL`; without it nothing changes.
 
@@ -31,4 +37,11 @@ gh workflow run site.yml
 ```sh
 npx wrangler d1 execute mbmap-downloads --remote \
   --command "SELECT map, SUM(count) AS total FROM downloads GROUP BY map ORDER BY total DESC LIMIT 20"
+```
+
+By type:
+
+```sh
+npx wrangler d1 execute mbmap-downloads --remote \
+  --command "SELECT format, SUM(count) AS total FROM downloads GROUP BY format ORDER BY total DESC"
 ```

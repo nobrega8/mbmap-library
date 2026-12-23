@@ -17,6 +17,8 @@ export interface DeviceEntry {
   ms?: string[];
   d?: string;
   s: Status | null;
+  /** "vendor/model" of the map file, to match its download count */
+  f?: string;
   /** register count */
   r: number;
   /** protocol, when the map states it */
