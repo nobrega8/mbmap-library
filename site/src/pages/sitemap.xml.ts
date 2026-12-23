@@ -29,8 +29,8 @@ export const GET: APIRoute = ({ site }) => {
     route("/guides"),
     ...GUIDES.map((g) => route(`/guides/${g.slug}`, null, LOCALES.filter((l) => guideSource(g.slug, l)?.translated))),
     ...["/spec", "/compatibility", "/contribute", "/about", "/terms", "/privacy"].map((p) => route(p, null, PROSE_LOCALES)),
-    ...manufacturers.map((m) => page((l) => localizeUrl(m.url, l))),
-    ...devices.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised ?? d.added?.slice(0, 10))),
+    ...manufacturers.map((m) => page((l) => localizeUrl(m.url, l), null, ["en"])),
+    ...devices.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised ?? d.added?.slice(0, 10), ["en"])),
     ...translations.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised)),
   ];
   return new Response(
