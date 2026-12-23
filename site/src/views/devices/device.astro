@@ -35,7 +35,7 @@ const otherModels = others(d);
 const originalPath = d.variants.find((v) => v.tag === "en")?.path ?? d.path;
 const model = modelFile(originalPath);
 const maker = registry().manufacturers.find((m) => m.slug === d.vendorSlug);
-const related = (maker?.devices ?? []).filter((x) => x.path !== d.path).slice(0, 12);
+const related = (maker?.devices ?? []).filter((x) => x.path !== d.path).slice(0, 6);
 const relatedMore = (maker?.devices.length ?? 1) - 1 - related.length;
 const areas = AREAS.filter((a) => d.areaCounts[a]);
 const hasTcp = info.protocol.includes("tcp");
@@ -351,6 +351,21 @@ for (const r of info.registers) accessCounts[r.access]++;
       )
     }
 
+    {related.length > 0 && (
+      <nav class="family" aria-labelledby="rel-title">
+        <h2 id="rel-title" class="key"><Icon name="layers" size={14} /> {t("d.moreMaps", { vendor: info.vendor })}</h2>
+        <ul class="related">
+          {related.map((x) => (
+            <li><a href={localizeUrl(x.url, locale)}>{x.info.model}</a></li>
+          ))}
+          {relatedMore > 0 && (
+            <li><a href={pageHref(`/manufacturers/${d.vendorSlug}`, locale)}>{t("d.moreN", { n: relatedMore })}</a></li>
+          )}
+          {isEn && <li><a href={pageHref(`/guides/${GUIDE_LINKS[0][0]}`, locale)}><Icon name="wrench" size={14} /> {GUIDE_LINKS[0][1]}?</a></li>}
+        </ul>
+      </nav>
+    )}
+
     <section class="card pad tabs-card" aria-label={t("d.registersAndRaw")}>
       <div class="segmented" role="tablist" aria-label={t("d.view")}>
         <button type="button" role="tab" id="tab-registers" aria-selected="true" aria-controls="registers" class="on">
@@ -536,22 +551,6 @@ for (const r of info.registers) accessCounts[r.access]++;
     </div>
 
     <div class="elsewhere">
-    {
-      related.length > 0 && (
-        <section class="more" aria-labelledby="rel-title">
-          <h2 id="rel-title" class="key"><Icon name="layers" size={14} /> {t("d.moreMaps", { vendor: info.vendor })}</h2>
-          <ul class="related">
-            {related.map((x) => (
-              <li><a href={localizeUrl(x.url, locale)}>{x.info.model}</a></li>
-            ))}
-            {relatedMore > 0 && (
-              <li><a href={pageHref(`/manufacturers/${d.vendorSlug}`, locale)}>{t("d.moreN", { n: relatedMore })}</a></li>
-            )}
-          </ul>
-        </section>
-      )
-    }
-
     {
       similar.length > 0 && (
         <section class="more" aria-labelledby="sim-title">
@@ -803,6 +802,21 @@ for (const r of info.registers) accessCounts[r.access]++;
     background: var(--accent-soft);
   }
 
+  .family {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .family .related {
+    margin: 0;
+  }
+
+  .family .related a {
+    gap: 6px;
+  }
+
   .folds {
     padding: 4px 28px;
   }
@@ -826,6 +840,7 @@ for (const r of info.registers) accessCounts[r.access]++;
   }
 
   .fold summary h2,
+  .family h2,
   .more h2 {
     display: flex;
     align-items: center;
@@ -1138,6 +1153,14 @@ for (const r of info.registers) accessCounts[r.access]++;
     }
     .folds {
       padding: 2px 16px;
+    }
+    .family .related {
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .family .related a {
+      white-space: nowrap;
     }
     .dev-head .actions .btn {
       flex: 1 1 auto;
