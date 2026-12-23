@@ -2149,44 +2149,107 @@ input[type="checkbox"]:checked:not(.switch) {
 /* ───────────── the note after a download ───────────── */
 
 .dl-note {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 40;
-  width: min(340px, calc(100vw - 32px));
-  padding: 16px;
+  width: min(380px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px 24px 24px;
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--card);
+  color: var(--text);
+  text-align: center;
   box-shadow: var(--e3);
-  animation: toast-in 0.2s var(--ease);
+  /* It rises into place with a little overshoot and sinks away. Browsers
+     without @starting-style just show and hide it. */
+  opacity: 0;
+  transform: translateY(32px) scale(0.92);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+
+.dl-note[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.35),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+
+.dl-note::backdrop {
+  background: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 0.25s var(--ease),
+    backdrop-filter 0.25s var(--ease),
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.dl-note[open]::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  .dl-note[open] {
+    opacity: 0;
+    transform: translateY(32px) scale(0.92);
+  }
+  .dl-note[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* The tick pops in after the box has landed */
+.dl-note[open] .dl-title .icon {
+  animation: dl-pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.6) 0.2s both;
+}
+
+@keyframes dl-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+/* The page behind does not scroll while the note is up */
+html:has(.dl-note[open]) {
+  overflow: hidden;
 }
 
 .dl-note p {
-  margin: 0 0 8px;
+  margin: 0 0 14px;
   color: var(--text-2);
 }
 
 .dl-note p.dl-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-right: 34px;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
   color: var(--text);
+  font-size: 17px;
   font-weight: 600;
-}
-
-.dl-note .btn.coffee {
-  margin-top: 4px;
 }
 
 .dl-close {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dl-note {
+  .dl-note,
+  .dl-note::backdrop {
+    transition: none !important;
+  }
+  .dl-note[open] .dl-title .icon {
     animation: none;
   }
 }
