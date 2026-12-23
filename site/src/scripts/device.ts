@@ -241,9 +241,17 @@ $("raw-copy")!.addEventListener("click", () =>
 // page until it is closed, with its button or with Escape.
 {
   const note = $<HTMLDialogElement>("dl-note")!;
+  // Closing waits for the animation; with reduced motion there is none.
+  const close = () => {
+    if (!note.open || note.classList.contains("closing")) return;
+    note.classList.add("closing");
+    const done = () => (note.close(), note.classList.remove("closing"));
+    setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 230);
+  };
   document.querySelectorAll("a[download]").forEach((a) => a.addEventListener("click", () => note.open || note.showModal()));
-  note.querySelector(".dl-close")!.addEventListener("click", () => note.close());
-  note.querySelector("a")!.addEventListener("click", () => setTimeout(() => note.close(), 50));
+  note.querySelector(".dl-close")!.addEventListener("click", close);
+  note.querySelector("a")!.addEventListener("click", close);
+  note.addEventListener("cancel", (e) => (e.preventDefault(), close()));
 }
 
 // The 3D model, where the map has one; its code is loaded only then.
