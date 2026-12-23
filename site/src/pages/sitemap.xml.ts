@@ -4,7 +4,7 @@ import { pageHref } from "../lib/base.ts";
 // revision, when the map gives one. Pages that are only English under another
 // language (the long prose pages of a language without them, untranslated guides) are left out.
 import type { APIRoute } from "astro";
-import { registry } from "../lib/registry.ts";
+import { registry, libraryFile } from "../lib/registry.ts";
 import { GUIDES } from "../lib/guides.ts";
 import { guideSource } from "../lib/markdown.ts";
 import { localizeUrl } from "../lib/base.ts";
@@ -28,7 +28,11 @@ export const GET: APIRoute = ({ site }) => {
     route("/manufacturers", commitDate),
     route("/guides"),
     ...GUIDES.map((g) => route(`/guides/${g.slug}`, null, LOCALES.filter((l) => guideSource(g.slug, l)?.translated))),
-    ...["/spec", "/compatibility", "/contribute", "/about", "/terms", "/privacy"].map((p) => route(p, null, PROSE_LOCALES)),
+    ...["/contribute", "/about", "/terms", "/privacy"].map((p) => route(p, null, PROSE_LOCALES)),
+    // The specification and the compatibility list are long documents: a language without docs/<locale>/ shows English
+    ...([["/spec", "SPEC.md"], ["/compatibility", "COMPATIBILITY.md"]] as const).map(([p, file]) =>
+      route(p, null, PROSE_LOCALES.filter((l) => l === "en" || libraryFile(`docs/${l}/${file}`) != null)),
+    ),
     ...manufacturers.map((m) => page((l) => localizeUrl(m.url, l), null, ["en"])),
     ...devices.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised ?? d.added?.slice(0, 10), ["en"])),
     ...translations.map((d) => page((l) => localizeUrl(d.url, l), d.info.revised)),

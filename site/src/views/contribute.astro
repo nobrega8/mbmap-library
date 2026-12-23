@@ -197,6 +197,26 @@ const cardsNl = {
   docs: { title: "De documentatie verbeteren", text: "Vragen over het formaat, ideeën ervoor of een hulpmiddel dat .mbmap-bestanden leest: open een discussie of stel een wijziging in de documentatie voor.", links: ["Een vraag stellen", "Een idee voorstellen", "Een hulpmiddel tonen"] },
 } as const;
 
+// it text of the cards, in the order of `cards`.
+const cardsIt = {
+  add: { title: "Aggiungi un nuovo dispositivo", text: "Scrivi una mappa dalla documentazione pubblica del produttore, controllala con il validatore e apri una pull request.", links: ["Come aggiungere una mappa", "Mappa di esempio"] },
+  request: { title: "Richiedi un dispositivo", text: "Non puoi scrivere la mappa da solo? Richiedila, possibilmente con un link alla documentazione Modbus del produttore.", links: ["Richiedi una mappa"] },
+  verify: { title: "Verifica una mappa su hardware reale", text: "Leggi un dispositivo con una mappa e confronta i valori con il suo display. Segnala il risultato, buono o cattivo, anche se non hai scritto tu la mappa.", links: ["Segnala una prova", "Cosa verificare"] },
+  correct: { title: "Segnala o correggi dati errati", text: "Un indirizzo, un tipo, una scala o un ordine dei byte sbagliato? Ogni pagina di dispositivo ha «Suggerisci una correzione», che modifica il file su GitHub e apre una pull request, e «Segnala un problema».", links: ["Modifica una mappa", "Issue aperte"] },
+  check: { title: "Verifica una mappa non ufficiale", text: "Confronta una mappa convertita con il manuale del produttore, correggi ciò che è sbagliato e annota il documento usato. La mappa diventa così ufficiale.", links: ["Come verificarne una", "Mappe non ufficiali"] },
+  docs: { title: "Migliora la documentazione", text: "Domande sul formato, idee per migliorarlo o uno strumento che legge i file .mbmap: apri una discussione o proponi una modifica alla documentazione.", links: ["Fai una domanda", "Proponi un'idea", "Presenta uno strumento"] },
+} as const;
+
+// pl text of the cards, in the order of `cards`.
+const cardsPl = {
+  add: { title: "Dodaj nowe urządzenie", text: "Napisz mapę na podstawie publicznej dokumentacji producenta, sprawdź ją walidatorem i otwórz pull request.", links: ["Jak dodać mapę", "Przykładowa mapa"] },
+  request: { title: "Zgłoś prośbę o urządzenie", text: "Nie możesz sam napisać mapy? Zgłoś prośbę, najlepiej z linkiem do dokumentacji Modbus producenta.", links: ["Poproś o mapę"] },
+  verify: { title: "Zweryfikuj mapę na prawdziwym sprzęcie", text: "Odczytaj urządzenie za pomocą mapy i porównaj wartości z jego wyświetlaczem. Zgłoś wynik, dobry lub zły, nawet jeśli to nie Ty napisałeś mapę.", links: ["Zgłoś test", "Co weryfikować"] },
+  correct: { title: "Zgłoś lub popraw błędne dane", text: "Zły adres, typ, skala lub kolejność bajtów? Każda strona urządzenia ma „Zaproponuj poprawkę”, która edytuje plik na GitHubie i otwiera pull request, oraz „Zgłoś problem”.", links: ["Edytuj mapę", "Otwarte issues"] },
+  check: { title: "Zweryfikuj mapę nieoficjalną", text: "Porównaj przekonwertowaną mapę z instrukcją producenta, popraw to, co błędne, i zanotuj użyty dokument. Wtedy mapa staje się oficjalna.", links: ["Jak ją zweryfikować", "Mapy nieoficjalne"] },
+  docs: { title: "Popraw dokumentację", text: "Pytania o format, pomysły do niego albo narzędzie odczytujące pliki .mbmap: otwórz dyskusję lub zaproponuj zmianę w dokumentacji.", links: ["Zadaj pytanie", "Zaproponuj pomysł", "Przedstaw narzędzie"] },
+} as const;
+
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const zh = locale === "zh";
 const pt = locale === "pt";
@@ -211,12 +231,14 @@ const th = locale === "th";
 const hu = locale === "hu";
 const id = locale === "id";
 const nl = locale === "nl";
+const it = locale === "it";
+const pl = locale === "pl";
 ---
 
 <Base
   untranslated={!PROSE_LOCALES.includes(locale)}
-  title={zh ? "参与贡献" : nl ? "Bijdragen" : id ? "Berkontribusi" : hu ? "Közreműködés" : th ? "ร่วมสนับสนุน" : tr ? "Katkıda bulun" : de ? "Mitmachen" : ru ? "Участие" : bn ? "অবদান রাখুন" : fr ? "Contribuer" : es ? "Contribuir" : hi ? "योगदान दें" : pt ? "Contribuir" : "Contribute"}
-  description={zh ? "添加 Modbus 设备映射表、更正寄存器，或报告在真实硬件上的测试。MBMap 映射表存放在 GitHub 上，向所有人开放。" : nl ? "Voeg een Modbus-apparaatkaart toe, corrigeer een register of meld een test op echte hardware. De MBMap-kaarten staan op GitHub en zijn open voor iedereen." : id ? "Tambahkan peta perangkat Modbus, perbaiki register, atau laporkan pengujian pada perangkat keras nyata. Peta MBMap ada di GitHub dan terbuka untuk semua orang." : hu ? "Adjon hozzá Modbus eszköztérképet, javítson egy regisztert, vagy jelentsen tesztet valódi hardveren. Az MBMap térképek a GitHubon vannak, és mindenki számára nyitottak." : th ? "เพิ่มแมปอุปกรณ์ Modbus แก้ไขรีจิสเตอร์ หรือแจ้งผลการทดสอบบนฮาร์ดแวร์จริง แมป MBMap อยู่บน GitHub และเปิดให้ทุกคน" : tr ? "Bir Modbus cihaz haritası ekleyin, bir register'ı düzeltin veya gerçek donanımda bir test bildirin. MBMap haritaları GitHub'dadır ve herkese açıktır." : de ? "Fügen Sie eine Modbus-Gerätemap hinzu, korrigieren Sie ein Register oder melden Sie einen Test an echter Hardware. Die MBMap-Maps liegen auf GitHub und stehen allen offen." : ru ? "Добавьте карту устройства Modbus, исправьте регистр или сообщите о проверке на реальном оборудовании. Карты MBMap находятся на GitHub и открыты для всех." : bn ? "একটি Modbus ডিভাইস ম্যাপ যোগ করুন, একটি রেজিস্টার ঠিক করুন বা বাস্তব হার্ডওয়্যারে পরীক্ষার ফল জানান। MBMap ম্যাপ GitHub-এ এবং সবার জন্য উন্মুক্ত।" : fr ? "Ajoutez une carte de périphérique Modbus, corrigez un registre ou signalez un test sur du matériel réel. Les cartes MBMap sont sur GitHub et ouvertes à tous." : es ? "Añade un mapa de dispositivo Modbus, corrige un registro o informa de una prueba en hardware real. Los mapas de MBMap están en GitHub y abiertos a todos." : hi ? "Modbus डिवाइस मैप जोड़ें, कोई रजिस्टर सुधारें, या असली हार्डवेयर पर परीक्षण की रिपोर्ट करें। MBMap मैप GitHub पर हैं और सबके लिए खुले हैं।" : pt ? "Acrescente um mapa de dispositivo Modbus, corrija um registo ou comunique um teste em hardware real. Os mapas MBMap estão no GitHub e são abertos a todos." : "Add a Modbus device map, correct a register, or report a test on real hardware. MBMap maps live on GitHub and are open to everyone."}
+  title={zh ? "参与贡献" : it ? "Contribuisci" : pl ? "Współtwórz" : nl ? "Bijdragen" : id ? "Berkontribusi" : hu ? "Közreműködés" : th ? "ร่วมสนับสนุน" : tr ? "Katkıda bulun" : de ? "Mitmachen" : ru ? "Участие" : bn ? "অবদান রাখুন" : fr ? "Contribuer" : es ? "Contribuir" : hi ? "योगदान दें" : pt ? "Contribuir" : "Contribute"}
+  description={zh ? "添加 Modbus 设备映射表、更正寄存器，或报告在真实硬件上的测试。MBMap 映射表存放在 GitHub 上，向所有人开放。" : it ? "Aggiungi una mappa di dispositivo Modbus, correggi un registro o segnala una prova su hardware reale. Le mappe MBMap sono su GitHub e aperte a tutti." : pl ? "Dodaj mapę urządzenia Modbus, popraw rejestr lub zgłoś test na prawdziwym sprzęcie. Mapy MBMap są na GitHubie i otwarte dla wszystkich." : nl ? "Voeg een Modbus-apparaatkaart toe, corrigeer een register of meld een test op echte hardware. De MBMap-kaarten staan op GitHub en zijn open voor iedereen." : id ? "Tambahkan peta perangkat Modbus, perbaiki register, atau laporkan pengujian pada perangkat keras nyata. Peta MBMap ada di GitHub dan terbuka untuk semua orang." : hu ? "Adjon hozzá Modbus eszköztérképet, javítson egy regisztert, vagy jelentsen tesztet valódi hardveren. Az MBMap térképek a GitHubon vannak, és mindenki számára nyitottak." : th ? "เพิ่มแมปอุปกรณ์ Modbus แก้ไขรีจิสเตอร์ หรือแจ้งผลการทดสอบบนฮาร์ดแวร์จริง แมป MBMap อยู่บน GitHub และเปิดให้ทุกคน" : tr ? "Bir Modbus cihaz haritası ekleyin, bir register'ı düzeltin veya gerçek donanımda bir test bildirin. MBMap haritaları GitHub'dadır ve herkese açıktır." : de ? "Fügen Sie eine Modbus-Gerätemap hinzu, korrigieren Sie ein Register oder melden Sie einen Test an echter Hardware. Die MBMap-Maps liegen auf GitHub und stehen allen offen." : ru ? "Добавьте карту устройства Modbus, исправьте регистр или сообщите о проверке на реальном оборудовании. Карты MBMap находятся на GitHub и открыты для всех." : bn ? "একটি Modbus ডিভাইস ম্যাপ যোগ করুন, একটি রেজিস্টার ঠিক করুন বা বাস্তব হার্ডওয়্যারে পরীক্ষার ফল জানান। MBMap ম্যাপ GitHub-এ এবং সবার জন্য উন্মুক্ত।" : fr ? "Ajoutez une carte de périphérique Modbus, corrigez un registre ou signalez un test sur du matériel réel. Les cartes MBMap sont sur GitHub et ouvertes à tous." : es ? "Añade un mapa de dispositivo Modbus, corrige un registro o informa de una prueba en hardware real. Los mapas de MBMap están en GitHub y abiertos a todos." : hi ? "Modbus डिवाइस मैप जोड़ें, कोई रजिस्टर सुधारें, या असली हार्डवेयर पर परीक्षण की रिपोर्ट करें। MBMap मैप GitHub पर हैं और सबके लिए खुले हैं।" : pt ? "Acrescente um mapa de dispositivo Modbus, corrija um registo ou comunique um teste em hardware real. Os mapas MBMap estão no GitHub e são abertos a todos." : "Add a Modbus device map, correct a register, or report a test on real hardware. MBMap maps live on GitHub and are open to everyone."}
   nav="contribute"
 >
 {zh ? (
@@ -274,6 +296,122 @@ const nl = locale === "nl";
     </ul>
     <p>
       完整指南见 <a href={LINKS.contributing}>CONTRIBUTING.md</a>。参与贡献即表示您同意以 <a href={LINKS.license}>CC0 1.0</a> 发布您的贡献。
+    </p>
+  </section>
+</>
+) : it ? (
+<>
+  <header class="page-head">
+    <h1>Contribuisci</h1>
+    <p class="lead">
+      Una buona mappa risparmia alla persona successiva un pomeriggio passato su un manuale PDF. Tutte le mappe sono nel repository GitHub <a href={LINKS.repo}>mbmap-library</a>; ogni contributo passa da lì.
+    </p>
+  </header>
+
+  <div class="ways">
+    {
+      cards.map((c) => (
+        <section class="card pad way" id={c.id} aria-labelledby={`${c.id}-t`}>
+          <Icon name={c.icon} size={18} />
+          <h2 id={`${c.id}-t`}>{cardsIt[c.id].title}</h2>
+          <p class="muted">{cardsIt[c.id].text}</p>
+          <div class="actions">
+            {c.links.map((l, i) => (
+              <a class={`btn${"primary" in l && l.primary ? " primary" : ""}`} href={l.href}>{cardsIt[c.id].links[i]}</a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="card pad prose diff" aria-labelledby="diff-t">
+    <h2 id="diff-t">Inviare una mappa e verificare una mappa</h2>
+    <p>
+      <strong>Inviare</strong> significa aggiungere o modificare un file: scrivi i registri da una fonte e indichi in <code>sources</code> quale. Una mappa scritta dal documento del produttore è
+      <span class="status official"><Icon name="official" size={14} /> {statusLabel(locale, "official")}</span>; una mappa copiata da un altro catalogo, da un forum o da un'integrazione di terzi è
+      <span class="status unofficial"><Icon name="unofficial" size={14} /> {statusLabel(locale, "unofficial")}</span>.
+    </p>
+    <p>
+      <strong>Verificare</strong> significa provare una mappa esistente su un dispositivo reale: leggi il dispositivo, confronta i valori con il suo display o con il suo software (almeno un valore di ogni gruppo di registri e, per i valori a 32 bit, l'ordine di byte e parole) e segnala quale dispositivo, quale firmware e quale connessione hai usato. Solo allora una mappa diventa
+      <span class="status verified"><Icon name="verified" size={14} /> {statusLabel(locale, "verified")}</span>. Chiunque può verificare una mappa; non serve esserne l'autore. Una prova che trova un problema ha lo stesso valore: segnalalo, così la mappa non viene contrassegnata come verificata.
+    </p>
+
+    <h2>Prima di aprire una pull request</h2>
+    <ul>
+      <li>Chiama il file <code>maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code>, con uno slug in minuscolo, ad esempio <code>maps/acme-meters/pm-200.mbmap.json</code>.</li>
+      <li>Esegui il validatore e correggi ogni errore: <code>python tools/validate/validate.py maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code></li>
+      <li>Ricostruisci l'indice: <code>python tools/index/build_index.py</code></li>
+      <li>Incrementa <code>revision</code> se una modifica influisce su come il dispositivo viene letto o scritto.</li>
+    </ul>
+
+    <h2>Regole</h2>
+    <ul>
+      <li><strong>Solo informazioni pubbliche.</strong> Niente da documenti sotto NDA o contrassegnati come riservati.</li>
+      <li><strong>Non copiare i manuali.</strong> Indirizzi, tipi e unità sono fatti; scrivi le descrizioni con parole tue.</li>
+      <li><strong>Nessun dato personale.</strong> Niente indirizzi IP, numeri di serie o nomi di luoghi di impianti reali.</li>
+      <li><strong>Meglio accurato che completo.</strong> Se non sei sicuro di un registro, omettilo o indica il dubbio.</li>
+    </ul>
+    <p>
+      Le linee guida complete sono in <a href={LINKS.contributing}>CONTRIBUTING.md</a>. Contribuendo accetti di pubblicare il tuo contributo con <a href={LINKS.license}>CC0 1.0</a>.
+    </p>
+  </section>
+</>
+) : pl ? (
+<>
+  <header class="page-head">
+    <h1>Współtwórz</h1>
+    <p class="lead">
+      Dobra mapa oszczędza następnej osobie popołudnie spędzone nad instrukcją PDF. Wszystkie mapy są w repozytorium GitHub <a href={LINKS.repo}>mbmap-library</a>; każdy wkład przechodzi przez nie.
+    </p>
+  </header>
+
+  <div class="ways">
+    {
+      cards.map((c) => (
+        <section class="card pad way" id={c.id} aria-labelledby={`${c.id}-t`}>
+          <Icon name={c.icon} size={18} />
+          <h2 id={`${c.id}-t`}>{cardsPl[c.id].title}</h2>
+          <p class="muted">{cardsPl[c.id].text}</p>
+          <div class="actions">
+            {c.links.map((l, i) => (
+              <a class={`btn${"primary" in l && l.primary ? " primary" : ""}`} href={l.href}>{cardsPl[c.id].links[i]}</a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="card pad prose diff" aria-labelledby="diff-t">
+    <h2 id="diff-t">Przesłanie mapy i weryfikacja mapy</h2>
+    <p>
+      <strong>Przesłanie</strong> to dodanie lub zmiana pliku: piszesz rejestry z jakiegoś źródła i w <code>sources</code> podajesz, z którego. Mapa napisana z dokumentu producenta jest
+      <span class="status official"><Icon name="official" size={14} /> {statusLabel(locale, "official")}</span>; mapa skopiowana z innego katalogu, forum lub integracji osoby trzeciej jest
+      <span class="status unofficial"><Icon name="unofficial" size={14} /> {statusLabel(locale, "unofficial")}</span>.
+    </p>
+    <p>
+      <strong>Weryfikacja</strong> to przetestowanie istniejącej mapy na prawdziwym urządzeniu: odczytaj urządzenie, porównaj wartości z jego wyświetlaczem lub własnym oprogramowaniem (co najmniej jedną wartość z każdej grupy rejestrów, a dla wartości 32-bitowych także kolejność bajtów i słów) i zgłoś, jakiego urządzenia, jakiego firmware i jakiego połączenia użyłeś. Dopiero wtedy mapa staje się
+      <span class="status verified"><Icon name="verified" size={14} /> {statusLabel(locale, "verified")}</span>. Każdy może zweryfikować mapę; nie musisz być jej autorem. Test, który wykrywa problem, jest tak samo cenny: zgłoś go, aby mapa nie została oznaczona jako zweryfikowana.
+    </p>
+
+    <h2>Zanim otworzysz pull request</h2>
+    <ul>
+      <li>Nazwij plik <code>maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code>, ze slugiem pisanym małymi literami, na przykład <code>maps/acme-meters/pm-200.mbmap.json</code>.</li>
+      <li>Uruchom walidator i napraw każdy błąd: <code>python tools/validate/validate.py maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code></li>
+      <li>Przebuduj indeks: <code>python tools/index/build_index.py</code></li>
+      <li>Zwiększ <code>revision</code>, jeśli zmiana wpływa na sposób odczytu lub zapisu urządzenia.</li>
+    </ul>
+
+    <h2>Zasady</h2>
+    <ul>
+      <li><strong>Tylko informacje publiczne.</strong> Nic z dokumentów objętych NDA lub oznaczonych jako poufne.</li>
+      <li><strong>Nie kopiuj instrukcji.</strong> Adresy, typy i jednostki to fakty; opisy pisz własnymi słowami.</li>
+      <li><strong>Żadnych danych osobowych.</strong> Żadnych adresów IP, numerów seryjnych ani nazw miejsc prawdziwych instalacji.</li>
+      <li><strong>Wybieraj dokładność, nie kompletność.</strong> Jeśli nie jesteś pewien rejestru, pomiń go lub zaznacz wątpliwość.</li>
+    </ul>
+    <p>
+      Pełne wytyczne są w <a href={LINKS.contributing}>CONTRIBUTING.md</a>. Współtworząc, zgadzasz się opublikować swój wkład na licencji <a href={LINKS.license}>CC0 1.0</a>.
     </p>
   </section>
 </>

@@ -1,8 +1,8 @@
 // The languages of the site. English is the default and lives at the root
-// of the site; every other locale lives under its own prefix (/pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/).
+// of the site; every other locale lives under its own prefix (/pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/).
 // Imports nothing, so the build and the browser scripts can share it.
 
-export const LOCALES = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl"] as const;
+export const LOCALES = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -22,6 +22,8 @@ export const LOCALE_NAME: Record<Locale, string> = {
   hu: "Magyar",
   id: "Bahasa Indonesia",
   nl: "Nederlands",
+  it: "Italiano",
+  pl: "Polski",
 };
 
 /** BCP 47 tag for `lang`, Open Graph and date formatting. */
@@ -40,6 +42,8 @@ export const LOCALE_TAG: Record<Locale, string> = {
   hu: "hu-HU",
   id: "id-ID",
   nl: "nl-NL",
+  it: "it-IT",
+  pl: "pl-PL",
 };
 
 export const OG_LOCALE: Record<Locale, string> = {
@@ -57,6 +61,8 @@ export const OG_LOCALE: Record<Locale, string> = {
   hu: "hu_HU",
   id: "id_ID",
   nl: "nl_NL",
+  it: "it_IT",
+  pl: "pl_PL",
 };
 
 /** The flag shown next to each language: the file name in assets/flags/ (served at /library/assets/flags/<name>.png). */
@@ -75,10 +81,12 @@ export const LOCALE_FLAG: Record<Locale, string> = {
   hu: "hungary",
   id: "indonesia",
   nl: "netherlands",
+  it: "italy",
+  pl: "poland",
 };
 
 /** Languages that have the long prose pages (About, Contribute, Specification, Compatibility, Terms, Privacy). */
-export const PROSE_LOCALES: readonly Locale[] = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl"];
+export const PROSE_LOCALES: readonly Locale[] = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl"];
 
 export function isLocale(v: unknown): v is Locale {
   return LOCALES.includes(v as Locale);

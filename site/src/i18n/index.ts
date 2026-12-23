@@ -16,9 +16,11 @@ import { th } from "./th.ts";
 import { hu } from "./hu.ts";
 import { id } from "./id.ts";
 import { nl } from "./nl.ts";
+import { it } from "./it.ts";
+import { pl } from "./pl.ts";
 
 export type Key = keyof typeof en;
-const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl };
+const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl };
 
 export type Vars = Record<string, string | number>;
 
@@ -34,20 +36,20 @@ export function useT(locale: Locale) {
 
 /**
  * The key of the plural form of a counted noun: base.one, base.many, and for languages that have
- * a third form (Russian: 1 / 2-4 / 5+) base.few. A form a language does not define falls back to
+ * a third form (Russian and Polish: 1 / 2-4 / 5+) base.few. A form a language does not define falls back to
  * "many".
  */
 export function pluralKey(locale: Locale, n: number, base: string): Key {
   let form = n === 1 ? "one" : "many";
-  if (locale === "ru") {
-    const r = new Intl.PluralRules("ru").select(n);
+  if (locale === "ru" || locale === "pl") {
+    const r = new Intl.PluralRules(locale).select(n);
     form = r === "one" || r === "few" ? r : "many";
   }
   const key = `${base}.${form}` as Key;
   return DICT[locale][key] !== undefined || en[key] !== undefined ? key : (`${base}.many` as Key);
 }
 
-/** "3 devices": the noun is a key with "one" and "many" forms (key.one, key.many; Russian also key.few). */
+/** "3 devices": the noun is a key with "one" and "many" forms (key.one, key.many; Russian and Polish also key.few). */
 export function count(locale: Locale, n: number, base: string): string {
   const num = n.toLocaleString(LOCALE_TAG[locale]);
   // Chinese puts no space between the number and the measure word.
