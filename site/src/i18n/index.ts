@@ -19,9 +19,10 @@ import { nl } from "./nl.ts";
 import { it } from "./it.ts";
 import { pl } from "./pl.ts";
 import { sv } from "./sv.ts";
+import { ro } from "./ro.ts";
 
 export type Key = keyof typeof en;
-const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl, sv };
+const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl, sv, ro };
 
 export type Vars = Record<string, string | number>;
 
