@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
 import { pageHref } from "../../lib/base.ts";
 import { DEFAULT_LOCALE, type Locale } from "../../i18n/locales.ts";
 import { useT } from "../../i18n/index.ts";
@@ -22,7 +23,7 @@ const items = await Promise.all(
   <ul class="guide-list">
     {items.map((g) => (
       <li class="card pad">
-        <a href={pageHref(`/guides/${g.slug}`, locale)}><h2>{g.title}</h2></a>
+        <a href={pageHref(`/guides/${g.slug}`, locale)}><h2><Icon name={g.icon} size={18} />{g.title}</h2></a>
         <p class="muted">{g.summary}</p>
       </li>
     ))}
@@ -48,6 +49,14 @@ const items = await Promise.all(
   .guide-list h2 {
     margin: 0 0 6px;
     font-size: 17px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .guide-list h2 :global(.icon) {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--text-2);
   }
   .guide-list a {
     text-decoration: none;

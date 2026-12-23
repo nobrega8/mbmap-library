@@ -46,13 +46,13 @@ const { commit, commitDate } = registry();
 const logoSvg = logo.replace(/<\?xml[^>]*>/, "").replace(/ fill="#171717"/, "").replace(/<title>.*?<\/title>/, "");
 
 const tabs = [
-  ["devices", "/devices", t("nav.devices")],
-  ["manufacturers", "/manufacturers", t("nav.manufacturers")],
-  ["guides", "/guides", t("nav.guides")],
-  ["spec", "/spec", t("nav.spec")],
-  ["compatibility", "/compatibility", t("nav.compatibility")],
-  ["contribute", "/contribute", t("nav.contribute")],
-  ["about", "/about", t("nav.about")],
+  ["devices", "/devices", t("nav.devices"), "cpu"],
+  ["manufacturers", "/manufacturers", t("nav.manufacturers"), "factory"],
+  ["guides", "/guides", t("nav.guides"), "library"],
+  ["spec", "/spec", t("nav.spec"), "specFile"],
+  ["compatibility", "/compatibility", t("nav.compatibility"), "puzzle"],
+  ["contribute", "/contribute", t("nav.contribute"), "pullRequest"],
+  ["about", "/about", t("nav.about"), "about"],
 ] as const;
 const others = LOCALES.filter((l) => l !== locale);
 // A flag is shown only when its file is in assets/flags/
@@ -134,8 +134,8 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
           <span>{SITE_NAME} <small>{t("site.registry")}</small></span>
         </a>
         <nav class="tabs" id="tabs" aria-label={t("nav.main")}>
-          {tabs.map(([key, path, label]) => (
-            <a href={pageHref(path, locale)} aria-current={nav === key ? "page" : undefined}>{label}</a>
+          {tabs.map(([key, path, label, ic]) => (
+            <a href={pageHref(path, locale)} aria-current={nav === key ? "page" : undefined} title={label}><Icon name={ic} /><span>{label}</span></a>
           ))}
         </nav>
         <div class="bar-tools">

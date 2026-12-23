@@ -9,6 +9,29 @@ import { registerLink, vendorTile } from "../lib/device-row.ts";
 import { crossfadeIcon, pulse, reduced, slidePill } from "./motion.ts";
 import "./relative-time.ts";
 
+// In some languages the seven tabs do not fit beside the header buttons: first
+// tighten the bar, then leave only the icon on the tabs that are not current.
+const header = document.getElementById("bar")!;
+const tabsNav = document.getElementById("tabs")!;
+function fitTabs() {
+  header.classList.remove("tight", "small-search", "icons-only");
+  const crowded = () => {
+    const last = tabsNav.lastElementChild!.getBoundingClientRect();
+    if (!last.width) return false; // the tabs are in the menu
+    const label = header.querySelector<HTMLElement>(".search-open span");
+    // a label cut short counts as crowded too
+    if (label?.offsetWidth && label.parentElement!.scrollWidth > label.parentElement!.clientWidth) return true;
+    return [...header.querySelectorAll<HTMLElement>(".bar-tools > *")].some((e) => {
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.left < last.right + 8;
+    });
+  };
+  for (const step of ["tight", "small-search", "icons-only"]) if (crowded()) header.classList.add(step);
+}
+fitTabs();
+window.addEventListener("resize", fitTabs);
+void document.fonts.ready.then(fitTabs);
+
 document.querySelectorAll<HTMLElement>(".tabs, [data-pill], .segmented").forEach(slidePill);
 import {
   type Hit,
