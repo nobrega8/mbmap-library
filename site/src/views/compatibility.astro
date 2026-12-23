@@ -1,4 +1,5 @@
 ---
+import { pageHref } from "../lib/base.ts";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import { renderLibraryMarkdown } from "../lib/markdown.ts";
@@ -24,7 +25,15 @@ const pl = locale === "pl";
 const ro = locale === "ro";
 const sv = locale === "sv";
 const doc = await renderLibraryMarkdown("COMPATIBILITY.md", locale);
-const html = doc?.html;
+// "§4.5" in the list links to that section of the specification
+const spec = await renderLibraryMarkdown("SPEC.md", locale);
+const sections = new Map(spec?.headings.flatMap((h) => {
+  const n = /^(\d+(?:\.\d+)?)/.exec(h.text)?.[1];
+  return n ? [[n, h.slug] as const] : [];
+}));
+const html = doc?.html.replace(/§(\d+(?:\.\d+)?)/g, (ref, n: string) =>
+  sections.has(n) ? `<a href="${pageHref("/spec", locale)}#${sections.get(n)}">${ref}</a>` : ref,
+);
 ---
 
 <Base
