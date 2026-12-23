@@ -408,6 +408,7 @@ export const ru: Partial<Record<keyof typeof en | `${string}.few`, string>> = {
   "d.dlStarted": "Загрузка началась",
   "d.dlRemind": "Пригодилось? Чашка кофе помогает делать новые карты.",
   "d.dlClose": "Закрыть",
+  "d.dlReport": "Сработало на вашем устройстве? Сообщите",
   "d.rawOnGithub": "Raw на GitHub",
   "d.contentsOf": "Содержимое {file}",
   "d.moreMaps": "Другие карты Modbus {vendor}",

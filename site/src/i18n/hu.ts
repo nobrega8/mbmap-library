@@ -393,6 +393,7 @@ export const hu: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "A letöltés elindult",
   "d.dlRemind": "Hasznos volt? Egy kávé segít, hogy újabb térképek készüljenek.",
   "d.dlClose": "Bezárás",
+  "d.dlReport": "Működött az eszközén? Jelezze",
   "d.rawOnGithub": "Raw a GitHubon",
   "d.contentsOf": "{file} tartalma",
   "d.moreMaps": "További {vendor} Modbus térképek",

@@ -399,6 +399,7 @@ export const it: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "Il download è iniziato",
   "d.dlRemind": "Ti è stato utile? Un caffè aiuta a creare altre mappe.",
   "d.dlClose": "Chiudi",
+  "d.dlReport": "Ha funzionato sul tuo dispositivo? Segnalalo",
   "d.rawOnGithub": "Raw su GitHub",
   "d.contentsOf": "Contenuto di {file}",
   "d.moreMaps": "Altre mappe Modbus di {vendor}",

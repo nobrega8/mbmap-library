@@ -392,6 +392,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "下载已开始",
   "d.dlRemind": "有帮助吗？一杯咖啡能支持更多映射表。",
   "d.dlClose": "关闭",
+  "d.dlReport": "在您的设备上可用吗？请反馈",
   "d.rawOnGithub": "GitHub 上的原始文件",
   "d.contentsOf": "{file} 的内容",
   "d.moreMaps": "更多 {vendor} Modbus 映射表",

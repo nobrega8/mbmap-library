@@ -393,6 +393,7 @@ export const th: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "เริ่มดาวน์โหลดแล้ว",
   "d.dlRemind": "มีประโยชน์ไหม กาแฟสักแก้วช่วยให้มีแมปใหม่ ๆ ต่อไป",
   "d.dlClose": "ปิด",
+  "d.dlReport": "ใช้กับอุปกรณ์ของคุณได้ไหม แจ้งผล",
   "d.rawOnGithub": "Raw บน GitHub",
   "d.contentsOf": "เนื้อหาของ {file}",
   "d.moreMaps": "แมป Modbus ของ {vendor} เพิ่มเติม",

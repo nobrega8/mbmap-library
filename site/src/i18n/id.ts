@@ -393,6 +393,7 @@ export const id: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "Unduhan Anda sudah dimulai",
   "d.dlRemind": "Bermanfaat? Secangkir kopi membantu peta baru terus hadir.",
   "d.dlClose": "Tutup",
+  "d.dlReport": "Berhasil di perangkat Anda? Laporkan",
   "d.rawOnGithub": "Raw di GitHub",
   "d.contentsOf": "Isi {file}",
   "d.moreMaps": "Peta Modbus {vendor} lainnya",

@@ -250,7 +250,7 @@ $("raw-copy")!.addEventListener("click", () =>
   };
   document.querySelectorAll("a[download]").forEach((a) => a.addEventListener("click", () => note.open || note.showModal()));
   note.querySelector(".dl-close")!.addEventListener("click", close);
-  note.querySelector("a")!.addEventListener("click", close);
+  note.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
   note.addEventListener("cancel", (e) => (e.preventDefault(), close()));
 }
 

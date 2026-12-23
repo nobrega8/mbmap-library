@@ -393,6 +393,7 @@ export const tr: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "İndirmeniz başladı",
   "d.dlRemind": "İşinize yaradı mı? Bir kahve yeni haritaların gelmesine yardımcı olur.",
   "d.dlClose": "Kapat",
+  "d.dlReport": "Cihazınızda çalıştı mı? Bildirin",
   "d.rawOnGithub": "GitHub'da Raw",
   "d.contentsOf": "{file} içeriği",
   "d.moreMaps": "Daha fazla {vendor} Modbus haritası",

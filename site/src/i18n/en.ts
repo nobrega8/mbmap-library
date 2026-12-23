@@ -398,6 +398,7 @@ export const en = {
   "d.dlStarted": "Your download has started",
   "d.dlRemind": "Is this helpful? A coffee helps keep the maps coming.",
   "d.dlClose": "Close",
+  "d.dlReport": "Did it work on your device? Report it",
   "d.rawOnGithub": "Raw on GitHub",
   "d.contentsOf": "Contents of {file}",
   "d.moreMaps": "More {vendor} Modbus maps",

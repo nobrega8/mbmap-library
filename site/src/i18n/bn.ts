@@ -392,6 +392,7 @@ export const bn: Partial<Record<keyof typeof en, string>> = {
   "d.dlStarted": "আপনার ডাউনলোড শুরু হয়েছে",
   "d.dlRemind": "কাজে লেগেছে? এক কাপ কফি নতুন ম্যাপ তৈরি চালু রাখতে সাহায্য করে।",
   "d.dlClose": "বন্ধ করুন",
+  "d.dlReport": "আপনার ডিভাইসে কাজ করেছে? জানান",
   "d.rawOnGithub": "GitHub-এ Raw",
   "d.contentsOf": "{file}-এর বিষয়বস্তু",
   "d.moreMaps": "{vendor}-এর আরও Modbus ম্যাপ",
