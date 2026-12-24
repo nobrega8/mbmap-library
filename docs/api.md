@@ -3,8 +3,6 @@
 A small HTTP API to use the library from another app: search the maps, download
 one, and have the download counted under your app's name. No key and no sign-up.
 
-> **Not live yet.** The `/v1` endpoints are not deployed, so they answer `404` for now.
-
 Base URL: `https://mbmap-downloads.afonsosriv.workers.dev`
 
 ## Search
