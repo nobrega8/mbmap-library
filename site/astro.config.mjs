@@ -20,8 +20,8 @@ export default defineConfig({
   compressHTML: true,
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af", "ar", "fa", "ur"],
-    // English at the root, other languages under /pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/, /sv/, /ro/, /ja/, /vi/, /af/, /ar/, /fa/, /ur/
+    locales: ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af", "ar", "fa", "ur", "km"],
+    // English at the root, other languages under /pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/, /sv/, /ro/, /ja/, /vi/, /af/, /ar/, /fa/, /ur/, /km/
     routing: { prefixDefaultLocale: false },
   },
 });
