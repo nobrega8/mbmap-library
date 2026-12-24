@@ -1,6 +1,6 @@
 # `.mbmap` — Modbus Map format, version 1
 
-> **Deprecated.** This format is replaced by version 2 ([SPEC.md](../../SPEC.md)), based on JSON. Do not use it for new maps or new readers. This document is kept only as a reference for old files; convert them with `python tools/migrate.py <file>.mbmap` (see [README.md](README.md)).
+> **Deprecated.** This format is replaced by version 2 ([SPEC.md](https://github.com/nobrega8/mbmap-library/blob/main/SPEC.md)), based on JSON. Do not use it for new maps or new readers. This document is kept only as a reference for old files; convert them with `python tools/migrate.py <file>.mbmap` (see [README.md](README.md)).
 
 A `.mbmap` file describes the Modbus register map of one device model: who makes it, how to talk to it, and what every register means. Any tool can read or write it. It is plain text, based on CSV, so it can be edited in a spreadsheet or a text editor and diffed in git.
 
@@ -292,7 +292,7 @@ The [`tests/`](tests/) folder holds sample files with the diagnostics each one m
 
 This section is not part of version 1. It records where the format is going so that today's `byte_order` values have a defined migration path. Version 1 files and readers keep the semantics of §6 unchanged.
 
-Version 2 ([SPEC.md](../../SPEC.md)) adopts this model, and `tools/migrate.py` converts version 1 files to it.
+Version 2 ([SPEC.md](https://github.com/nobrega8/mbmap-library/blob/main/SPEC.md)) adopts this model, and `tools/migrate.py` converts version 1 files to it.
 
 ### 9.1 Two independent choices
 

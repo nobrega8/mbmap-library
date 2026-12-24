@@ -1,6 +1,6 @@
 # Format version 1 (deprecated)
 
-Before version 2, `.mbmap` files were CSV-based: `@key=value` metadata lines followed by a CSV register table. That format is **deprecated**. Do not use it for new maps, and new readers do not need to support it: the current format is described in [SPEC.md](../../SPEC.md) at the root of this repository.
+Before version 2, `.mbmap` files were CSV-based: `@key=value` metadata lines followed by a CSV register table. That format is **deprecated**. Do not use it for new maps, and new readers do not need to support it: the current format is described in [SPEC.md](https://github.com/nobrega8/mbmap-library/blob/main/SPEC.md) at the root of this repository.
 
 This folder is kept for converting old files and for tools that still open them:
 
@@ -39,6 +39,6 @@ python tools/migrate/migrate.py path/to/model.mbmap --stdout
 
 What is not kept: blank lines, the order of columns, and the spelling of case-insensitive values.
 
-Version 1 had only free text for the firmware and the source (`@firmware`, `@source`); they become `firmware` and `source`, unchanged. The structured keys of version 2 (`revision`, `models`, `firmware_min` / `firmware_max`, `sources`, `role`; SPEC.md sections 3.1 to 3.3 and 4.7) cannot be derived from free text, so `migrate.py` does not invent them: add them by hand where you know them. A converted map without them applies to every firmware, as it did before. [`tools/migrate/test_migrate.py`](../../tools/migrate/test_migrate.py) converts every valid file in this folder and checks that a reader gets the same metadata, tables and registers from both versions.
+Version 1 had only free text for the firmware and the source (`@firmware`, `@source`); they become `firmware` and `source`, unchanged. The structured keys of version 2 (`revision`, `models`, `firmware_min` / `firmware_max`, `sources`, `role`; SPEC.md sections 3.1 to 3.3 and 4.7) cannot be derived from free text, so `migrate.py` does not invent them: add them by hand where you know them. A converted map without them applies to every firmware, as it did before. [`tools/migrate/test_migrate.py`](https://github.com/nobrega8/mbmap-library/blob/main/tools/migrate/test_migrate.py) converts every valid file in this folder and checks that a reader gets the same metadata, tables and registers from both versions.
 
 Version 1 files are told apart from version 2 by their content: after an optional BOM and white space, a version 2 file starts with `{`, which a version 1 line never does.
