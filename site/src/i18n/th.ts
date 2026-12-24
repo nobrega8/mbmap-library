@@ -438,4 +438,12 @@ export const th: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP และ RS-485",
   "guide.how-to-find-a-modbus-register-map": "การหาแมปรีจิสเตอร์",
   "guide.is-it-safe-to-write-modbus": "การเขียนอย่างปลอดภัย",
+  "d.langHere": "{language} (หน้านี้)",
+  "d.langHint": "แมปเดียวกันที่เขียนเป็นภาษาอื่น",
+  "d.langLabel": "ภาษาของแมป",
+  "d.langNotice": "แมปนี้เขียนเป็น{language}: ชื่อรีจิสเตอร์ กลุ่ม และคำอธิบายเป็นภาษานั้น ส่วนแอดเดรส ชนิดข้อมูล และสเกลเหมือนกับแมปภาษาอังกฤษ",
+  "d.langOriginal": "ดูแมปภาษาอังกฤษ",
+  "d.langSwitchTitle": "เปิดแมปที่เขียนเป็น{language}",
+  "d.model3d": "โมเดล 3 มิติของ {name}",
+  "list.alsoIn": "แมปนี้มีเป็น{list}ด้วย",
 };
