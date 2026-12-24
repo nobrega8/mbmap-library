@@ -22,6 +22,7 @@ Each device has a page with its register map (addresses, areas, data types, byte
 - [index.json](${rawUrl("index.json")}): every map with its path, size, SHA-256, status and register count
 - [Format specification](${LINKS.spec}): the .mbmap format, version 2
 - [JSON Schema](${LINKS.schema})
+- [API](${abs(pageHref("/api"))}): search and download maps over HTTP, no key
 - [Maps on GitHub](${LINKS.repo}/tree/main/maps)
 
 ## Guides

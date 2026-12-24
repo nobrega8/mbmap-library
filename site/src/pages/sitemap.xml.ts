@@ -30,7 +30,7 @@ export const GET: APIRoute = ({ site }) => {
     ...GUIDES.map((g) => route(`/guides/${g.slug}`, null, LOCALES.filter((l) => guideSource(g.slug, l)?.translated))),
     ...["/contribute", "/about", "/terms", "/privacy"].map((p) => route(p, null, PROSE_LOCALES)),
     // The specification and the compatibility list are long documents: a language without docs/<locale>/ shows English
-    ...([["/spec", "SPEC.md"], ["/compatibility", "COMPATIBILITY.md"]] as const).map(([p, file]) =>
+    ...([["/spec", "SPEC.md"], ["/api", "docs/api.md"], ["/compatibility", "COMPATIBILITY.md"]] as const).map(([p, file]) =>
       route(p, null, PROSE_LOCALES.filter((l) => l === "en" || libraryFile(`docs/${l}/${file}`) != null)),
     ),
     ...manufacturers.map((m) => page((l) => localizeUrl(m.url, l), null, ["en"])),

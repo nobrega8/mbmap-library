@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { renderLibraryMarkdown } from "../lib/markdown.ts";
+import { BRANCH, REPO_URL } from "../lib/registry.ts";
+import { DEFAULT_LOCALE, type Locale } from "../i18n/locales.ts";
+
+const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
+const doc = await renderLibraryMarkdown("docs/api.md", locale);
+---
+
+<Base
+  untranslated={!doc?.translated}
+  title="MBMap API"
+  description="A free HTTP API to search and download Modbus register maps from your own app, with the downloads counted under its name."
+  nav="api"
+>
+  <header class="page-head">
+    <h1>{doc?.title ?? "MBMap API"}</h1>
+    <a class="btn" href={`${REPO_URL}/blob/${BRANCH}/docs/api.md`}><Icon name="github" /> api.md</a>
+  </header>
+  <article class="card pad prose" set:html={doc?.html} />
+</Base>
+
+<style>
+  .page-head {
+    margin: 4px 0 18px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 14px;
+  }
+
+  article {
+    max-width: none;
+  }
+
+  article > :global(*) {
+    max-width: 80ch;
+  }
+
+  article > :global(pre) {
+    max-width: none;
+    overflow-x: auto;
+  }
+</style>

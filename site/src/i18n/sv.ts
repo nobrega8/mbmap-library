@@ -11,6 +11,7 @@ export const sv: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "Enheter",
   "nav.manufacturers": "Tillverkare",
   "nav.guides": "Guider",
+  "nav.docs": "Dokumentation",
   "nav.spec": "Specifikation",
   "nav.compatibility": "Kompatibilitet",
   "nav.contribute": "Bidra",

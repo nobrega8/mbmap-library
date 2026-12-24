@@ -100,7 +100,7 @@ themeBtn.addEventListener("click", () => {
 });
 showTheme(currentTheme());
 
-// ── language menu: closes with a short animation, on a click elsewhere and on Escape ──
+// ── language and docs menus: close with a short animation, on a click elsewhere and on Escape ──
 // A language picked in the menu is remembered, so the English page stops following the browser language.
 document.querySelectorAll<HTMLAnchorElement>("#lang-menu a[data-lang]").forEach((a) =>
   a.addEventListener("click", () => {
@@ -111,37 +111,38 @@ document.querySelectorAll<HTMLAnchorElement>("#lang-menu a[data-lang]").forEach(
     }
   }),
 );
-const langMenu = document.getElementById("lang-menu") as HTMLDetailsElement | null;
-if (langMenu) {
+for (const id of ["lang-menu", "docs-menu"]) {
+  const menu = document.getElementById(id) as HTMLDetailsElement | null;
+  if (!menu) continue;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let closing = false;
-  const closeLang = (refocus = false) => {
-    if (!langMenu.open || closing) return;
+  const close = (refocus = false) => {
+    if (!menu.open || closing) return;
     if (reduce) {
-      langMenu.open = false;
+      menu.open = false;
     } else {
       closing = true;
-      langMenu.classList.add("closing");
+      menu.classList.add("closing");
       setTimeout(() => {
-        langMenu.open = false;
-        langMenu.classList.remove("closing");
+        menu.open = false;
+        menu.classList.remove("closing");
         closing = false;
       }, 120);
     }
-    if (refocus) (langMenu.querySelector("summary") as HTMLElement).focus();
+    if (refocus) (menu.querySelector("summary") as HTMLElement).focus();
   };
   // Clicking the button while it is open plays the closing animation instead of cutting it off
-  langMenu.querySelector("summary")!.addEventListener("click", (e) => {
-    if (langMenu.open) {
+  menu.querySelector("summary")!.addEventListener("click", (e) => {
+    if (menu.open) {
       e.preventDefault();
-      closeLang();
+      close();
     }
   });
   document.addEventListener("click", (e) => {
-    if (!langMenu.contains(e.target as Node)) closeLang();
+    if (!menu.contains(e.target as Node)) close();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLang(true);
+    if (e.key === "Escape") close(true);
   });
 }
 

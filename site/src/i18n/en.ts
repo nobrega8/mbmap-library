@@ -10,6 +10,7 @@ export const en = {
   "nav.devices": "Devices",
   "nav.manufacturers": "Manufacturers",
   "nav.guides": "Guides",
+  "nav.docs": "Docs",
   "nav.spec": "Specification",
   "nav.compatibility": "Compatibility",
   "nav.contribute": "Contribute",

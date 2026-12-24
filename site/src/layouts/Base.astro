@@ -19,7 +19,7 @@ interface Props {
   title: string;
   fullTitle?: boolean;
   description: string;
-  nav?: "home" | "devices" | "manufacturers" | "guides" | "spec" | "compatibility" | "contribute" | "about";
+  nav?: "home" | "devices" | "manufacturers" | "guides" | "spec" | "api" | "compatibility" | "contribute" | "about";
   jsonLd?: object[];
   ogType?: string;
   /** Keeps the page out of search results */
@@ -49,11 +49,17 @@ const tabs = [
   ["devices", "/devices", t("nav.devices"), "cpu"],
   ["manufacturers", "/manufacturers", t("nav.manufacturers"), "factory"],
   ["guides", "/guides", t("nav.guides"), "library"],
-  ["spec", "/spec", t("nav.spec"), "specFile"],
-  ["compatibility", "/compatibility", t("nav.compatibility"), "puzzle"],
+  ["docs", "", t("nav.docs"), "specFile"],
   ["contribute", "/contribute", t("nav.contribute"), "pullRequest"],
   ["about", "/about", t("nav.about"), "about"],
 ] as const;
+// The pages under the "Docs" tab
+const docs = [
+  ["spec", "/spec", t("nav.spec"), "specFile"],
+  ["api", "/api", "API", "raw"],
+  ["compatibility", "/compatibility", t("nav.compatibility"), "puzzle"],
+] as const;
+const inDocs = docs.some(([key]) => key === nav);
 const others = LOCALES.filter((l) => l !== locale);
 // A flag is shown only when its file is in site/assets/flags/
 const flagRoot = join(registry().libraryDir, "site", "assets", "flags");
@@ -134,7 +140,16 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
           <span>{SITE_NAME} <small>{t("site.registry")}</small></span>
         </a>
         <nav class="tabs" id="tabs" aria-label={t("nav.main")}>
-          {tabs.map(([key, path, label, ic]) => (
+          {tabs.map(([key, path, label, ic]) => key === "docs" ? (
+            <details class:list={["nav-menu", { on: inDocs }]} id="docs-menu">
+              <summary title={label}><Icon name={ic} /><span>{label}</span><Icon name="chevronDown" size={14} /></summary>
+              <div class="nav-list">
+                {docs.map(([k, p, l, i]) => (
+                  <a href={pageHref(p, locale)} aria-current={nav === k ? "page" : undefined}><Icon name={i} /><span>{l}</span></a>
+                ))}
+              </div>
+            </details>
+          ) : (
             <a href={pageHref(path, locale)} aria-current={nav === key ? "page" : undefined} title={label}><Icon name={ic} /><span>{label}</span></a>
           ))}
         </nav>

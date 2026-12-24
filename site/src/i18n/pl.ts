@@ -14,6 +14,7 @@ export const pl: Partial<Record<keyof typeof en | `${string}.few`, string>> = {
   "nav.devices": "Urządzenia",
   "nav.manufacturers": "Producenci",
   "nav.guides": "Poradniki",
+  "nav.docs": "Dokumenty",
   "nav.spec": "Specyfikacja",
   "nav.compatibility": "Zgodność",
   "nav.contribute": "Współtwórz",

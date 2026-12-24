@@ -12,6 +12,7 @@ export const bn: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "ডিভাইস",
   "nav.manufacturers": "নির্মাতা",
   "nav.guides": "নির্দেশিকা",
+  "nav.docs": "ডকুমেন্ট",
   "nav.spec": "স্পেসিফিকেশন",
   "nav.compatibility": "সামঞ্জস্য",
   "nav.contribute": "অবদান রাখুন",

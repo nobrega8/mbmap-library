@@ -13,6 +13,7 @@ export const hu: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "Eszközök",
   "nav.manufacturers": "Gyártók",
   "nav.guides": "Útmutatók",
+  "nav.docs": "Dokumentáció",
   "nav.spec": "Specifikáció",
   "nav.compatibility": "Kompatibilitás",
   "nav.contribute": "Közreműködés",

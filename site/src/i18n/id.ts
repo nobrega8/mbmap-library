@@ -13,6 +13,7 @@ export const id: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "Perangkat",
   "nav.manufacturers": "Produsen",
   "nav.guides": "Panduan",
+  "nav.docs": "Dokumen",
   "nav.spec": "Spesifikasi",
   "nav.compatibility": "Kompatibilitas",
   "nav.contribute": "Berkontribusi",

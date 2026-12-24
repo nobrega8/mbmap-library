@@ -12,6 +12,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "设备",
   "nav.manufacturers": "制造商",
   "nav.guides": "指南",
+  "nav.docs": "文档",
   "nav.spec": "规范",
   "nav.compatibility": "兼容性",
   "nav.contribute": "参与贡献",

@@ -13,6 +13,7 @@ export const tr: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "Cihazlar",
   "nav.manufacturers": "Üreticiler",
   "nav.guides": "Kılavuzlar",
+  "nav.docs": "Belgeler",
   "nav.spec": "Şartname",
   "nav.compatibility": "Uyumluluk",
   "nav.contribute": "Katkıda bulun",

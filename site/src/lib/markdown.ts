@@ -30,10 +30,12 @@ export async function renderLibraryMarkdown(name: string, locale: Locale = DEFAU
   const title = /^# (.*)\n/.exec(src)?.[1]?.replace(/`/g, "") ?? name;
   const body = src.replace(/^# .*\n+/, "");
   const { code, metadata } = await (await processor).render(body);
+  // where the file sits in the repository, so that "../SPEC.md" from docs/ resolves
+  const dir = name.slice(0, name.lastIndexOf("/") + 1);
   const html = code
     .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, path: string) => {
       const kind = path.endsWith("/") ? "tree" : "blob";
-      return `href="${REPO_URL}/${kind}/${BRANCH}/${path.replace(/^\.\//, "")}"`;
+      return `href="${new URL(path, `${REPO_URL}/${kind}/${BRANCH}/${dir}`).href}"`;
     })
     // Relative images: the library's site/assets/ are served by the site itself
     .replace(/src="(?!https?:|data:)([^"]+)"/g, (_, path: string) => {

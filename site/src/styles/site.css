@@ -152,7 +152,8 @@ code {
   gap: 2px;
 }
 
-.tabs a {
+.tabs a,
+.nav-menu > summary {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -175,7 +176,8 @@ code {
   .bar.tight .brand small {
     display: none;
   }
-  .bar.tight .tabs a {
+  .bar.tight .tabs a,
+  .bar.tight .nav-menu > summary {
     gap: 5px;
     padding: 6px 8px;
   }
@@ -189,7 +191,8 @@ code {
   .bar.small-search .search-open kbd {
     display: none;
   }
-  .bar.icons-only .tabs a:not([aria-current="page"]) span {
+  .bar.icons-only .tabs > a:not([aria-current="page"]) span,
+  .bar.icons-only .nav-menu:not(.on) > summary span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -198,8 +201,47 @@ code {
   }
 }
 
-.tabs a:hover {
+.tabs a:hover,
+.nav-menu > summary:hover,
+.nav-menu.on > summary {
   color: var(--text);
+}
+
+/* The "Docs" tab: a details element like the language menu, so it opens without JavaScript */
+.nav-menu {
+  position: relative;
+}
+.nav-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.nav-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.nav-menu.on:not(.sliding > *) > summary {
+  background: var(--card);
+  box-shadow: var(--e1);
+}
+.nav-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 200px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--border),
+    var(--e3);
+  transform-origin: top left;
+}
+.nav-menu[open] > .nav-list {
+  animation: lang-in 0.18s var(--ease);
+}
+.nav-menu.closing > .nav-list {
+  animation: lang-out 0.12s var(--ease) forwards;
 }
 
 .tabs a[aria-current="page"] {
@@ -306,8 +348,15 @@ kbd {
   .bar.open .tabs {
     display: flex;
   }
-  .tabs a {
+  .tabs a,
+  .nav-menu > summary {
     padding: 10px 12px;
+  }
+  .nav-list {
+    position: static;
+    padding: 0 0 0 22px;
+    background: none;
+    box-shadow: none;
   }
 }
 
@@ -1900,7 +1949,8 @@ pre.json:focus-visible {
   .btn.icon {
     min-width: 40px;
   }
-  .tabs a {
+  .tabs a,
+  .nav-menu > summary {
     min-height: 40px;
   }
   input,

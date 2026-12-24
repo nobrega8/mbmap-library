@@ -13,6 +13,7 @@ export const th: Partial<Record<keyof typeof en, string>> = {
   "nav.devices": "อุปกรณ์",
   "nav.manufacturers": "ผู้ผลิต",
   "nav.guides": "คู่มือ",
+  "nav.docs": "เอกสาร",
   "nav.spec": "ข้อกำหนด",
   "nav.compatibility": "ความเข้ากันได้",
   "nav.contribute": "ร่วมสนับสนุน",
