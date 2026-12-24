@@ -3,7 +3,7 @@
 A small HTTP API to use the library from another app: search the maps, download
 one, and have the download counted under your app's name. No key and no sign-up.
 
-Base URL: `https://mbmap-downloads.afonsosriv.workers.dev`
+Base URL: `https://mbmap-api.nobrega.me`
 
 ## Search
 
@@ -37,7 +37,7 @@ Returns the `.mbmap.json` file ([format](../SPEC.md)) and counts one download fo
 case ignored. Keep the same name in every version of your app.
 
 ```sh
-curl "https://mbmap-downloads.afonsosriv.workers.dev/v1/maps/owen/trm251?app=YourApp"
+curl "https://mbmap-api.nobrega.me/v1/maps/owen/trm251?app=YourApp"
 ```
 
 ## Count a download you made elsewhere
@@ -45,7 +45,7 @@ curl "https://mbmap-downloads.afonsosriv.workers.dev/v1/maps/owen/trm251?app=You
 For an app that keeps its own copy of the maps, or gets them from GitHub:
 
 ```sh
-curl -X POST https://mbmap-downloads.afonsosriv.workers.dev/v1/hits \
+curl -X POST https://mbmap-api.nobrega.me/v1/hits \
   -H "Content-Type: application/json" \
   -d '{"map": "owen/trm251", "app": "YourApp"}'
 ```
