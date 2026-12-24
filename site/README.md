@@ -63,7 +63,7 @@ prefix (`/pt/`). The languages are listed in `src/i18n/locales.ts` and in
 
 The language switcher is a menu in the header (a `<details>` element, so it opens
 without JavaScript). Each language has a flag: `LOCALE_FLAG` in `src/i18n/locales.ts`
-names the file in `assets/flags/`, which the site serves at
+names the file in `site/assets/flags/`, which the site serves at
 `/library/assets/flags/<name>.png`. A language whose flag file is missing shows a
 globe instead.
 

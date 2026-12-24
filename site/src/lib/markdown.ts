@@ -35,10 +35,11 @@ export async function renderLibraryMarkdown(name: string, locale: Locale = DEFAU
       const kind = path.endsWith("/") ? "tree" : "blob";
       return `href="${REPO_URL}/${kind}/${BRANCH}/${path.replace(/^\.\//, "")}"`;
     })
-    // Relative images: the library's assets/ are served by the site itself
+    // Relative images: the library's site/assets/ are served by the site itself
     .replace(/src="(?!https?:|data:)([^"]+)"/g, (_, path: string) => {
-      const p = path.replace(/^\.\//, "");
-      return `src="${p.startsWith("assets/") ? href(`/library/${p}`) : rawUrl(p)}"`;
+      // A translation under docs/ reaches them with ../../, as GitHub needs
+      const p = path.replace(/^(?:\.\.?\/)+/, "");
+      return `src="${p.startsWith("site/assets/") ? href(`/library/${p.slice("site/".length)}`) : rawUrl(p)}"`;
     })
     .replace(/<table>/g, '<div class="table-wrap"><table class="table md">')
     .replace(/<\/table>/g, "</table></div>")

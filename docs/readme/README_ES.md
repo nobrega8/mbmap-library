@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/mbmap-logo-white.svg">
-    <img src="../../assets/mbmap-logo.svg" width="96" alt="mbmap logo">
+    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/mbmap-logo-white.svg">
+    <img src="../../site/assets/mbmap-logo.svg" width="96" alt="mbmap logo">
   </picture>
 </p>
 

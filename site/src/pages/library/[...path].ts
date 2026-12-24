@@ -1,4 +1,4 @@
-// Images in the library's assets/ folder (tool icons in COMPATIBILITY.md,
+// Images in the site/assets/ folder (tool icons in COMPATIBILITY.md,
 // the logo), served from the site so they always match the built commit.
 import type { APIRoute, GetStaticPaths } from "astro";
 import { readdirSync, readFileSync } from "node:fs";
@@ -17,9 +17,9 @@ export const getStaticPaths = (() => {
   const root = registry().libraryDir;
   let found: string[] = [];
   try {
-    found = files(join(root, "assets"));
+    found = files(join(root, "site", "assets"));
   } catch {}
-  return found.map((f) => ({ params: { path: relative(root, f).split("\\").join("/") }, props: { file: f } }));
+  return found.map((f) => ({ params: { path: relative(join(root, "site"), f).split("\\").join("/") }, props: { file: f } }));
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ props }) => new Response(new Uint8Array(readFileSync(props.file as string)));

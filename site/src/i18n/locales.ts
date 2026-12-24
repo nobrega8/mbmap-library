@@ -71,7 +71,7 @@ export const OG_LOCALE: Record<Locale, string> = {
   ro: "ro_RO",
 };
 
-/** The flag shown next to each language: the file name in assets/flags/ (served at /library/assets/flags/<name>.png). */
+/** The flag shown next to each language: the file name in site/assets/flags/ (served at /library/assets/flags/<name>.png). */
 export const LOCALE_FLAG: Record<Locale, string> = {
   en: "united-kingdom",
   pt: "portugal",
