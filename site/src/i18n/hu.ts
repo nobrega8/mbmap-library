@@ -438,4 +438,12 @@ export const hu: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP és RS-485",
   "guide.how-to-find-a-modbus-register-map": "Regisztertérkép keresése",
   "guide.is-it-safe-to-write-modbus": "Biztonságos írás",
+  "d.langHere": "{language} (ez az oldal)",
+  "d.langHint": "Ugyanaz a térkép, más nyelven",
+  "d.langLabel": "A térkép nyelve",
+  "d.langNotice": "Ez a térkép {language} nyelven íródott: a regiszterek nevei, csoportjai és leírásai ezen a nyelven szerepelnek. A címek, típusok és skálázások megegyeznek az angol térképpel.",
+  "d.langOriginal": "Az angol térkép megtekintése",
+  "d.langSwitchTitle": "A(z) {language} nyelvű térkép megnyitása",
+  "d.model3d": "{name} 3D modellje",
+  "list.alsoIn": "Ez a térkép ezeken a nyelveken is elérhető: {list}",
 };
