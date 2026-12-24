@@ -1,0 +1,813 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "OWEN",
+  "model": "TRM251",
+  "models": [
+    "TRM251"
+  ],
+  "vendor_website": "owen.ru",
+  "description": "Two-input programmable PID temperature controller with RS-485",
+  "revision": 1,
+  "source": "OWEN, \"ТРМ251 Измеритель-регулятор программный, Руководство по эксплуатации\"",
+  "sources": [
+    {
+      "title": "ТРМ251 Измеритель-регулятор программный, Руководство по эксплуатации",
+      "url": "https://owen.ru/uploads/266/re_trm251_1-ru-21492-1.32.pdf",
+      "note": "Appendix B, tables B.1-B.6.",
+      "accessed": "2026-12-24",
+      "sha256": "438372aa25cba33f092284fa31eb7e9da0ff5e48a0bd8514ca08b769b855fb04",
+      "version": "1.32",
+      "date": "2021-03"
+    }
+  ],
+  "notes": [
+    "The controller leaves the factory on the OWEN protocol: set parameter Prot to Modbus RTU or ASCII first.",
+    "Function 03 or 04 reads. Operating values are written with 06, program and threshold parameters with 16, start/stop with 05.",
+    "The manual does not name the two alarm thresholds of each program.",
+    "Factory settings: address 16, 9600 bit/s, no parity.",
+    "32-bit values are high word first.",
+    "Written from the manufacturer's manual (in Russian); not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "parity": "N",
+  "databits": 8,
+  "stopbits": 1,
+  "x_status": "official",
+  "unit_id": 16,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "enums": {
+    "input_status": {
+      "0x0000": "Measurement OK",
+      "0xF006": "Data not ready",
+      "0xF007": "Sensor disabled",
+      "0xF008": "Cold junction temperature too high",
+      "0xF009": "Cold junction temperature too low",
+      "0xF00A": "Value too high",
+      "0xF00B": "Value too low",
+      "0xF00C": "Sensor short circuit",
+      "0xF00D": "Sensor break",
+      "0xF00E": "No link with the ADC",
+      "0xF00F": "Bad calibration coefficient"
+    }
+  },
+  "registers": [
+    {
+      "name": "Input 1 decimal point",
+      "group": "Input 1",
+      "area": "holding",
+      "address": 0,
+      "type": "int16"
+    },
+    {
+      "name": "Input 1 value (integer)",
+      "group": "Input 1",
+      "area": "holding",
+      "address": 1,
+      "type": "int32",
+      "description": "Measurement multiplied by 10 to the power of the decimal point register"
+    },
+    {
+      "name": "Input 1 status",
+      "group": "Input 1",
+      "area": "holding",
+      "address": 3,
+      "type": "uint16",
+      "enum": "input_status"
+    },
+    {
+      "name": "Input 1 value",
+      "group": "Input 1",
+      "area": "holding",
+      "address": 4,
+      "type": "float32"
+    },
+    {
+      "name": "Input 2 decimal point",
+      "group": "Input 2",
+      "area": "holding",
+      "address": 6,
+      "type": "int16"
+    },
+    {
+      "name": "Input 2 value (integer)",
+      "group": "Input 2",
+      "area": "holding",
+      "address": 7,
+      "type": "int32",
+      "description": "Measurement multiplied by 10 to the power of the decimal point register"
+    },
+    {
+      "name": "Input 2 status",
+      "group": "Input 2",
+      "area": "holding",
+      "address": 9,
+      "type": "uint16",
+      "enum": "input_status"
+    },
+    {
+      "name": "Input 2 value",
+      "group": "Input 2",
+      "area": "holding",
+      "address": 10,
+      "type": "float32"
+    },
+    {
+      "name": "Output power",
+      "group": "Control",
+      "area": "holding",
+      "address": 12,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "%",
+      "access": "RW",
+      "write_min": 0,
+      "description": "Writing 0 to 100 % in Run mode takes manual control; a raw value above 1000 returns to automatic"
+    },
+    {
+      "name": "Current setpoint",
+      "group": "Control",
+      "area": "holding",
+      "address": 13,
+      "type": "int16",
+      "scale": 0.1,
+      "description": "Setpoint of the running program step"
+    },
+    {
+      "name": "Alarm output state",
+      "group": "Control",
+      "area": "holding",
+      "address": 14,
+      "type": "int16",
+      "enum": {
+        "0": "Value within limits, output off",
+        "1": "Value outside limits, output on"
+      }
+    },
+    {
+      "name": "Current program",
+      "group": "Control",
+      "area": "holding",
+      "address": 15,
+      "type": "int16",
+      "access": "RW",
+      "description": "Writable only in Stop mode"
+    },
+    {
+      "name": "Current program step",
+      "group": "Control",
+      "area": "holding",
+      "address": 16,
+      "type": "int16",
+      "access": "RW",
+      "description": "Writable only in Stop mode"
+    },
+    {
+      "name": "Device mode",
+      "group": "Control",
+      "area": "holding",
+      "address": 17,
+      "type": "int16",
+      "enum": {
+        "0": "Stop",
+        "1": "Run",
+        "2": "Critical fault",
+        "3": "Program finished",
+        "4": "PID auto-tuning",
+        "5": "Waiting to start auto-tuning",
+        "6": "PID auto-tuning finished",
+        "7": "Setup"
+      }
+    },
+    {
+      "name": "Program start/stop",
+      "group": "Control",
+      "area": "coil",
+      "address": 80,
+      "type": "bool",
+      "access": "W",
+      "description": "On starts the program, off stops it; allowed only when parameter nEt.S permits it"
+    },
+    {
+      "name": "Program time scale",
+      "group": "Programs",
+      "area": "holding",
+      "address": 256,
+      "type": "int16",
+      "access": "RW",
+      "enum": {
+        "0": "Hours and minutes",
+        "1": "Minutes and seconds"
+      }
+    },
+    {
+      "name": "Program 1 step 1 setpoint",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 257,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 1 setpoint decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 258,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 1 ramp time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 259,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 1 soak time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 260,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 2 setpoint",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 261,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 2 setpoint decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 262,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 2 ramp time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 263,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 2 soak time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 264,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 3 setpoint",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 265,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 3 setpoint decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 266,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 3 ramp time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 267,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 3 soak time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 268,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 4 setpoint",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 269,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 4 setpoint decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 270,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 4 ramp time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 271,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 4 soak time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 272,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 5 setpoint",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 273,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 5 setpoint decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 274,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 5 ramp time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 275,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 step 5 soak time",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 276,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 1 setpoint",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 277,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 1 setpoint decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 278,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 1 ramp time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 279,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 1 soak time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 280,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 2 setpoint",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 281,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 2 setpoint decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 282,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 2 ramp time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 283,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 2 soak time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 284,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 3 setpoint",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 285,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 3 setpoint decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 286,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 3 ramp time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 287,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 3 soak time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 288,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 4 setpoint",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 289,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 4 setpoint decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 290,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 4 ramp time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 291,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 4 soak time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 292,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 5 setpoint",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 293,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 5 setpoint decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 294,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 5 ramp time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 295,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 step 5 soak time",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 296,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 1 setpoint",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 297,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 1 setpoint decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 298,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 1 ramp time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 299,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 1 soak time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 300,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 2 setpoint",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 301,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 2 setpoint decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 302,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 2 ramp time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 303,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 2 soak time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 304,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 3 setpoint",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 305,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 3 setpoint decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 306,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 3 ramp time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 307,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 3 soak time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 308,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 4 setpoint",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 309,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 4 setpoint decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 310,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 4 ramp time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 311,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 4 soak time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 312,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 5 setpoint",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 313,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 5 setpoint decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 314,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 5 ramp time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 315,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 step 5 soak time",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 316,
+      "type": "uint16",
+      "unit": "s",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 alarm threshold 1",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 320,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 alarm threshold 1 decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 321,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 alarm threshold 2",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 322,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 1 alarm threshold 2 decimal point",
+      "group": "Program 1",
+      "area": "holding",
+      "address": 323,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 alarm threshold 1",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 324,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 alarm threshold 1 decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 325,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 alarm threshold 2",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 326,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 2 alarm threshold 2 decimal point",
+      "group": "Program 2",
+      "area": "holding",
+      "address": 327,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 alarm threshold 1",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 328,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 alarm threshold 1 decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 329,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 alarm threshold 2",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 330,
+      "type": "int16",
+      "access": "RW"
+    },
+    {
+      "name": "Program 3 alarm threshold 2 decimal point",
+      "group": "Program 3",
+      "area": "holding",
+      "address": 331,
+      "type": "int16",
+      "access": "RW"
+    }
+  ]
+}
