@@ -438,4 +438,12 @@ export const tr: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP ve RS-485",
   "guide.how-to-find-a-modbus-register-map": "Register haritası bulma",
   "guide.is-it-safe-to-write-modbus": "Güvenle yazma",
+  "d.langHere": "{language} (bu sayfa)",
+  "d.langHint": "Aynı haritanın başka dilde yazılmış hali",
+  "d.langLabel": "Harita dili",
+  "d.langNotice": "Bu harita {language} dilinde yazılmıştır: yazmaç adları, gruplar ve açıklamalar bu dildedir. Adresler, türler ve ölçekler İngilizce haritayla aynıdır.",
+  "d.langOriginal": "İngilizce haritayı görüntüle",
+  "d.langSwitchTitle": "{language} dilinde yazılmış haritayı aç",
+  "d.model3d": "{name} 3D modeli",
+  "list.alsoIn": "Bu harita şu dillerde de yazılmıştır: {list}",
 };
