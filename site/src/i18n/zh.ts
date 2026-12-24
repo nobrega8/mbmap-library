@@ -437,4 +437,12 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU、TCP 和 RS-485",
   "guide.how-to-find-a-modbus-register-map": "查找寄存器映射表",
   "guide.is-it-safe-to-write-modbus": "安全写入",
+  "d.langHere": "{language}（本页）",
+  "d.langHint": "同一映射表的其他语言版本",
+  "d.langLabel": "映射表语言",
+  "d.langNotice": "此映射表以{language}编写：寄存器名称、分组和说明均为该语言。地址、类型和比例与英文映射表相同。",
+  "d.langOriginal": "查看英文映射表",
+  "d.langSwitchTitle": "打开{language}版映射表",
+  "d.model3d": "{name} 的 3D 模型",
+  "list.alsoIn": "此映射表还有以下语言版本：{list}",
 };
