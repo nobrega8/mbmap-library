@@ -24,9 +24,10 @@ import { ja } from "./ja.ts";
 import { vi } from "./vi.ts";
 import { af } from "./af.ts";
 import { ar } from "./ar.ts";
+import { fa } from "./fa.ts";
 
 export type Key = keyof typeof en;
-const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl, sv, ro, ja, vi, af, ar };
+const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl, sv, ro, ja, vi, af, ar, fa };
 
 export type Vars = Record<string, string | number>;
 
