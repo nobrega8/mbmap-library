@@ -267,6 +267,16 @@ const cardsAf = {
   docs: { title: "Verbeter die dokumentasie", text: "Vrae oor die formaat, idees daarvoor, of 'n nutsprogram wat .mbmap-lêers lees: begin 'n bespreking, of stel 'n verandering aan die dokumente voor.", links: ["Vra 'n vraag", "Stel 'n idee voor", "Wys 'n nutsprogram"] },
 } as const;
 
+// Arabic text of the cards, in the order of `cards`.
+const cardsAr = {
+  add: { title: "أضف جهازًا جديدًا", text: "اكتب خريطة من الوثائق العامة للشركة المصنّعة، وتحقّق منها بالمدقّق، وافتح طلب سحب.", links: ["كيف تضيف خريطة", "خريطة توضيحية"] },
+  request: { title: "اطلب جهازًا", text: "لا تستطيع كتابة الخريطة بنفسك؟ اطلبها، ويُستحسن مع رابط لوثائق Modbus الخاصة بالشركة المصنّعة.", links: ["اطلب خريطة"] },
+  verify: { title: "تحقّق من خريطة على عتاد حقيقي", text: "اقرأ جهازًا بخريطة وقارن القيم بشاشته. أبلغ بالنتيجة، جيدة كانت أم سيئة، حتى لو لم تكتب الخريطة.", links: ["أبلغ عن تجربة", "ما الذي يُفحص"] },
+  correct: { title: "أبلغ عن بيانات خاطئة أو أصلحها", text: "عنوان أو نوع أو مقياس أو ترتيب بايتات خاطئ؟ في كل صفحة جهاز «اقترح تصحيحًا»، الذي يحرّر الملف على GitHub ويفتح طلب سحب، و«أبلغ عن مشكلة».", links: ["تغيير خريطة", "المشكلات المفتوحة"] },
+  check: { title: "راجع خريطة غير رسمية", text: "قارن خريطة محوّلة بدليل الشركة المصنّعة، وأصلح الخطأ، وسجّل الوثيقة التي استخدمتها. فتصبح عندئذ رسمية.", links: ["كيف تراجعها", "الخرائط غير الرسمية"] },
+  docs: { title: "حسّن التوثيق", text: "أسئلة عن الصيغة، أو أفكار لها، أو أداة تقرأ ملفات .mbmap: ابدأ نقاشًا، أو اقترح تغييرًا في التوثيق.", links: ["اطرح سؤالًا", "اقترح فكرة", "اعرض أداة"] },
+} as const;
+
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const zh = locale === "zh";
 const pt = locale === "pt";
@@ -288,12 +298,13 @@ const sv = locale === "sv";
 const ja = locale === "ja";
 const vi = locale === "vi";
 const af = locale === "af";
+const ar = locale === "ar";
 ---
 
 <Base
   untranslated={!PROSE_LOCALES.includes(locale)}
-  title={af ? "Dra by" : vi ? "Đóng góp" : ja ? "貢献する" : ro ? "Contribuie" : sv ? "Bidra" : zh ? "参与贡献" : it ? "Contribuisci" : pl ? "Współtwórz" : nl ? "Bijdragen" : id ? "Berkontribusi" : hu ? "Közreműködés" : th ? "ร่วมสนับสนุน" : tr ? "Katkıda bulun" : de ? "Mitmachen" : ru ? "Участие" : bn ? "অবদান রাখুন" : fr ? "Contribuer" : es ? "Contribuir" : hi ? "योगदान दें" : pt ? "Contribuir" : "Contribute"}
-  description={af ? "Voeg 'n Modbus-toestelkaart by, korrigeer 'n register of rapporteer 'n toets op regte hardeware. MBMap-kaarte is op GitHub en oop vir almal." : vi ? "Thêm bản đồ thiết bị Modbus, sửa thanh ghi hoặc báo cáo thử nghiệm trên phần cứng thật. Bản đồ MBMap nằm trên GitHub và mở cho mọi người." : ja ? "Modbus デバイスマップの追加、レジスタの修正、実機テストの報告ができます。MBMap のマップは GitHub にあり、誰にでも開かれています。" : ro ? "Adăugați o hartă de dispozitiv Modbus, corectați un registru sau raportați un test pe echipament real. Hărțile MBMap sunt pe GitHub și sunt deschise tuturor." : sv ? "Lägg till en Modbus-enhetskarta, rätta ett register eller rapportera ett test på riktig hårdvara. MBMap-kartorna finns på GitHub och är öppna för alla." : zh ? "添加 Modbus 设备映射表、更正寄存器，或报告在真实硬件上的测试。MBMap 映射表存放在 GitHub 上，向所有人开放。" : it ? "Aggiungi una mappa di dispositivo Modbus, correggi un registro o segnala una prova su hardware reale. Le mappe MBMap sono su GitHub e aperte a tutti." : pl ? "Dodaj mapę urządzenia Modbus, popraw rejestr lub zgłoś test na prawdziwym sprzęcie. Mapy MBMap są na GitHubie i otwarte dla wszystkich." : nl ? "Voeg een Modbus-apparaatkaart toe, corrigeer een register of meld een test op echte hardware. De MBMap-kaarten staan op GitHub en zijn open voor iedereen." : id ? "Tambahkan peta perangkat Modbus, perbaiki register, atau laporkan pengujian pada perangkat keras nyata. Peta MBMap ada di GitHub dan terbuka untuk semua orang." : hu ? "Adjon hozzá Modbus eszköztérképet, javítson egy regisztert, vagy jelentsen tesztet valódi hardveren. Az MBMap térképek a GitHubon vannak, és mindenki számára nyitottak." : th ? "เพิ่มแมปอุปกรณ์ Modbus แก้ไขรีจิสเตอร์ หรือแจ้งผลการทดสอบบนฮาร์ดแวร์จริง แมป MBMap อยู่บน GitHub และเปิดให้ทุกคน" : tr ? "Bir Modbus cihaz haritası ekleyin, bir register'ı düzeltin veya gerçek donanımda bir test bildirin. MBMap haritaları GitHub'dadır ve herkese açıktır." : de ? "Fügen Sie eine Modbus-Gerätemap hinzu, korrigieren Sie ein Register oder melden Sie einen Test an echter Hardware. Die MBMap-Maps liegen auf GitHub und stehen allen offen." : ru ? "Добавьте карту устройства Modbus, исправьте регистр или сообщите о проверке на реальном оборудовании. Карты MBMap находятся на GitHub и открыты для всех." : bn ? "একটি Modbus ডিভাইস ম্যাপ যোগ করুন, একটি রেজিস্টার ঠিক করুন বা বাস্তব হার্ডওয়্যারে পরীক্ষার ফল জানান। MBMap ম্যাপ GitHub-এ এবং সবার জন্য উন্মুক্ত।" : fr ? "Ajoutez une carte de périphérique Modbus, corrigez un registre ou signalez un test sur du matériel réel. Les cartes MBMap sont sur GitHub et ouvertes à tous." : es ? "Añade un mapa de dispositivo Modbus, corrige un registro o informa de una prueba en hardware real. Los mapas de MBMap están en GitHub y abiertos a todos." : hi ? "Modbus डिवाइस मैप जोड़ें, कोई रजिस्टर सुधारें, या असली हार्डवेयर पर परीक्षण की रिपोर्ट करें। MBMap मैप GitHub पर हैं और सबके लिए खुले हैं।" : pt ? "Acrescente um mapa de dispositivo Modbus, corrija um registo ou comunique um teste em hardware real. Os mapas MBMap estão no GitHub e são abertos a todos." : "Add a Modbus device map, correct a register, or report a test on real hardware. MBMap maps live on GitHub and are open to everyone."}
+  title={ar ? "ساهم" : af ? "Dra by" : vi ? "Đóng góp" : ja ? "貢献する" : ro ? "Contribuie" : sv ? "Bidra" : zh ? "参与贡献" : it ? "Contribuisci" : pl ? "Współtwórz" : nl ? "Bijdragen" : id ? "Berkontribusi" : hu ? "Közreműködés" : th ? "ร่วมสนับสนุน" : tr ? "Katkıda bulun" : de ? "Mitmachen" : ru ? "Участие" : bn ? "অবদান রাখুন" : fr ? "Contribuer" : es ? "Contribuir" : hi ? "योगदान दें" : pt ? "Contribuir" : "Contribute"}
+  description={ar ? "أضف خريطة جهاز Modbus، أو صحّح مسجّلًا، أو أبلغ عن تجربة على عتاد حقيقي. خرائط MBMap على GitHub ومفتوحة للجميع." : af ? "Voeg 'n Modbus-toestelkaart by, korrigeer 'n register of rapporteer 'n toets op regte hardeware. MBMap-kaarte is op GitHub en oop vir almal." : vi ? "Thêm bản đồ thiết bị Modbus, sửa thanh ghi hoặc báo cáo thử nghiệm trên phần cứng thật. Bản đồ MBMap nằm trên GitHub và mở cho mọi người." : ja ? "Modbus デバイスマップの追加、レジスタの修正、実機テストの報告ができます。MBMap のマップは GitHub にあり、誰にでも開かれています。" : ro ? "Adăugați o hartă de dispozitiv Modbus, corectați un registru sau raportați un test pe echipament real. Hărțile MBMap sunt pe GitHub și sunt deschise tuturor." : sv ? "Lägg till en Modbus-enhetskarta, rätta ett register eller rapportera ett test på riktig hårdvara. MBMap-kartorna finns på GitHub och är öppna för alla." : zh ? "添加 Modbus 设备映射表、更正寄存器，或报告在真实硬件上的测试。MBMap 映射表存放在 GitHub 上，向所有人开放。" : it ? "Aggiungi una mappa di dispositivo Modbus, correggi un registro o segnala una prova su hardware reale. Le mappe MBMap sono su GitHub e aperte a tutti." : pl ? "Dodaj mapę urządzenia Modbus, popraw rejestr lub zgłoś test na prawdziwym sprzęcie. Mapy MBMap są na GitHubie i otwarte dla wszystkich." : nl ? "Voeg een Modbus-apparaatkaart toe, corrigeer een register of meld een test op echte hardware. De MBMap-kaarten staan op GitHub en zijn open voor iedereen." : id ? "Tambahkan peta perangkat Modbus, perbaiki register, atau laporkan pengujian pada perangkat keras nyata. Peta MBMap ada di GitHub dan terbuka untuk semua orang." : hu ? "Adjon hozzá Modbus eszköztérképet, javítson egy regisztert, vagy jelentsen tesztet valódi hardveren. Az MBMap térképek a GitHubon vannak, és mindenki számára nyitottak." : th ? "เพิ่มแมปอุปกรณ์ Modbus แก้ไขรีจิสเตอร์ หรือแจ้งผลการทดสอบบนฮาร์ดแวร์จริง แมป MBMap อยู่บน GitHub และเปิดให้ทุกคน" : tr ? "Bir Modbus cihaz haritası ekleyin, bir register'ı düzeltin veya gerçek donanımda bir test bildirin. MBMap haritaları GitHub'dadır ve herkese açıktır." : de ? "Fügen Sie eine Modbus-Gerätemap hinzu, korrigieren Sie ein Register oder melden Sie einen Test an echter Hardware. Die MBMap-Maps liegen auf GitHub und stehen allen offen." : ru ? "Добавьте карту устройства Modbus, исправьте регистр или сообщите о проверке на реальном оборудовании. Карты MBMap находятся на GitHub и открыты для всех." : bn ? "একটি Modbus ডিভাইস ম্যাপ যোগ করুন, একটি রেজিস্টার ঠিক করুন বা বাস্তব হার্ডওয়্যারে পরীক্ষার ফল জানান। MBMap ম্যাপ GitHub-এ এবং সবার জন্য উন্মুক্ত।" : fr ? "Ajoutez une carte de périphérique Modbus, corrigez un registre ou signalez un test sur du matériel réel. Les cartes MBMap sont sur GitHub et ouvertes à tous." : es ? "Añade un mapa de dispositivo Modbus, corrige un registro o informa de una prueba en hardware real. Los mapas de MBMap están en GitHub y abiertos a todos." : hi ? "Modbus डिवाइस मैप जोड़ें, कोई रजिस्टर सुधारें, या असली हार्डवेयर पर परीक्षण की रिपोर्ट करें। MBMap मैप GitHub पर हैं और सबके लिए खुले हैं।" : pt ? "Acrescente um mapa de dispositivo Modbus, corrija um registo ou comunique um teste em hardware real. Os mapas MBMap estão no GitHub e são abertos a todos." : "Add a Modbus device map, correct a register, or report a test on real hardware. MBMap maps live on GitHub and are open to everyone."}
   nav="contribute"
 >
 {zh ? (
@@ -1296,6 +1307,71 @@ const af = locale === "af";
     <p>
       Ghidul complet este <a href={LINKS.contributing}>CONTRIBUTING.md</a>. Contribuind, sunteți de acord să publicați
       contribuția sub <a href={LINKS.license}>CC0 1.0</a>.
+    </p>
+  </section>
+</>
+) : ar ? (
+<>
+  <header class="page-head">
+    <h1>ساهم</h1>
+    <p class="lead">
+      الخريطة الجيدة توفّر على الشخص التالي أمسيةً كاملة مع دليل PDF. كل الخرائط في مستودع
+      <a href={LINKS.repo}>mbmap-library</a> على GitHub؛ وكل مساهمة تمرّ عبره.
+    </p>
+  </header>
+
+  <div class="ways">
+    {
+      cards.map((c) => (
+        <section class="card pad way" id={c.id} aria-labelledby={`${c.id}-t`}>
+          <Icon name={c.icon} size={18} />
+          <h2 id={`${c.id}-t`}>{cardsAr[c.id].title}</h2>
+          <p class="muted">{cardsAr[c.id].text}</p>
+          <div class="actions">
+            {c.links.map((l, i) => (
+              <a class={`btn${"primary" in l && l.primary ? " primary" : ""}`} href={l.href}>{cardsAr[c.id].links[i]}</a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="card pad prose diff" aria-labelledby="diff-t">
+    <h2 id="diff-t">إرسال خريطة والتحقق من خريطة</h2>
+    <p>
+      <strong>الإرسال</strong> يضيف ملفًا أو يغيّره: تكتب المسجّلات من مصدر، وتذكر أيّ مصدر في <code>sources</code>. الخريطة
+      المكتوبة من وثائق الشركة المصنّعة
+      <span class="status official"><Icon name="official" size={14} /> {statusLabel(locale, "official")}</span>؛ والمنسوخة من فهرس
+      آخر أو منتدى أو تكامل لطرف ثالث
+      <span class="status unofficial"><Icon name="unofficial" size={14} /> {statusLabel(locale, "unofficial")}</span>.
+    </p>
+    <p>
+      <strong>التحقق</strong> هو تجربة خريطة موجودة على جهاز حقيقي: اقرأه، وقارن القيم بشاشة الجهاز أو ببرنامجه الخاص (قيمة واحدة
+      على الأقل لكل مجموعة مسجّلات، وترتيب البايتات والكلمات لقيمة 32 بت)، وأبلغ بالجهاز والبرنامج الثابت والاتصال الذي استخدمته.
+      عندئذ فقط تصبح الخريطة
+      <span class="status verified"><Icon name="verified" size={14} /> {statusLabel(locale, "verified")}</span>. ويمكن لأي شخص التحقق
+      من خريطة؛ ولا يلزم أن تكون كاتبها. والتجربة التي تكشف مشكلات مفيدة بالقدر نفسه: أبلغ عنها حتى لا تُعلَّم الخريطة بأنها
+      مُتحقَّق منها.
+    </p>
+
+    <h2>قبل أن تفتح طلب سحب</h2>
+    <ul>
+      <li>سمِّ الملف <code>maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code> بأسماء مختصرة بأحرف صغيرة، مثل <code>maps/acme-meters/pm-200.mbmap.json</code>.</li>
+      <li>شغّل المدقّق وأصلح كل خطأ: <code>python tools/validate/validate.py maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code></li>
+      <li>أعد بناء الفهرس: <code>python tools/index/build_index.py</code></li>
+      <li>زد <code>revision</code> عندما يؤثر التغيير في طريقة قراءة الجهاز أو الكتابة إليه.</li>
+    </ul>
+
+    <h2>القواعد</h2>
+    <ul>
+      <li><strong>المعلومات العامة فقط.</strong> لا شيء من وثائق خاضعة لاتفاقية عدم إفشاء أو موسومة بالسرية.</li>
+      <li><strong>لا تنسخ الأدلة.</strong> العناوين والأنواع والوحدات حقائق؛ اكتب الأوصاف بكلماتك.</li>
+      <li><strong>لا بيانات خاصة.</strong> لا عناوين IP ولا أرقام تسلسلية ولا أسماء مواقع من تركيب حقيقي.</li>
+      <li><strong>الدقة قبل التغطية.</strong> إن لم تكن متأكدًا من مسجّل، فاتركه أو اذكر ذلك.</li>
+    </ul>
+    <p>
+      الدليل الكامل هو <a href={LINKS.contributing}>CONTRIBUTING.md</a>. بمساهمتك توافق على نشرها بموجب <a href={LINKS.license}>CC0 1.0</a>.
     </p>
   </section>
 </>

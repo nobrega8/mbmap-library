@@ -1,10 +1,13 @@
 // The languages of the site. English is the default and lives at the root
-// of the site; every other locale lives under its own prefix (/pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/, /sv/, /ro/, /ja/, /vi/, /af/).
+// of the site; every other locale lives under its own prefix (/pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/, /sv/, /ro/, /ja/, /vi/, /af/, /ar/).
 // Imports nothing, so the build and the browser scripts can share it.
 
-export const LOCALES = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af"] as const;
+export const LOCALES = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af", "ar"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
+
+/** Languages written from right to left. */
+export const RTL_LOCALES: readonly string[] = ["ar", "fa", "ur"];
 
 /** Name of each language in that language, for the switcher. */
 export const LOCALE_NAME: Record<Locale, string> = {
@@ -29,6 +32,7 @@ export const LOCALE_NAME: Record<Locale, string> = {
   ja: "日本語",
   vi: "Tiếng Việt",
   af: "Afrikaans",
+  ar: "العربية",
 };
 
 /** The order of the switcher: English, then the others by the name shown (Latin script first, then each other script). */
@@ -60,6 +64,7 @@ export const LOCALE_TAG: Record<Locale, string> = {
   ja: "ja-JP",
   vi: "vi-VN",
   af: "af-ZA",
+  ar: "ar",
 };
 
 export const OG_LOCALE: Record<Locale, string> = {
@@ -84,6 +89,7 @@ export const OG_LOCALE: Record<Locale, string> = {
   ja: "ja_JP",
   vi: "vi_VN",
   af: "af_ZA",
+  ar: "ar_AR",
 };
 
 /** The flag shown next to each language: the file name in site/assets/flags/ (served at /library/assets/flags/<name>.png). */
@@ -109,10 +115,11 @@ export const LOCALE_FLAG: Record<Locale, string> = {
   ja: "japan",
   vi: "vietnam",
   af: "south-africa",
+  ar: "saudi-arabia",
 };
 
 /** Languages that have the long prose pages (About, Contribute, Specification, Compatibility, Terms, Privacy). */
-export const PROSE_LOCALES: readonly Locale[] = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af"];
+export const PROSE_LOCALES: readonly Locale[] = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af", "ar"];
 
 export function isLocale(v: unknown): v is Locale {
   return LOCALES.includes(v as Locale);
