@@ -296,11 +296,11 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
   const pages = doc.getNumberOfPages();
   for (let i = 1; i <= pages; i++) {
     doc.setPage(i);
-    doc.setDrawColor(...EDGE).setLineWidth(0.2).line(M, H - 12, W - M, H - 12);
+    doc.setDrawColor(...EDGE).setLineWidth(0.2).line(M, H - 13.5, W - M, H - 13.5);
     doc.setFont("Inter", "normal").setFontSize(7.5);
-    link(clean(`${info.vendor} ${info.model} on MBMap`), page, M, H - 7.5);
-    doc.setTextColor(...FAINT).text("Check against the manufacturer's documentation before writing to a device.", W / 2, H - 7.5, { align: "center" });
-    doc.text(`${i} / ${pages}`, W - M, H - 7.5, { align: "right" });
+    link(clean(`${info.vendor} ${info.model} on MBMap`), page, M, H - 9);
+    doc.setTextColor(...FAINT).text("Check against the manufacturer's documentation before writing to a device.", M, H - 5);
+    doc.text(`${i} / ${pages}`, W - M, H - 9, { align: "right" });
   }
   doc.setProperties({ title: `${info.vendor} ${info.model}: Modbus register map`, creator: "MBMap", subject: page });
   doc.save(fileName);
