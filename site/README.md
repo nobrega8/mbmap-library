@@ -40,9 +40,10 @@ prefix (`/pt/`). The languages are listed in `src/i18n/locales.ts` and in
 `astro.config.mjs`.
 
 - **Interface text** is in `src/i18n/en.ts` (the source of every string) and one
-  file per language (`src/i18n/pt.ts`, `src/i18n/zh.ts`, `src/i18n/hi.ts`, `src/i18n/es.ts`, `src/i18n/fr.ts`, `src/i18n/bn.ts`, `src/i18n/ru.ts`, `src/i18n/de.ts`, `src/i18n/tr.ts`, `src/i18n/th.ts`, `src/i18n/hu.ts`, `src/i18n/id.ts`, `src/i18n/nl.ts`, `src/i18n/it.ts`, `src/i18n/pl.ts`, `src/i18n/ro.ts`, `src/i18n/sv.ts`). A key missing from a language shows the
+  file per language (`src/i18n/<locale>.ts`). A key missing from a language shows the
   English text. Strings may hold `{name}` placeholders; nouns that are counted
-  have a `.one` and a `.many` key.
+  have a `.one` and a `.many` key, plus `.few` where the language needs it
+  (the rule for each is `pluralKey` in `src/i18n/index.ts`).
 - **Pages** are written once, in `src/views/`, and rendered by thin routes in
   `src/pages/` (English) and `src/pages/<locale>/`. A view reads its language
   from `Astro.currentLocale`; browser scripts read it from `<html data-locale>`
@@ -58,6 +59,9 @@ prefix (`/pt/`). The languages are listed in `src/i18n/locales.ts` and in
   render `docs/<locale>/SPEC.md` and `docs/<locale>/COMPATIBILITY.md`. Under a
   language without them the pages show a note and are left out of search engines
   and the sitemap.
+- **Right-to-left** languages are listed in `RTL_LOCALES`
+  (`src/i18n/locales.ts`), which sets `dir` on the page. Style with CSS logical
+  properties (`margin-inline-start`, not `margin-left`).
 - Register names, descriptions and notes in the maps are data and stay as the
   map's author wrote them.
 
