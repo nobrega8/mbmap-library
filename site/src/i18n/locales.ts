@@ -29,6 +29,12 @@ export const LOCALE_NAME: Record<Locale, string> = {
   ja: "日本語",
 };
 
+/** The order of the switcher: English, then the others by the name shown (Latin script first, then each other script). */
+export const MENU_LOCALES: readonly Locale[] = [
+  DEFAULT_LOCALE,
+  ...LOCALES.filter((l) => l !== DEFAULT_LOCALE).sort((a, b) => LOCALE_NAME[a].localeCompare(LOCALE_NAME[b], "en")),
+];
+
 /** BCP 47 tag for `lang`, Open Graph and date formatting. */
 export const LOCALE_TAG: Record<Locale, string> = {
   en: "en-GB",

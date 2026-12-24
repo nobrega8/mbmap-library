@@ -2077,7 +2077,14 @@ pre.json:focus-visible {
 .lang-menu.closing > .lang-list { animation: lang-out 0.12s var(--ease) forwards; }
 @keyframes lang-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } }
 @keyframes lang-out { to { opacity: 0; transform: translateY(-4px) scale(0.97); } }
-.lang-list li { margin: 0; }
+/* Two columns, and it scrolls when the window is shorter than the list */
+.lang-list {
+  display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; gap: 0 4px; min-width: 360px;
+  max-height: calc(100dvh - var(--bar-h) - 16px); overflow-y: auto; overscroll-behavior: contain;
+}
+/* Above the cookie banner while it is open */
+.bar:has(.lang-menu[open]) { z-index: 70; }
+.lang-list li { margin: 0; min-width: 0; }
 .lang-list a {
   display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 10px; border-radius: 8px;
   color: var(--text-2); text-decoration: none; white-space: nowrap;
@@ -2087,6 +2094,13 @@ pre.json:focus-visible {
 .lang-list a:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 .lang-list a[aria-current] { color: var(--text); font-weight: 600; }
 .lang-list .lang-name { flex: 1; }
+/* Small screens: as wide as the window, hung from the header, with rows a finger can hit */
+@media (max-width: 720px) {
+  .lang-menu { position: static; }
+  .lang-list { top: 100%; left: 8px; right: 8px; min-width: 0; transform-origin: top center; }
+  .lang-list a { min-height: 44px; }
+  .lang-list .lang-name { white-space: normal; line-height: 1.25; min-width: 0; }
+}
 .flag { width: 18px; height: 18px; border-radius: 50%; flex: none; object-fit: cover; box-shadow: 0 0 0 1px var(--border); }
 .untranslated {
   margin: 0 0 16px;
