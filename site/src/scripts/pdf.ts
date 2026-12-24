@@ -8,7 +8,7 @@ import regular from "@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf?ur
 import semibold from "@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf?url";
 import logo from "../assets/mbmap-logo.svg?raw";
 import { protocolName } from "../i18n/labels.ts";
-import { AREA_TAG, typeLabel } from "../lib/mbmap.ts";
+import { AREA_TAG, IDENTIFY_FUNCTION, OBJECT_NAME, ROLE_INFO, typeLabel } from "../lib/mbmap.ts";
 import { parseMap, type Register } from "../lib/normalize.ts";
 
 type RGB = [number, number, number];
@@ -31,6 +31,25 @@ const clean = (s: string) =>
     .replace(/[\uFF01-\uFF5E]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .replace(/、/g, ", ")
     .replace(/[\uE000-\uF8FF]/g, "");
+
+/** The parts of the file that the site's own model of a map leaves out. */
+type Enum = string | Record<string, string> | undefined;
+interface Raw {
+  enums?: Record<string, Record<string, string>>;
+  sentinels?: Record<string, Record<string, string>>;
+  function_reads?: { name: string; function: number; description?: string; fields: { name: string; bit?: number; bits?: number; enum?: Enum; description?: string }[] }[];
+  x_alias?: string;
+  registers: {
+    read_alone?: boolean;
+    read_group?: string;
+    parts?: { name: string; offset?: number; length?: number; type?: string; bit?: number; bits?: number; enum?: Enum; description?: string }[];
+  }[];
+}
+
+const FUNCTION_READ: Record<number, string> = { 7: "Read Exception Status" };
+const pairs = (t: Record<string, string> | [string, string][] | undefined) =>
+  (Array.isArray(t) ? t : Object.entries(t ?? {}).sort((a, b) => Number(a[0]) - Number(b[0]))).map(([k, v]) => `${k} = ${v}`).join("; ");
+const bitRange = (bit: number, bits = 1) => (bits > 1 ? `bits ${bit}-${bit + bits - 1}` : `bit ${bit}`);
 
 async function base64(url: string): Promise<string> {
   const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
@@ -62,6 +81,8 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
     logoPng(),
   ]);
   const info = parseMap(text);
+  const raw = JSON.parse(text.replace(/^\uFEFF/, "")) as Raw;
+  const enumText = (e: Enum) => pairs(typeof e === "string" ? raw.enums?.[e] : e);
   const page = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href;
   const site = new URL(page).origin;
 
@@ -114,6 +135,7 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
   write(facts.join("  ·  "), 9, INK, true, 1);
   const others = info.models.filter((m) => m !== info.model);
   if (others.length) write(`Also covers: ${others.join(", ")}`, 8.5, MUTED, false, 1);
+  if (raw.x_alias) write(`Also sold as: ${raw.x_alias}`, 8.5, MUTED, false, 1);
   doc.setFont("Inter", "normal").setFontSize(9);
   y += 2;
   link("Open this map on MBMap", page, M, y);
@@ -134,11 +156,85 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
   });
   const after = () => (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY;
   y = after() + 5;
-  write("Connection values not stated by the map are MBMap's defaults: the device may be configured differently.", 7.5, FAINT, false, 3);
+  write("Connection values not stated by the map are MBMap's defaults: the device may be configured differently.", 7.5, FAINT, false, 1);
+  if (info.maxReadRegisters < 125) write(`This device answers at most ${info.maxReadRegisters} registers in one request.`, 8.5, INK, true, 1);
+  y += 2;
+
+  /** A small titled table for what is not a register: identity, FC07, no-data values. */
+  const block = (title: string, note: string, head: string[], body: string[][]) => {
+    // The title, its note, the head and a first row stay on one page
+    if (y > H - 50) {
+      doc.addPage();
+      y = M + 4;
+    }
+    write(title, 11, INK, true, 1);
+    if (note) write(note, 8, MUTED, false, 1);
+    autoTable(doc, {
+      startY: y,
+      margin: { left: M, right: M, top: M, bottom: 16 },
+      theme: "plain",
+      styles: { font: "Inter", fontSize: 7.5, cellPadding: 1.4, textColor: INK, lineColor: EDGE, lineWidth: { bottom: 0.1 } },
+      headStyles: { fontStyle: "bold", fillColor: SUNKEN, textColor: MUTED },
+      head: [head],
+      body: body.map((row) => row.map(clean)),
+      rowPageBreak: "avoid",
+    });
+    y = after() + 7;
+  };
+  const role = (name?: string) => (name ? (ROLE_INFO[name]?.label ?? name) : "");
+
+  const roled = info.registers.filter((r) => r.role);
+  if (roled.length)
+    block("Identity registers", "Read these to check that the map fits the connected device.", ["Role", "Register", "Address", "Type", "Values"],
+      roled.map((r) => [role(r.role), r.name, `${AREA_TAG[r.area]} ${r.address}`, typeLabel(r), pairs(r.enumTable)]));
+  if (info.identify) {
+    const fn = IDENTIFY_FUNCTION[info.identify.func]!;
+    block(`Identity from the device: ${fn.code} ${fn.name}`, "Answered by unit ID, not by a register address.", ["Role", "Field", "Where", "Values"],
+      info.identify.fields.map((f) => [
+        role(f.role),
+        f.name,
+        f.object != null
+          ? `Object ${f.object}${OBJECT_NAME[f.object] ? ` (${OBJECT_NAME[f.object]})` : ""}`
+          : `Byte ${f.offset}, ${f.type ?? "?"}${f.length != null ? ` × ${f.length}` : ""}`,
+        pairs(f.enumTable),
+      ]));
+  }
+  for (const read of raw.function_reads ?? []) {
+    const code = `FC${String(read.function).padStart(2, "0")}`;
+    block(`${read.name}: ${code} ${FUNCTION_READ[read.function] ?? ""}`, [read.description, "Read only; not a register."].filter(Boolean).join(". "), ["Bits", "Name", "Values"],
+      read.fields.map((f) => [f.bit == null ? "whole byte" : bitRange(f.bit, f.bits), [f.name, f.description].filter(Boolean).join("\n"), enumText(f.enum)]));
+  }
+  if (raw.sentinels)
+    block("Values that mean no data", "A register holding one of these raw values has no reading.", ["Type", "Raw value", "Meaning"],
+      Object.entries(raw.sentinels).flatMap(([type, values]) => Object.entries(values).map(([value, meaning]) => [type, value, meaning])));
+  if (info.registers.length && y > H - 45) {
+    doc.addPage();
+    y = M + 4;
+  }
 
   // Registers, under their groups and in the map's order
   // A group's title is drawn in space above its first register, inside that
   // row, so that a page never ends on a title alone.
+  const details = (r: Register): string[] => {
+    const more = raw.registers[r.i]!;
+    const lines = [
+      r.role ? `Identity: ${role(r.role).toLowerCase()}` : "",
+      r.reference != null ? `Reference value (raw): ${r.reference}` : "",
+      r.firmwareMin || r.firmwareMax ? `Firmware: ${[r.firmwareMin && `from ${r.firmwareMin}`, r.firmwareMax && `up to ${r.firmwareMax}`].filter(Boolean).join(", ")}` : "",
+      more.read_alone ? "Read in a request of its own." : "",
+      more.read_group && !more.read_alone ? `Read only together with the "${more.read_group}" group.` : "",
+      r.comment ?? "",
+    ];
+    if (more.parts?.length) {
+      const bitFields = more.parts[0]!.bit != null;
+      lines.push(bitFields ? "Fields of this word (write the whole word, FC16):" : "Parts of this block (write the whole block, FC16):");
+      for (const p of more.parts) {
+        const at = bitFields ? bitRange(p.bit!, p.bits) : `offset ${p.offset}, ${(p.type ?? "string") === "string" ? `${p.length} registers` : p.type}`;
+        lines.push(`• ${at}: ${[p.name, p.description, enumText(p.enum)].filter(Boolean).join(" · ")}`);
+      }
+    }
+    return lines;
+  };
   const rows: RowInput[] = [];
   const titles = new Map<number, string>();
   let group: string | undefined;
@@ -151,6 +247,7 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
       r.description,
       r.enumTable?.map(([k, v]) => `${k} = ${v}`).join("; "),
       r.writeMin != null || r.writeMax != null ? `Write range: ${r.writeMin ?? "…"} to ${r.writeMax ?? "…"}` : "",
+      ...details(r),
     ].filter((s) => s && s !== r.name);
     const scale = [r.scaleFactor ? `× ${r.scaleFactor}` : r.scale != null && r.scale !== 1 ? `× ${r.scale}` : "", r.offset ? `+ ${r.offset}` : ""].join(" ").trim();
     rows.push([`${AREA_TAG[r.area]} ${r.address}`, clean([r.name, ...extra].join("\n")), typeLabel(r).replace("–", "-"), clean(scale), clean(r.unit ?? ""), r.access]);
