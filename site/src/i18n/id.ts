@@ -438,4 +438,12 @@ export const id: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP, dan RS-485",
   "guide.how-to-find-a-modbus-register-map": "Mencari peta register",
   "guide.is-it-safe-to-write-modbus": "Menulis dengan aman",
+  "d.langHere": "{language} (halaman ini)",
+  "d.langHint": "Peta yang sama, ditulis dalam bahasa lain",
+  "d.langLabel": "Bahasa peta",
+  "d.langNotice": "Peta ini ditulis dalam bahasa {language}: nama, grup, dan deskripsi register dalam bahasa tersebut. Alamat, tipe, dan skala sama seperti pada peta berbahasa Inggris.",
+  "d.langOriginal": "Lihat peta berbahasa Inggris",
+  "d.langSwitchTitle": "Buka peta yang ditulis dalam bahasa {language}",
+  "d.model3d": "Model 3D {name}",
+  "list.alsoIn": "Peta ini juga ditulis dalam {list}",
 };
