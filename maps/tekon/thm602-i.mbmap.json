@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Tekon Electronics",
+  "model": "THM602-I",
+  "vendor_website": "tekonelectronics.com",
+  "description": "In-head thermocouple and mV temperature transmitter with Modbus RTU",
+  "revision": 1,
+  "revised": "2026-12-24",
+  "models": ["THM602-I"],
+  "sources": [
+    {"title": "Thermocouple and mV Modbus Temperature Transmitter THM602-I datasheet", "version": "DS_INHD_THM602-I_E01A", "url": "https://www.tekonelectronics.com/download.php?fd=139&l=en&key=10aaeafa67af27a85ac8b54d4f8a8e6c", "accessed": "2026-12-24", "sha256": "90b1b79f3c969f75b3b583fd3de2f1ba22d1e521d40f21556755c9d7f065a866"}
+  ],
+  "notes": [
+    "Addresses are written as printed in the datasheet, which does not say whether they count from 0 or from 1; they are used here as sent on the wire."
+  ],
+  "x_status": "official",
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "parity": "N",
+  "databits": 8,
+  "stopbits": 2,
+  "byte_order": "big",
+  "word_order": "little",
+  "address_base": 0,
+  "enums": {
+    "sensor_status": {"1": "Reading OK", "2": "Open circuit", "6": "Internal temperature below the minimum", "7": "Internal temperature above the minimum limit (as printed in the datasheet)"},
+    "acquisition": {"2": "Linear voltage", "6": "Thermocouple K", "7": "Thermocouple J", "8": "Thermocouple N", "9": "Thermocouple R", "10": "Thermocouple S", "11": "Thermocouple T", "12": "Thermocouple C"},
+    "format": {"1": "°C", "2": "°F", "3": "K"},
+    "device_model": {"70": "THM602-I"},
+    "system_state": {"1": "Normal running", "2": "Configuration", "3": "Tekon user configuration", "5": "Loading default settings", "255": "Deadlock"}
+  },
+  "registers": [
+    {"name": "Sensor status", "group": "Status", "area": "holding", "address": 13, "type": "uint16", "access": "R", "enum": "sensor_status"},
+    {"name": "External temperature", "group": "Measurements", "area": "holding", "address": 23, "type": "float32", "unit": "°C", "access": "R", "description": "In the unit set by the temperature format register (°C by default)."},
+    {"name": "Internal temperature", "group": "Measurements", "area": "holding", "address": 21, "type": "float32", "unit": "°C", "access": "R", "description": "In the unit set by the temperature format register (°C by default)."},
+    {"name": "External temperature (0.1 resolution)", "group": "Measurements", "area": "holding", "address": 17, "type": "int16", "scale": 0.1, "unit": "°C", "access": "R", "description": "In the unit set by the temperature format register (°C by default)."},
+    {"name": "Internal temperature (0.1 resolution)", "group": "Measurements", "area": "holding", "address": 16, "type": "int16", "scale": 0.1, "unit": "°C", "access": "R", "description": "In the unit set by the temperature format register (°C by default)."},
+    {"name": "Measured voltage", "group": "Measurements", "area": "holding", "address": 19, "type": "float32", "unit": "mV", "access": "R"},
+    {"name": "Acquisition mode", "group": "Configuration", "area": "holding", "address": 15, "type": "uint16", "access": "R", "enum": "acquisition"},
+    {"name": "Temperature format", "group": "Configuration", "area": "holding", "address": 18, "type": "uint16", "access": "R", "enum": "format"},
+    {"name": "Modbus address", "group": "Configuration", "area": "holding", "address": 42, "type": "uint16", "access": "R"},
+    {"name": "Modbus baud rate", "group": "Configuration", "area": "holding", "address": 43, "type": "float32", "unit": "baud", "access": "R"},
+    {"name": "Modbus parity", "group": "Configuration", "area": "holding", "address": 45, "type": "uint16", "access": "R", "description": "Value coding is not given in the datasheet."},
+    {"name": "Modbus stop bits", "group": "Configuration", "area": "holding", "address": 64, "type": "uint16", "access": "R"},
+    {"name": "Device model", "group": "Device", "area": "holding", "address": 54, "type": "uint16", "access": "R", "enum": "device_model", "role": "model", "reference": 70},
+    {"name": "Firmware version, major", "group": "Device", "area": "holding", "address": 56, "type": "uint16", "access": "R", "bit": 8, "bits": 8, "role": "firmware"},
+    {"name": "Firmware version, minor", "group": "Device", "area": "holding", "address": 56, "type": "uint16", "access": "R", "bit": 0, "bits": 8, "role": "firmware"},
+    {"name": "Firmware revision", "group": "Device", "area": "holding", "address": 57, "type": "uint16", "access": "R", "role": "firmware"},
+    {"name": "Hardware version, major", "group": "Device", "area": "holding", "address": 58, "type": "uint16", "access": "R", "bit": 8, "bits": 8},
+    {"name": "Hardware version, minor", "group": "Device", "area": "holding", "address": 58, "type": "uint16", "access": "R", "bit": 0, "bits": 8},
+    {"name": "System state", "group": "Status", "area": "holding", "address": 59, "type": "uint16", "access": "R", "enum": "system_state"}
+  ]
+}

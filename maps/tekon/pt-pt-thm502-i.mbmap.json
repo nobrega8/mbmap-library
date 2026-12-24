@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Tekon Electronics",
+  "model": "THM502-I",
+  "vendor_website": "tekonelectronics.com",
+  "description": "Transmissor de temperatura de cabeça para RTD e resistência, com Modbus RTU",
+  "revision": 1,
+  "revised": "2026-12-24",
+  "models": ["THM502-I"],
+  "sources": [
+    {"title": "RTD and Ohm Modbus Temperature Transmitter THM502-I datasheet", "version": "DS_INHD_THM502-I_E01A", "url": "https://www.tekonelectronics.com/download.php?fd=138&l=en&key=cf099b4beaab52c37a217310ea825e83", "accessed": "2026-12-24", "sha256": "53870139ba06156a481aeddf573f9eabae1bb88a53086a7583e2fd1346566591"}
+  ],
+  "notes": [
+    "Os endereços estão tal como aparecem na folha de dados, que não diz se contam a partir de 0 ou de 1; aqui são usados tal como vão na trama."
+  ],
+  "x_status": "official",
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "parity": "N",
+  "databits": 8,
+  "stopbits": 2,
+  "byte_order": "big",
+  "word_order": "little",
+  "address_base": 0,
+  "enums": {
+    "sensor_status": {"1": "Leitura correta", "2": "Circuito aberto", "3": "Curto-circuito", "6": "Temperatura interna abaixo do mínimo", "7": "Temperatura interna acima do limite (texto da folha de dados: acima do mínimo)"},
+    "acquisition": {"1": "Resistência linear", "3": "PT100 2W", "4": "PT100 3W", "5": "PT100 4W", "13": "PT500 2W", "14": "PT500 3W", "15": "PT500 4W", "16": "PT1000 2W", "17": "PT1000 3W", "18": "PT1000 4W"},
+    "format": {"1": "°C", "2": "°F", "3": "K"},
+    "device_model": {"69": "THM502-I"},
+    "system_state": {"1": "Funcionamento normal", "2": "Configuração", "3": "Configuração de utilizador Tekon", "5": "A carregar as predefinições", "255": "Deadlock"}
+  },
+  "registers": [
+    {"name": "Estado do sensor", "group": "Estado", "area": "holding", "address": 13, "type": "uint16", "access": "R", "enum": "sensor_status"},
+    {"name": "Temperatura externa", "group": "Medições", "area": "holding", "address": 23, "type": "float32", "unit": "°C", "access": "R", "description": "Na unidade definida no registo do formato de temperatura (°C por omissão)."},
+    {"name": "Temperatura interna", "group": "Medições", "area": "holding", "address": 21, "type": "float32", "unit": "°C", "access": "R", "description": "Na unidade definida no registo do formato de temperatura (°C por omissão)."},
+    {"name": "Temperatura externa (resolução 0,1)", "group": "Medições", "area": "holding", "address": 17, "type": "int16", "scale": 0.1, "unit": "°C", "access": "R", "description": "Na unidade definida no registo do formato de temperatura (°C por omissão)."},
+    {"name": "Temperatura interna (resolução 0,1)", "group": "Medições", "area": "holding", "address": 16, "type": "int16", "scale": 0.1, "unit": "°C", "access": "R", "description": "Na unidade definida no registo do formato de temperatura (°C por omissão)."},
+    {"name": "Resistência do sensor", "group": "Medições", "area": "holding", "address": 52, "type": "float32", "unit": "Ω", "access": "R"},
+    {"name": "Modo de aquisição", "group": "Configuração", "area": "holding", "address": 15, "type": "uint16", "access": "R", "enum": "acquisition"},
+    {"name": "Formato de temperatura", "group": "Configuração", "area": "holding", "address": 18, "type": "uint16", "access": "R", "enum": "format"},
+    {"name": "Endereço Modbus", "group": "Configuração", "area": "holding", "address": 42, "type": "uint16", "access": "R"},
+    {"name": "Baud rate Modbus", "group": "Configuração", "area": "holding", "address": 43, "type": "float32", "unit": "baud", "access": "R"},
+    {"name": "Paridade Modbus", "group": "Configuração", "area": "holding", "address": 45, "type": "uint16", "access": "R", "description": "A folha de dados não indica a codificação do valor."},
+    {"name": "Bits de paragem Modbus", "group": "Configuração", "area": "holding", "address": 64, "type": "uint16", "access": "R"},
+    {"name": "Modelo do dispositivo", "group": "Dispositivo", "area": "holding", "address": 54, "type": "uint16", "access": "R", "enum": "device_model", "role": "model", "reference": 69},
+    {"name": "Versão de firmware, principal", "group": "Dispositivo", "area": "holding", "address": 56, "type": "uint16", "access": "R", "bit": 8, "bits": 8, "role": "firmware"},
+    {"name": "Versão de firmware, secundária", "group": "Dispositivo", "area": "holding", "address": 56, "type": "uint16", "access": "R", "bit": 0, "bits": 8, "role": "firmware"},
+    {"name": "Revisão de firmware", "group": "Dispositivo", "area": "holding", "address": 57, "type": "uint16", "access": "R", "role": "firmware"},
+    {"name": "Versão de hardware, principal", "group": "Dispositivo", "area": "holding", "address": 58, "type": "uint16", "access": "R", "bit": 8, "bits": 8},
+    {"name": "Versão de hardware, secundária", "group": "Dispositivo", "area": "holding", "address": 58, "type": "uint16", "access": "R", "bit": 0, "bits": 8},
+    {"name": "Estado do sistema", "group": "Estado", "area": "holding", "address": 59, "type": "uint16", "access": "R", "enum": "system_state"}
+  ]
+}
