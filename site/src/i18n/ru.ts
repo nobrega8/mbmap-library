@@ -453,4 +453,12 @@ export const ru: Partial<Record<keyof typeof en | `${string}.few`, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP и RS-485",
   "guide.how-to-find-a-modbus-register-map": "Как найти карту регистров",
   "guide.is-it-safe-to-write-modbus": "Безопасная запись",
+  "d.langHere": "{language} (эта страница)",
+  "d.langHint": "Та же карта на другом языке",
+  "d.langLabel": "Язык карты",
+  "d.langNotice": "Эта карта составлена на другом языке ({language}): названия, группы и описания регистров даны на нём. Адреса, типы и масштабы те же, что и в английской карте.",
+  "d.langOriginal": "Открыть английскую карту",
+  "d.langSwitchTitle": "Открыть карту на другом языке: {language}",
+  "d.model3d": "3D-модель {name}",
+  "list.alsoIn": "Эта карта есть и на других языках: {list}",
 };
