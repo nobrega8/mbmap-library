@@ -8,7 +8,7 @@ import { registry, libraryFile } from "../lib/registry.ts";
 import { GUIDES } from "../lib/guides.ts";
 import { guideSource } from "../lib/markdown.ts";
 import { localizeUrl } from "../lib/base.ts";
-import { LOCALES, LOCALE_TAG, PROSE_LOCALES, type Locale } from "../i18n/locales.ts";
+import { LOCALES, PROSE_LOCALES, hreflang, type Locale } from "../i18n/locales.ts";
 
 export const GET: APIRoute = ({ site }) => {
   const { devices, translations, manufacturers, commitDate } = registry();
@@ -17,7 +17,7 @@ export const GET: APIRoute = ({ site }) => {
   const page = (at: (l: Locale) => string, lastmod?: string | null, only: readonly Locale[] = LOCALES) =>
     only
       .map((l) => {
-        const links = only.map((o) => `<xhtml:link rel="alternate" hreflang="${LOCALE_TAG[o]}" href="${abs(at(o))}"/>`).join("");
+        const links = only.map((o) => `<xhtml:link rel="alternate" hreflang="${hreflang(o)}" href="${abs(at(o))}"/>`).join("");
         return `<url><loc>${abs(at(l))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${only.length > 1 ? links : ""}</url>`;
       })
       .join("\n");

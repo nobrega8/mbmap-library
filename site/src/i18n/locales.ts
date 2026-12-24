@@ -73,6 +73,9 @@ export const LOCALE_TAG: Record<Locale, string> = {
   km: "km-KH",
 };
 
+/** The `hreflang` of a language: its tag without the `-u-` formatting options, which search engines reject. */
+export const hreflang = (l: Locale): string => LOCALE_TAG[l].split("-u-")[0]!;
+
 export const OG_LOCALE: Record<Locale, string> = {
   en: "en_GB",
   pt: "pt_PT",
