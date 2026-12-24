@@ -1,8 +1,8 @@
 // The languages of the site. English is the default and lives at the root
-// of the site; every other locale lives under its own prefix (/pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/, /sv/, /ro/, /ja/, /vi/).
+// of the site; every other locale lives under its own prefix (/pt/, /zh/, /hi/, /es/, /fr/, /bn/, /ru/, /de/, /tr/, /th/, /hu/, /id/, /nl/, /it/, /pl/, /sv/, /ro/, /ja/, /vi/, /af/).
 // Imports nothing, so the build and the browser scripts can share it.
 
-export const LOCALES = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi"] as const;
+export const LOCALES = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -28,6 +28,7 @@ export const LOCALE_NAME: Record<Locale, string> = {
   ro: "Română",
   ja: "日本語",
   vi: "Tiếng Việt",
+  af: "Afrikaans",
 };
 
 /** The order of the switcher: English, then the others by the name shown (Latin script first, then each other script). */
@@ -58,6 +59,7 @@ export const LOCALE_TAG: Record<Locale, string> = {
   ro: "ro-RO",
   ja: "ja-JP",
   vi: "vi-VN",
+  af: "af-ZA",
 };
 
 export const OG_LOCALE: Record<Locale, string> = {
@@ -81,6 +83,7 @@ export const OG_LOCALE: Record<Locale, string> = {
   ro: "ro_RO",
   ja: "ja_JP",
   vi: "vi_VN",
+  af: "af_ZA",
 };
 
 /** The flag shown next to each language: the file name in site/assets/flags/ (served at /library/assets/flags/<name>.png). */
@@ -105,10 +108,11 @@ export const LOCALE_FLAG: Record<Locale, string> = {
   ro: "romania",
   ja: "japan",
   vi: "vietnam",
+  af: "south-africa",
 };
 
 /** Languages that have the long prose pages (About, Contribute, Specification, Compatibility, Terms, Privacy). */
-export const PROSE_LOCALES: readonly Locale[] = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi"];
+export const PROSE_LOCALES: readonly Locale[] = ["en", "pt", "zh", "hi", "es", "fr", "bn", "ru", "de", "tr", "th", "hu", "id", "nl", "it", "pl", "sv", "ro", "ja", "vi", "af"];
 
 export function isLocale(v: unknown): v is Locale {
   return LOCALES.includes(v as Locale);
