@@ -444,4 +444,5 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP y RS-485",
   "guide.how-to-find-a-modbus-register-map": "Cómo encontrar un mapa de registros",
   "guide.is-it-safe-to-write-modbus": "Escribir con seguridad",
+  "d.model3d": "Modelo 3D de {name}",
 };
