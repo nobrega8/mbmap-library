@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Papouch",
+  "model": "TDS",
+  "models": ["TDS", "TDS-57"],
+  "vendor_website": "papouch.com",
+  "description": "LED numeric displays with RS485",
+  "revision": 1,
+  "revised": "2026-12-24",
+  "source": "Papouch, TDS, Modbus RTU communication protocol",
+  "sources": [
+    {"title": "TDS, Modbus RTU communication protocol", "url": "https://cdn.en.papouch.com/data/user-content/old_eshop/files/TDS/tds-communication-protocol-modbus-rtu.pdf", "accessed": "2026-12-24", "sha256": "babd16a5368040eb7e05790a58dc11351810e37e8044a62ebbbc86b4b7afc787"}
+  ],
+  "notes": [
+    "Automatic brightness and the clock are only on TDS-57.",
+    "Register numbers are those printed in the manual, which counts from 0.",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 49,
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "enums": {
+    "baud": {"3": "1200 Bd", "4": "2400 Bd", "5": "4800 Bd", "6": "9600 Bd", "7": "19200 Bd", "8": "38400 Bd", "9": "57600 Bd", "10": "115200 Bd"},
+    "data_word": {"0": "8N1", "1": "8E1", "2": "8O1", "3": "8N2", "4": "8E2", "5": "8O2"},
+    "protocol": {"1": "Spinel", "2": "Modbus RTU"},
+    "off_on": {"0": "Off", "1": "On"}
+  },
+  "registers": [
+    {"name": "Allow configuration (write 0x00FF)", "group": "Configuration", "area": "holding", "address": 0, "type": "uint16", "access": "W"},
+    {"name": "Modbus address", "group": "Configuration", "area": "holding", "address": 1, "type": "uint16", "access": "RW", "write_min": 1, "write_max": 247},
+    {"name": "Communication speed", "group": "Configuration", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "enum": "baud"},
+    {"name": "Data format", "group": "Configuration", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "enum": "data_word"},
+    {"name": "End of packet delay", "group": "Configuration", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "write_min": 4, "write_max": 100, "description": "In byte times"},
+    {"name": "Communication protocol", "group": "Configuration", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "enum": "protocol"},
+    {"name": "Product type", "group": "Configuration", "area": "holding", "address": 10, "type": "uint16", "access": "W"},
+    {"name": "Serial number", "group": "Configuration", "area": "holding", "address": 11, "type": "uint16", "access": "W"},
+    {"name": "Address by serial number", "group": "Configuration", "area": "holding", "address": 12, "type": "uint16", "access": "W", "description": "Registers 10 to 12 are written together"},
+    {"name": "Display text", "group": "Display", "area": "holding", "address": 100, "type": "string", "access": "RW", "length": 10, "description": "Text registers 100 to 109"},
+    {"name": "Brightness", "group": "Display", "area": "holding", "address": 110, "type": "uint16", "access": "RW"},
+    {"name": "Display validity time", "group": "Display", "area": "holding", "address": 111, "type": "uint16", "access": "RW", "unit": "s"},
+    {"name": "Remaining display time", "group": "Display", "area": "holding", "address": 112, "type": "uint16", "access": "RW", "unit": "s"},
+    {"name": "Displayed number", "group": "Display", "area": "holding", "address": 113, "type": "uint16", "access": "RW", "write_min": 0, "write_max": 9999},
+    {"name": "Colon and additional segments", "group": "Segments", "area": "holding", "address": 114, "type": "uint16", "access": "RW"},
+    {"name": "Character 1 segments", "group": "Segments", "area": "holding", "address": 115, "type": "uint16", "access": "RW"},
+    {"name": "Character 2 segments", "group": "Segments", "area": "holding", "address": 116, "type": "uint16", "access": "RW"},
+    {"name": "Character 3 segments", "group": "Segments", "area": "holding", "address": 117, "type": "uint16", "access": "RW"},
+    {"name": "Character 4 segments", "group": "Segments", "area": "holding", "address": 118, "type": "uint16", "access": "RW"},
+    {"name": "Device time", "group": "Clock", "area": "holding", "address": 119, "type": "uint32", "access": "RW", "description": "NTP format; TDS-57 only"},
+    {"name": "Automatic brightness", "group": "Display", "area": "holding", "address": 121, "type": "uint16", "access": "RW", "enum": "off_on"},
+    {"name": "Automatic brightness minimum", "group": "Display", "area": "holding", "address": 122, "type": "uint16", "access": "RW", "write_min": 6, "write_max": 36},
+    {"name": "Automatic brightness maximum", "group": "Display", "area": "holding", "address": 123, "type": "uint16", "access": "RW", "write_min": 6, "write_max": 36},
+    {"name": "Automatic brightness correction", "group": "Display", "area": "holding", "address": 124, "type": "uint16", "access": "RW", "unit": "%", "write_min": 0, "write_max": 100},
+    {"name": "External temperature", "group": "Measurements", "area": "input", "address": 0, "type": "int16", "access": "R", "unit": "°C", "scale": 0.1}
+  ]
+}
