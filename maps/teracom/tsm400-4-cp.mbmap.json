@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Teracom",
+  "model": "TSM400-4-CP",
+  "models": ["TSM400-4-CP"],
+  "vendor_website": "teracomsystems.com",
+  "description": "Modbus RTU CO2 and barometric pressure sensor",
+  "revision": 1,
+  "revised": "2026-12-24",
+  "source": "Teracom, TSM400-4-CP user manual",
+  "sources": [
+    {"title": "TSM400-4-CP user manual", "url": "https://www.teracomsystems.com/download/tsm400-4-cp-modbus-co2-and-pressure-sensor/", "accessed": "2026-12-24", "sha256": "29138d38ceba66d2bca83a5e15830591c8920060a889b276f54800443ed9c2fc"}
+  ],
+  "notes": [
+    "Addresses are zero-based PDU addresses, as printed in the manual.",
+    "The Data order register (13) selects the word order of 32-bit values; this map assumes the default, most significant word first.",
+    "Unavailable values read as NaN (float), -32768 (int16) or -2147483648 (int32).",
+    "Changes to baud rate and frame format take effect after a power cycle.",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "enums": {
+    "baud": {"2400": "2400", "4800": "4800", "9600": "9600", "19200": "19200", "38400": "38400", "57600": "57600"},
+    "frame": {"1": "E81", "2": "O81", "3": "N81"},
+    "order": {"1": "Most significant word first", "2": "Least significant word first"},
+    "onoff": {"0": "Disabled", "1": "Enabled"},
+    "device": {"200": "TSM400-4-CP"}
+  },
+  "registers": [
+    {"name": "RS-485 address", "group": "Communication", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "write_min": 1, "write_max": 247},
+    {"name": "Baud rate", "group": "Communication", "area": "holding", "address": 11, "type": "uint16", "access": "RW", "enum": "baud"},
+    {"name": "Parity, data and stop bits", "group": "Communication", "area": "holding", "address": 12, "type": "uint16", "access": "RW", "enum": "frame"},
+    {"name": "Data order", "group": "Communication", "area": "holding", "address": 13, "type": "uint16", "access": "RW", "enum": "order"},
+    {"name": "Device code", "group": "Identification", "area": "holding", "address": 14, "type": "uint16", "access": "R", "role": "model", "enum": "device"},
+    {"name": "Firmware version", "group": "Identification", "area": "holding", "address": 15, "type": "uint16", "access": "R", "role": "firmware"},
+    {"name": "CO2", "group": "Measurements", "area": "holding", "address": 106, "type": "float32", "access": "R", "unit": "ppm"},
+    {"name": "Pressure, hPa", "group": "Measurements", "area": "holding", "address": 108, "type": "float32", "access": "R", "unit": "hPa"},
+    {"name": "CO2 (block 200)", "group": "Measurements", "area": "holding", "address": 206, "type": "float32", "access": "R", "unit": "ppm", "description": "Same quantity, block starting at PDU address 200"},
+    {"name": "Pressure, mmHg", "group": "Measurements", "area": "holding", "address": 208, "type": "float32", "access": "R", "unit": "mmHg"},
+    {"name": "CO2 (block 600)", "group": "Measurements", "area": "holding", "address": 603, "type": "uint16", "access": "R", "unit": "ppm", "description": "Same quantity, block starting at PDU address 600"},
+    {"name": "Pressure, hPa (block 600)", "group": "Measurements", "area": "holding", "address": 604, "type": "uint16", "access": "R", "unit": "hPa", "description": "Same quantity, block starting at PDU address 600"},
+    {"name": "CO2 (block 700)", "group": "Measurements", "area": "holding", "address": 703, "type": "uint16", "access": "R", "unit": "ppm", "description": "Same quantity, block starting at PDU address 700"},
+    {"name": "Pressure, mmHg (x100)", "group": "Measurements", "area": "holding", "address": 704, "type": "uint32", "access": "R", "unit": "mmHg", "scale": 0.01, "word_order": "big"},
+    {"name": "Automatic self-calibration (ASC)", "group": "Calibration", "area": "holding", "address": 2002, "type": "uint16", "access": "RW", "enum": "onoff"},
+    {"name": "CO2 multiplier", "group": "Calibration", "area": "holding", "address": 2115, "type": "float32", "access": "RW"},
+    {"name": "CO2 offset", "group": "Calibration", "area": "holding", "address": 2117, "type": "float32", "access": "RW"},
+    {"name": "Pressure multiplier", "group": "Calibration", "area": "holding", "address": 2119, "type": "float32", "access": "RW"},
+    {"name": "Pressure hPa offset", "group": "Calibration", "area": "holding", "address": 2121, "type": "float32", "access": "RW", "unit": "hPa"},
+    {"name": "Pressure mmHg offset", "group": "Calibration", "area": "holding", "address": 2123, "type": "float32", "access": "R", "unit": "mmHg"}
+  ]
+}
