@@ -18,6 +18,20 @@ D1's free plan limits the rows read and written a day for the whole account,
 other databases included. Past it the Worker answers 503 until midnight UTC:
 the site shows no counts and the hits of that time are lost.
 
+## API for other apps
+
+`/v1` lets other apps search the library, download maps and have those downloads
+counted under their name: see [docs/api.md](../../../docs/api.md). Each of them
+is in the totals above and also in `app_downloads`:
+
+```sh
+npx wrangler d1 execute mbmap-downloads --remote \
+  --command "SELECT app, SUM(count) AS total FROM app_downloads GROUP BY app ORDER BY total DESC"
+```
+
+A database made before the API needs the new table: run `schema.sql` again
+before deploying (it only creates what is missing).
+
 ## Switch it on
 
 In this folder:
