@@ -292,6 +292,7 @@ export const ro: Partial<Record<keyof typeof en, string>> = {
   "d.download": "Descarcă .mbmap.json",
   "d.otherFormats": "Alte formate",
   "d.csvDesc": "Toate registrele, cu adresa din hartă și de pe fir, tip, scală și unitate",
+  "d.pdfDesc": "Fișă de tipărit: conexiune, registre, surse",
   "d.haDesc": "Un bloc modbus: pentru configuration.yaml",
   "d.rawJson": "JSON brut",
   "d.viewGithub": "Vezi pe GitHub",

@@ -312,6 +312,7 @@ export const id: Partial<Record<keyof typeof en, string>> = {
   "d.download": "Unduh .mbmap.json",
   "d.otherFormats": "Format lain",
   "d.csvDesc": "Setiap register, dengan alamat peta dan alamat kabel, tipe, skala, dan satuan",
+  "d.pdfDesc": "Lembar siap cetak: koneksi, register, sumber",
   "d.haDesc": "Blok modbus: untuk configuration.yaml",
   "d.rawJson": "JSON mentah",
   "d.viewGithub": "Lihat di GitHub",

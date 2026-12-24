@@ -7,7 +7,7 @@
 //   GET  /counts   ->  {"total": 40, "maps": {"maps/vendor/model.mbmap.json": 12}}
 
 const MAP = /^maps\/[a-z0-9-]+\/[a-z0-9._+-]+\.mbmap\.json$/;
-const FORMATS = new Set(["mbmap.json", "json", "csv", "yaml", "yml", "file", "copy", "github", "ha.yaml"]);
+const FORMATS = new Set(["mbmap.json", "json", "csv", "yaml", "yml", "file", "copy", "github", "ha.yaml", "pdf"]);
 
 // /counts reads every row, and D1's free plan limits the rows read a day by the
 // whole account: an instance of the Worker asks once in five minutes

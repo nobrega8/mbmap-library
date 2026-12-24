@@ -233,7 +233,7 @@ $("raw-copy")!.addEventListener("click", () =>
   if (more) {
     document.addEventListener("click", (e) => { if (!more.contains(e.target as Node)) more.open = false; });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") more.open = false; });
-    more.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setTimeout(() => (more.open = false), 50)));
+    more.querySelectorAll("a, [data-pdf]").forEach((a) => a.addEventListener("click", () => setTimeout(() => (more.open = false), 50)));
   }
 }
 
@@ -248,11 +248,22 @@ $("raw-copy")!.addEventListener("click", () =>
     const done = () => (note.close(), note.classList.remove("closing"));
     setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 230);
   };
-  document.querySelectorAll("a[download]").forEach((a) => a.addEventListener("click", () => note.open || note.showModal()));
+  document.querySelectorAll("a[download], [data-pdf]").forEach((a) => a.addEventListener("click", () => note.open || note.showModal()));
   note.querySelector(".dl-close")!.addEventListener("click", close);
   note.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
   note.addEventListener("cancel", (e) => (e.preventDefault(), close()));
 }
+
+// The PDF is made here and now; its code loads on the first request.
+document.querySelector<HTMLButtonElement>("[data-pdf]")?.addEventListener("click", (e) => {
+  const b = e.currentTarget as HTMLButtonElement;
+  if (b.disabled) return;
+  b.disabled = true;
+  import("./pdf.ts")
+    .then((m) => m.downloadPdf(b.dataset.pdf!, b.dataset.file!))
+    .catch(() => toast(trans("dev.fileFail"), true))
+    .finally(() => (b.disabled = false));
+});
 
 // The 3D model, where the map has one; its code is loaded only then.
 const m3d = document.querySelector<HTMLElement>(".m3d");

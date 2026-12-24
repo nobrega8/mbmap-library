@@ -292,6 +292,7 @@ export const sv: Partial<Record<keyof typeof en, string>> = {
   "d.download": "Ladda ner .mbmap.json",
   "d.otherFormats": "Andra format",
   "d.csvDesc": "Alla register, med kart- och ledningsadress, typ, skala och enhet",
+  "d.pdfDesc": "Utskrivbart blad: anslutning, register, källor",
   "d.haDesc": "Ett modbus:-block för configuration.yaml",
   "d.rawJson": "Rå JSON",
   "d.viewGithub": "Visa på GitHub",

@@ -312,6 +312,7 @@ export const hu: Partial<Record<keyof typeof en, string>> = {
   "d.download": ".mbmap.json letöltése",
   "d.otherFormats": "További formátumok",
   "d.csvDesc": "Minden regiszter a térkép- és a vezetékcímmel, típussal, skálával és egységgel",
+  "d.pdfDesc": "Nyomtatható lap: kapcsolat, regiszterek, források",
   "d.haDesc": "Egy modbus: blokk a configuration.yaml-hoz",
   "d.rawJson": "Nyers JSON",
   "d.viewGithub": "Megtekintés a GitHubon",

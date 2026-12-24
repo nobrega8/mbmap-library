@@ -311,6 +311,7 @@ export const hi: Partial<Record<keyof typeof en, string>> = {
   "d.download": ".mbmap.json डाउनलोड करें",
   "d.otherFormats": "अन्य फ़ॉर्मैट",
   "d.csvDesc": "हर रजिस्टर, मैप और तार के पते, प्रकार, स्केल और इकाई के साथ",
+  "d.pdfDesc": "प्रिंट करने योग्य शीट: कनेक्शन, रजिस्टर, स्रोत",
   "d.haDesc": "configuration.yaml के लिए modbus: ब्लॉक",
   "d.rawJson": "Raw JSON",
   "d.viewGithub": "GitHub पर देखें",

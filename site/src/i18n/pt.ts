@@ -292,6 +292,7 @@ export const pt: Partial<Record<keyof typeof en, string>> = {
   "d.download": "Descarregar .mbmap.json",
   "d.otherFormats": "Outros formatos",
   "d.csvDesc": "Cada registo, com endereço do mapa e do fio, tipo, escala e unidade",
+  "d.pdfDesc": "Folha para imprimir: ligação, registos, fontes",
   "d.haDesc": "Um bloco modbus: para o configuration.yaml",
   "d.rawJson": "JSON em bruto",
   "d.viewGithub": "Ver no GitHub",

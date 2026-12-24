@@ -311,6 +311,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   "d.download": "下载 .mbmap.json",
   "d.otherFormats": "其他格式",
   "d.csvDesc": "每个寄存器，含映射表地址和线路地址、类型、比例和单位",
+  "d.pdfDesc": "可打印文档：连接参数、寄存器、来源",
   "d.haDesc": "用于 configuration.yaml 的 modbus: 配置块",
   "d.rawJson": "原始 JSON",
   "d.viewGithub": "在 GitHub 上查看",

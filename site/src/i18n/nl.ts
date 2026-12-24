@@ -311,6 +311,7 @@ export const nl: Partial<Record<keyof typeof en, string>> = {
   "d.download": ".mbmap.json downloaden",
   "d.otherFormats": "Andere formaten",
   "d.csvDesc": "Elk register, met kaart- en lijnadres, type, schaal en eenheid",
+  "d.pdfDesc": "Printbaar blad: verbinding, registers, bronnen",
   "d.haDesc": "Een modbus:-blok voor configuration.yaml",
   "d.rawJson": "Ruwe JSON",
   "d.viewGithub": "Bekijken op GitHub",

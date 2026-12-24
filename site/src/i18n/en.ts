@@ -311,6 +311,7 @@ export const en = {
   "d.download": "Download .mbmap.json",
   "d.otherFormats": "Other formats",
   "d.csvDesc": "Every register, with map and wire address, type, scale and unit",
+  "d.pdfDesc": "A printable sheet: connection, registers, sources",
   "d.haDesc": "A modbus: block for configuration.yaml",
   "d.rawJson": "Raw JSON",
   "d.viewGithub": "View on GitHub",

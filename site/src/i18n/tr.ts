@@ -312,6 +312,7 @@ export const tr: Partial<Record<keyof typeof en, string>> = {
   "d.download": ".mbmap.json indir",
   "d.otherFormats": "Diğer biçimler",
   "d.csvDesc": "Her register; harita ve hat adresi, tür, ölçek ve birimle",
+  "d.pdfDesc": "Yazdırılabilir sayfa: bağlantı, register'lar, kaynaklar",
   "d.haDesc": "configuration.yaml için bir modbus: bloğu",
   "d.rawJson": "Ham JSON",
   "d.viewGithub": "GitHub'da görüntüle",

@@ -5,7 +5,7 @@ JSON (`copy`) and opening the file on GitHub from a device page (`github`) count
 too.
 
 Every way of taking a map adds to the same total, but the table keeps one number
-per map and type: `mbmap.json`, `csv`, `ha.yaml` (Home Assistant), `copy` and
+per map and type: `mbmap.json`, `csv`, `pdf`, `ha.yaml` (Home Assistant), `copy` and
 `github`. It stores no
 data about visitors. The site shows the count and sends a hit only when it is
 built with `PUBLIC_DOWNLOADS_URL`; without it nothing changes.

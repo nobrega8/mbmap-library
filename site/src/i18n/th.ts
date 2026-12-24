@@ -312,6 +312,7 @@ export const th: Partial<Record<keyof typeof en, string>> = {
   "d.download": "ดาวน์โหลด .mbmap.json",
   "d.otherFormats": "รูปแบบอื่น",
   "d.csvDesc": "ทุกรีจิสเตอร์ พร้อมที่อยู่ในแมปและบนสาย ชนิด สเกล และหน่วย",
+  "d.pdfDesc": "เอกสารสำหรับพิมพ์: การเชื่อมต่อ รีจิสเตอร์ แหล่งที่มา",
   "d.haDesc": "บล็อก modbus: สำหรับ configuration.yaml",
   "d.rawJson": "JSON ดิบ",
   "d.viewGithub": "ดูบน GitHub",
