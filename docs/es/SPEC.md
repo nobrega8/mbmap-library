@@ -608,4 +608,4 @@ Un mapa sin `models`, `firmware_min`, `firmware_max` ni registros de identidad n
 
 ## 10. Archivos antiguos
 
-La versión 1 del formato, basada en CSV, está obsoleta. Los nuevos lectores no necesitan admitirla; los archivos en ese formato pueden convertirse con [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (consulta [legacy/v1](legacy/v1/)).
+La versión 1 del formato, basada en CSV, está obsoleta. Los nuevos lectores no necesitan admitirla; los archivos en ese formato pueden convertirse con [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (consulta [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

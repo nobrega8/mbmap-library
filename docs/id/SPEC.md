@@ -608,4 +608,4 @@ Peta tanpa `models`, `firmware_min`, `firmware_max`, dan register identitas tida
 
 ## 10. File lama
 
-Format versi 1, yang berbasis CSV, sudah usang. Pembaca baru tidak perlu mendukungnya; file dalam format itu dapat dikonversi dengan [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (lihat [legacy/v1](legacy/v1/)).
+Format versi 1, yang berbasis CSV, sudah usang. Pembaca baru tidak perlu mendukungnya; file dalam format itu dapat dikonversi dengan [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (lihat [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

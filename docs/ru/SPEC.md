@@ -608,4 +608,4 @@
 
 ## 10. Старые файлы
 
-Версия 1 формата, основанная на CSV, устарела. Новым читателям не нужно её поддерживать; файлы этого формата можно преобразовать с помощью [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (см. [legacy/v1](legacy/v1/)).
+Версия 1 формата, основанная на CSV, устарела. Новым читателям не нужно её поддерживать; файлы этого формата можно преобразовать с помощью [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (см. [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

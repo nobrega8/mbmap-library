@@ -608,4 +608,4 @@ Kendi donanım yazılımı aralığı olan register'lar (§3.2):
 
 ## 10. Eski dosyalar
 
-CSV tabanlı biçimin 1. sürümü kullanımdan kalkmıştır. Yeni okuyucuların onu desteklemesi gerekmez; bu biçimdeki dosyalar [`tools/migrate/migrate.py`](tools/migrate/migrate.py) ile dönüştürülebilir (bkz. [legacy/v1](legacy/v1/)).
+CSV tabanlı biçimin 1. sürümü kullanımdan kalkmıştır. Yeni okuyucuların onu desteklemesi gerekmez; bu biçimdeki dosyalar [`tools/migrate/migrate.py`](tools/migrate/migrate.py) ile dönüştürülebilir (bkz. [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

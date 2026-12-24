@@ -608,4 +608,4 @@ Une carte sans `models`, `firmware_min`, `firmware_max` ni registres d’identit
 
 ## 10. Anciens fichiers
 
-La version 1 du format, fondée sur le CSV, est obsolète. Les nouveaux lecteurs n’ont pas besoin de la prendre en charge ; les fichiers de ce format peuvent être convertis avec [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (voir [legacy/v1](legacy/v1/)).
+La version 1 du format, fondée sur le CSV, est obsolète. Les nouveaux lecteurs n’ont pas besoin de la prendre en charge ; les fichiers de ce format peuvent être convertis avec [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (voir [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

@@ -608,4 +608,4 @@ A `models`, `firmware_min`, `firmware_max` és azonosító regiszterek nélküli
 
 ## 10. Régebbi fájlok
 
-A formátum CSV-n alapuló 1. verziója elavult. Az új olvasóknak nem kell támogatniuk; az ilyen formátumú fájlok a [`tools/migrate/migrate.py`](tools/migrate/migrate.py) segítségével alakíthatók át (lásd a [legacy/v1](legacy/v1/) mappát).
+A formátum CSV-n alapuló 1. verziója elavult. Az új olvasóknak nem kell támogatniuk; az ilyen formátumú fájlok a [`tools/migrate/migrate.py`](tools/migrate/migrate.py) segítségével alakíthatók át (lásd a [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1) mappát).

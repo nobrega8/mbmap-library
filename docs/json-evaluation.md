@@ -1,6 +1,6 @@
 # JSON as a format for `.mbmap` maps
 
-> Decision record, October 2026. The current format is in [SPEC.md](../SPEC.md); the deprecated CSV format and its conversion are in [legacy/v1](../legacy/v1/).
+> Decision record, October 2026. The current format is in [SPEC.md](../SPEC.md); the deprecated CSV format and its conversion are in [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1).
 
 Evaluation for [issue #5](https://github.com/nobrega8/mbmap-library/issues/5): should the CSV-based format (version 1) stay, gain a JSON encoding, or give way to JSON in a new version?
 
@@ -79,4 +79,4 @@ This is where CSV is better, and the reason version 1 is not dropped in a hurry.
 2. Modbench reads version 2 (and keeps version 1) *(done)*.
 3. `validate.py` checks version 2 files with the same codes; `tests/` gains version 2 fixtures *(done)*.
 4. The library is converted in one commit with `migrate.py`; `build_index.py` indexes `.mbmap.json`; CONTRIBUTING.md documents the spreadsheet → CSV → `migrate.py` path for new maps *(done)*.
-5. Version 2 becomes SPEC.md; version 1 moves to legacy/v1 *(done)*.
+5. Version 2 becomes SPEC.md; version 1 moves to legacy/v1, now on the [`legacy` branch](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1) *(done)*.

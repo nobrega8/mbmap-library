@@ -9,6 +9,10 @@ from the original and from the result: metadata with its defaults, enum and
 sentinel tables, and every register with byte order, enum and reference
 resolved. If the `jsonschema` package is installed, every result is also
 checked against schema/mbmap-2.schema.json.
+
+The version 1 files live on the `legacy` branch. Without them only the schema
+is checked:
+    git restore --source=origin/legacy -- legacy
 """
 
 from __future__ import annotations
@@ -188,7 +192,9 @@ def main() -> int:
     # The version 2 example is the tool's output for the version 1 example.
     example = LEGACY / "examples" / "example-corp" / "em-100.mbmap"
     prototype = ROOT / "examples" / "example-corp" / "em-100.mbmap.json"
-    if prototype.read_text(encoding="utf-8") != dumps(migrate_text(example.read_text(encoding="utf-8"))):
+    if not example.is_file():
+        print("skipped the version 1 files: on the legacy branch")
+    elif prototype.read_text(encoding="utf-8") != dumps(migrate_text(example.read_text(encoding="utf-8"))):
         failures += 1
         print(f"FAIL {prototype.relative_to(ROOT).as_posix()}: out of date, run python tools/migrate/migrate.py {example.relative_to(ROOT).as_posix()}")
 

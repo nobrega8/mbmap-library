@@ -608,4 +608,4 @@
 
 ## 10. ไฟล์รุ่นเก่า
 
-รูปแบบเวอร์ชัน 1 ซึ่งอิง CSV เลิกใช้แล้ว ผู้อ่านใหม่ไม่ต้องรองรับ ไฟล์ในรูปแบบนั้นแปลงได้ด้วย [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (ดู [legacy/v1](legacy/v1/))
+รูปแบบเวอร์ชัน 1 ซึ่งอิง CSV เลิกใช้แล้ว ผู้อ่านใหม่ไม่ต้องรองรับ ไฟล์ในรูปแบบนั้นแปลงได้ด้วย [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (ดู [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1))

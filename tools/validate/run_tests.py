@@ -2,6 +2,9 @@
 """Check tools/validate/validate.py against the fixtures in tests/ (format version 2)
 and legacy/v1/tests/ (the deprecated version 1).
 
+The version 1 files live on the `legacy` branch. To test that version too:
+    git restore --source=origin/legacy -- legacy
+
 Usage: python tools/validate/run_tests.py
 
 Each entry in a suite's expected.json lists the (location, code) pairs a
@@ -58,6 +61,9 @@ def run_suite(root: Path) -> tuple[int, int]:
 def main() -> int:
     failures = total = 0
     for suite in SUITES:
+        if not suite.is_dir():
+            print(f"skipped {suite.relative_to(REPO).as_posix()}: on the legacy branch")
+            continue
         f, n = run_suite(suite)
         failures += f
         total += n

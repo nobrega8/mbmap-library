@@ -608,4 +608,4 @@
 
 ## 10. 旧文件
 
-基于 CSV 的第 1 版格式已被弃用。新的读取方无需支持它；该格式的文件可以用 [`tools/migrate/migrate.py`](tools/migrate/migrate.py) 转换（见 [legacy/v1](legacy/v1/)）。
+基于 CSV 的第 1 版格式已被弃用。新的读取方无需支持它；该格式的文件可以用 [`tools/migrate/migrate.py`](tools/migrate/migrate.py) 转换（见 [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)）。

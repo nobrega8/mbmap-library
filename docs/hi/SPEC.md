@@ -608,4 +608,4 @@
 
 ## 10. पुरानी फ़ाइलें
 
-फ़ॉर्मैट का संस्करण 1, जो CSV पर आधारित था, अप्रचलित है। नए रीडरों को उसका समर्थन करने की ज़रूरत नहीं; उस फ़ॉर्मैट की फ़ाइलें [`tools/migrate/migrate.py`](tools/migrate/migrate.py) से बदली जा सकती हैं (देखें [legacy/v1](legacy/v1/))।
+फ़ॉर्मैट का संस्करण 1, जो CSV पर आधारित था, अप्रचलित है। नए रीडरों को उसका समर्थन करने की ज़रूरत नहीं; उस फ़ॉर्मैट की फ़ाइलें [`tools/migrate/migrate.py`](tools/migrate/migrate.py) से बदली जा सकती हैं (देखें [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1))।

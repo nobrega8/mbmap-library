@@ -608,4 +608,4 @@ Eine Map ohne `models`, `firmware_min`, `firmware_max` und Identitätsregister w
 
 ## 10. Ältere Dateien
 
-Version 1 des Formats, auf CSV beruhend, ist veraltet. Neue Leser müssen sie nicht unterstützen; Dateien in diesem Format lassen sich mit [`tools/migrate/migrate.py`](tools/migrate/migrate.py) umwandeln (siehe [legacy/v1](legacy/v1/)).
+Version 1 des Formats, auf CSV beruhend, ist veraltet. Neue Leser müssen sie nicht unterstützen; Dateien in diesem Format lassen sich mit [`tools/migrate/migrate.py`](tools/migrate/migrate.py) umwandeln (siehe [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

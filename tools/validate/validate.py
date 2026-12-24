@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate .mbmap.json maps against SPEC.md.
 
-Files of the deprecated version 1 (.mbmap, legacy/v1/SPEC.md) are also
+Files of the deprecated version 1 (.mbmap, legacy/v1/SPEC.md on the legacy branch) are also
 read, so they can be checked before tools/migrate/migrate.py converts them.
 
 Usage: python tools/validate/validate.py [PATH ...]   (defaults to maps/ and examples/)

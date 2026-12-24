@@ -608,4 +608,4 @@ Een kaart zonder `models`, `firmware_min`, `firmware_max` en identiteitsregister
 
 ## 10. Oudere bestanden
 
-Versie 1 van het formaat, gebaseerd op CSV, is verouderd. Nieuwe lezers hoeven het niet te ondersteunen; bestanden in dat formaat kunnen worden omgezet met [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (zie [legacy/v1](legacy/v1/)).
+Versie 1 van het formaat, gebaseerd op CSV, is verouderd. Nieuwe lezers hoeven het niet te ondersteunen; bestanden in dat formaat kunnen worden omgezet met [`tools/migrate/migrate.py`](tools/migrate/migrate.py) (zie [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1)).

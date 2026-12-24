@@ -608,4 +608,4 @@
 
 ## 10. পুরনো ফাইল
 
-CSV-ভিত্তিক ফরম্যাটের সংস্করণ 1 অচল ঘোষিত। নতুন রিডারকে তা সমর্থন করতে হবে না; ওই ফরম্যাটের ফাইল [`tools/migrate/migrate.py`](tools/migrate/migrate.py) দিয়ে রূপান্তর করা যায় (দেখুন [legacy/v1](legacy/v1/))।
+CSV-ভিত্তিক ফরম্যাটের সংস্করণ 1 অচল ঘোষিত। নতুন রিডারকে তা সমর্থন করতে হবে না; ওই ফরম্যাটের ফাইল [`tools/migrate/migrate.py`](tools/migrate/migrate.py) দিয়ে রূপান্তর করা যায় (দেখুন [legacy/v1](https://github.com/nobrega8/mbmap-library/tree/legacy/legacy/v1))।
