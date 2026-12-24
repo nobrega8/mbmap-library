@@ -52,8 +52,8 @@ The maps in this library say how far they can be trusted in `x_status`. It is no
 ```mermaid
 pie showData
     title Maps by status
-    "Verified" : 28
-    "Official" : 869
+    "Verified" : 29
+    "Official" : 868
     "Unofficial" : 54
 ```
 <!-- status-chart:end -->
