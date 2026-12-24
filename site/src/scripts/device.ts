@@ -260,7 +260,7 @@ document.querySelector<HTMLButtonElement>("[data-pdf]")?.addEventListener("click
   if (b.disabled) return;
   b.disabled = true;
   import("./pdf.ts")
-    .then((m) => m.downloadPdf(b.dataset.pdf!, b.dataset.file!))
+    .then((m) => m.downloadPdf(b.dataset.pdf!, b.dataset.file!, b.dataset.icon))
     .catch(() => toast(trans("dev.fileFail"), true))
     .finally(() => (b.disabled = false));
 });

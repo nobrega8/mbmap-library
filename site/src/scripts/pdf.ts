@@ -3,11 +3,12 @@
 // The document is in English, like the data it holds.
 
 import { jsPDF } from "jspdf";
-import { autoTable, type RowInput } from "jspdf-autotable";
+import { autoTable, type CellHookData, type RowInput } from "jspdf-autotable";
 import regular from "@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf?url";
 import semibold from "@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf?url";
 import logo from "../assets/mbmap-logo.svg?raw";
 import { protocolName } from "../i18n/labels.ts";
+import { href } from "../lib/base.ts";
 import { AREA_TAG, IDENTIFY_FUNCTION, OBJECT_NAME, ROLE_INFO, typeLabel } from "../lib/mbmap.ts";
 import { parseMap, type Register } from "../lib/normalize.ts";
 
@@ -22,7 +23,11 @@ const LINK: RGB = [20, 90, 200];
 const STATUS = { verified: "Verified on a device", official: "From the manufacturer's documentation", unofficial: "Unofficial source" };
 /** Height of a group's title, in mm */
 const BAND = 6;
+/** Corner radius of cards and of table heads, in mm, as the site rounds its own */
+const CARD = 3;
+const CHIP = 1.8;
 const REPO = "https://github.com/nobrega8/mbmap-library";
+const MODBENCH_URL = "https://github.com/nobrega8/modbench";
 
 /** Inter has no CJK: fullwidth punctuation becomes its ASCII twin, and the
     private-use characters some manuals carry are dropped. */
@@ -70,8 +75,30 @@ async function logoPng(): Promise<string> {
   return canvas.toDataURL("image/png");
 }
 
-export async function downloadPdf(mapUrl: string, fileName: string): Promise<void> {
-  const [text, r400, r600, mark] = await Promise.all([
+/** An icon of the site (ICO, SVG, PNG…) as a square PNG, or nothing if the
+    browser cannot read it: the document is complete without it. */
+async function iconPng(url?: string): Promise<string | null> {
+  if (!url) return null;
+  const img = new Image();
+  img.src = url;
+  try {
+    await img.decode();
+  } catch {
+    return null;
+  }
+  const SIZE = 192;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = SIZE;
+  // An SVG may state no size of its own: it then fills the square
+  const w = img.naturalWidth || SIZE;
+  const h = img.naturalHeight || SIZE;
+  const k = SIZE / Math.max(w, h);
+  canvas.getContext("2d")!.drawImage(img, (SIZE - w * k) / 2, (SIZE - h * k) / 2, w * k, h * k);
+  return canvas.toDataURL("image/png");
+}
+
+export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?: string): Promise<void> {
+  const [text, r400, r600, mark, maker, modbench] = await Promise.all([
     fetch(mapUrl).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.text();
@@ -79,6 +106,8 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
     base64(regular),
     base64(semibold),
     logoPng(),
+    iconPng(vendorIcon),
+    iconPng(href("/img/modbench-icon.svg")),
   ]);
   const info = parseMap(text);
   const raw = JSON.parse(text.replace(/^\uFEFF/, "")) as Raw;
@@ -123,7 +152,11 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
   link(new URL(site).host, site, W - M - doc.getTextWidth(new URL(site).host), 12, [255, 255, 255]);
 
   y = 31;
-  write(info.vendor, 12, MUTED, false, 3.5);
+  if (maker) {
+    doc.addImage(maker, "PNG", M, y - 4.6, 6, 6);
+    doc.setFont("Inter", "normal").setFontSize(12).setTextColor(...MUTED).text(clean(info.vendor), M + 8, y);
+    y += 12 * 0.46 + 3.5;
+  } else write(info.vendor, 12, MUTED, false, 3.5);
   write(info.model, 22, INK, true, 2);
   if (info.description) write(info.description, 10, MUTED, false, 2);
   const facts = [
@@ -149,8 +182,14 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
     margin: { left: M, right: M },
     theme: "plain",
     styles: { font: "Inter", fontSize: 8, cellPadding: 1.6, textColor: INK },
-    headStyles: { fontStyle: "normal", textColor: MUTED, fillColor: SUNKEN },
-    bodyStyles: { fontStyle: "bold", fillColor: SUNKEN, fontSize: 10 },
+    headStyles: { fontStyle: "normal", textColor: MUTED },
+    bodyStyles: { fontStyle: "bold", fontSize: 10 },
+    willDrawCell: (data) => {
+      // Drawn once, before the first cell, so that no text is painted over
+      if (data.section !== "head" || data.column.index !== 0) return;
+      const height = data.row.height + data.table.body[0]!.height;
+      doc.setFillColor(...SUNKEN).roundedRect(M, data.cell.y, W - 2 * M, height, CARD, CARD, "F");
+    },
     head: [["Protocol", "Unit ID", "TCP port", "Serial", "Bytes", "Words", "Addresses"]],
     body: [[protocolName("en", info.protocol), info.unitId, info.port, `${info.baudrate} ${info.databits}${info.parity}${info.stopbits}`, order(info.byteOrder), order(info.wordOrder), `${info.addressBase}-based`].map(String)],
   });
@@ -160,6 +199,56 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
   if (info.maxReadRegisters < 125) write(`This device answers at most ${info.maxReadRegisters} registers in one request.`, 8.5, INK, true, 1);
   y += 2;
 
+  // Contents: the sections of the document and, under the registers, the table's
+  // groups. Their lines are reserved here, ahead of the text, and written at the
+  // end, when the page of each is known.
+  type Entry = { key: string; title: string; page: number; x: number; y: number; w: number };
+  const contents: Entry[] = [];
+  const targets = new Map<string, { page: number; y: number }>();
+  const anchor = (key: string, at = y) => {
+    if (!targets.has(key)) targets.set(key, { page: doc.getCurrentPageInfo().pageNumber, y: at });
+  };
+  const readTitle = (read: NonNullable<Raw["function_reads"]>[number]) => `${read.name}: FC${String(read.function).padStart(2, "0")} ${FUNCTION_READ[read.function] ?? ""}`.trim();
+  const identifyFn = info.identify && IDENTIFY_FUNCTION[info.identify.func]!;
+  const identifyTitle = identifyFn ? `Identity from the device: ${identifyFn.code} ${identifyFn.name}` : "";
+  const sections = [
+    info.registers.some((r) => r.role) && "Identity registers",
+    identifyTitle,
+    ...(raw.function_reads ?? []).map(readTitle),
+    raw.sentinels && "Values that mean no data",
+    info.registers.length && "Registers",
+    (info.sources.length || info.notes.length) && "Sources and notes",
+  ].filter(Boolean) as string[];
+  // A group that comes back further down the table is listed once, where it starts
+  const groups = [...new Set(info.registers.map((r) => r.group).filter(Boolean) as string[])];
+  const LINE = 4.6;
+  const newPage = () => {
+    doc.addPage();
+    y = M + 4;
+  };
+  const place = (key: string, title: string, x: number, at: number, w: number) => contents.push({ key, title, page: doc.getCurrentPageInfo().pageNumber, x, y: at, w });
+  if (sections.length + groups.length > 1) {
+    if (y > H - 45) newPage();
+    write("Contents", 11, INK, true, 2);
+    for (const title of sections) {
+      if (y > H - 20) newPage();
+      place(title, title, M, y, W - 2 * M);
+      y += LINE;
+      if (title !== "Registers") continue;
+      // The groups, in two columns read down and then across
+      const col = (W - 2 * M - 6) / 2;
+      for (let i = 0; i < groups.length; ) {
+        if (y > H - 20) newPage();
+        const room = Math.floor((H - 20 - y) / LINE) + 1;
+        const rows = Math.min(room, Math.ceil((groups.length - i) / 2));
+        groups.slice(i, i + 2 * rows).forEach((g, k) => place(`group:${g}`, g, M + 5 + Math.floor(k / rows) * (col + 1), y + (k % rows) * LINE, col - 5));
+        y += rows * LINE;
+        i += 2 * rows;
+      }
+    }
+    y += 5;
+  }
+
   /** A small titled table for what is not a register: identity, FC07, no-data values. */
   const block = (title: string, note: string, head: string[], body: string[][]) => {
     // The title, its note, the head and a first row stay on one page
@@ -167,6 +256,7 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
       doc.addPage();
       y = M + 4;
     }
+    anchor(title, y - 4);
     write(title, 11, INK, true, 1);
     if (note) write(note, 8, MUTED, false, 1);
     autoTable(doc, {
@@ -174,12 +264,17 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
       margin: { left: M, right: M, top: M, bottom: 16 },
       theme: "plain",
       styles: { font: "Inter", fontSize: 7.5, cellPadding: 1.4, textColor: INK, lineColor: EDGE, lineWidth: { bottom: 0.1 } },
-      headStyles: { fontStyle: "bold", fillColor: SUNKEN, textColor: MUTED },
+      headStyles: { fontStyle: "bold", fillColor: false, textColor: MUTED, lineWidth: 0 },
+      willDrawCell: headStrip(SUNKEN),
       head: [head],
       body: body.map((row) => row.map(clean)),
       rowPageBreak: "avoid",
     });
     y = after() + 7;
+  };
+  /** A table's head row as one rounded strip, drawn before its first cell. */
+  const headStrip = (color: RGB) => (data: CellHookData) => {
+    if (data.section === "head" && data.column.index === 0) doc.setFillColor(...color).roundedRect(M, data.cell.y, W - 2 * M, data.row.height, CHIP, CHIP, "F");
   };
   const role = (name?: string) => (name ? (ROLE_INFO[name]?.label ?? name) : "");
 
@@ -188,8 +283,7 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
     block("Identity registers", "Read these to check that the map fits the connected device.", ["Role", "Register", "Address", "Type", "Values"],
       roled.map((r) => [role(r.role), r.name, `${AREA_TAG[r.area]} ${r.address}`, typeLabel(r), pairs(r.enumTable)]));
   if (info.identify) {
-    const fn = IDENTIFY_FUNCTION[info.identify.func]!;
-    block(`Identity from the device: ${fn.code} ${fn.name}`, "Answered by unit ID, not by a register address.", ["Role", "Field", "Where", "Values"],
+    block(identifyTitle, "Answered by unit ID, not by a register address.", ["Role", "Field", "Where", "Values"],
       info.identify.fields.map((f) => [
         role(f.role),
         f.name,
@@ -200,8 +294,7 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
       ]));
   }
   for (const read of raw.function_reads ?? []) {
-    const code = `FC${String(read.function).padStart(2, "0")}`;
-    block(`${read.name}: ${code} ${FUNCTION_READ[read.function] ?? ""}`, [read.description, "Read only; not a register."].filter(Boolean).join(". "), ["Bits", "Name", "Values"],
+    block(readTitle(read), [read.description, "Read only; not a register."].filter(Boolean).join(". "), ["Bits", "Name", "Values"],
       read.fields.map((f) => [f.bit == null ? "whole byte" : bitRange(f.bit, f.bits), [f.name, f.description].filter(Boolean).join("\n"), enumText(f.enum)]));
   }
   if (raw.sentinels)
@@ -241,7 +334,7 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
   for (const r of info.registers as Register[]) {
     if (r.group !== group) {
       group = r.group;
-      if (group) titles.set(rows.length, clean(group));
+      if (group) titles.set(rows.length, group);
     }
     const extra = [
       r.description,
@@ -257,7 +350,8 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
     margin: { left: M, right: M, top: M, bottom: 16 },
     theme: "plain",
     styles: { font: "Inter", fontSize: 7.5, cellPadding: 1.4, textColor: INK, lineColor: EDGE, lineWidth: { bottom: 0.1 }, overflow: "linebreak" },
-    headStyles: { fontStyle: "bold", fillColor: INK, textColor: [255, 255, 255] },
+    headStyles: { fontStyle: "bold", fillColor: false, textColor: [255, 255, 255], lineWidth: 0 },
+    willDrawCell: headStrip(INK),
     columnStyles: {
       0: { cellWidth: 21, font: "courier" },
       2: { cellWidth: 27, font: "courier" },
@@ -271,16 +365,23 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
       if (data.section === "body" && titles.has(data.row.index)) data.cell.styles.cellPadding = { top: BAND + 1.4, bottom: 1.4, left: 1.4, right: 1.4 };
     },
     didDrawCell: (data) => {
+      if (data.section === "body" && data.column.index === 0) {
+        if (data.row.index === 0) anchor("Registers", data.cell.y - 8);
+        const starts = titles.get(data.row.index);
+        if (starts) anchor(`group:${starts}`, data.cell.y - 8);
+      }
       const title = data.section === "body" && data.column.index === 0 && titles.get(data.row.index);
       if (!title) return;
-      doc.setFillColor(...SUNKEN).rect(M, data.cell.y, W - 2 * M, BAND, "F");
-      doc.setFont("Inter", "bold").setFontSize(7.5).setTextColor(...INK).text(title, M + 1.4, data.cell.y + 4.1);
+      doc.setFillColor(...SUNKEN).roundedRect(M, data.cell.y + 0.6, W - 2 * M, BAND - 0.6, CHIP, CHIP, "F");
+      doc.setFont("Inter", "bold").setFontSize(7.5).setTextColor(...INK).text(clean(title), M + 2, data.cell.y + 4.4);
     },
     rowPageBreak: "avoid",
   });
   y = after() + 8;
 
   if (info.sources.length || info.notes.length) {
+    if (y > H - 30) newPage();
+    anchor("Sources and notes", y - 4);
     write("Sources and notes", 11, INK, true, 2);
     for (const s of info.sources) {
       write([s.title, s.version, s.date, s.accessed && `accessed ${s.accessed}`].filter(Boolean).join(" · "), 8.5, INK, false, 0.5);
@@ -291,6 +392,38 @@ export async function downloadPdf(mapUrl: string, fileName: string): Promise<voi
       }
     }
     for (const n of info.notes) write(n, 8.5, MUTED, false, 1.5);
+  }
+
+  // The document ends with Modbench, which opens the file it describes
+  const AD = 30;
+  if (y + AD > H - 18) {
+    doc.addPage();
+    y = M + 4;
+  } else y += 4;
+  doc.setFillColor(...SUNKEN).roundedRect(M, y, W - 2 * M, AD, CARD, CARD, "F");
+  const left = modbench ? M + 26 : M + 6;
+  if (modbench) doc.addImage(modbench, "PNG", M + 6, y + 8, 14, 14);
+  doc.setFont("Inter", "bold").setFontSize(12).setTextColor(...INK).text("Open this map in Modbench and start reading", left, y + 9);
+  doc.setFont("Inter", "normal").setFontSize(8.5).setTextColor(...MUTED);
+  doc.text(
+    doc.splitTextToSize("A free Modbus TCP/RTU client for Windows, Linux and macOS. It downloads this registry directly and reads and writes a device by register name.", W - M - 6 - left) as string[],
+    left,
+    y + 14.5,
+  );
+  doc.setFont("Inter", "bold").setFontSize(9);
+  link("Get Modbench", MODBENCH_URL, left, y + 25.5);
+  doc.link(M, y, W - 2 * M, AD, { url: MODBENCH_URL });
+
+  for (const e of contents) {
+    const to = targets.get(e.key);
+    if (!to) continue;
+    doc.setPage(e.page);
+    const sub = e.key.startsWith("group:");
+    doc.setFont("Inter", sub ? "normal" : "bold").setFontSize(sub ? 8 : 8.5).setTextColor(...(sub ? MUTED : INK));
+    const [first = "", ...more] = doc.splitTextToSize(clean(e.title), e.w - 10) as string[];
+    doc.text(more.length ? `${first.trimEnd()}…` : first, e.x, e.y);
+    doc.text(String(to.page), e.x + e.w, e.y, { align: "right" });
+    doc.link(e.x, e.y - 3.2, e.w, LINE, { pageNumber: to.page, magFactor: "XYZ", top: Math.max(0, to.y), left: 0, zoom: 0 });
   }
 
   const pages = doc.getNumberOfPages();

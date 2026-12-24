@@ -6,6 +6,7 @@ import { accessName, areaName, parityName, protocolName, roleLabel as roleLabelO
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
+import { vendorIconUrl } from "../../lib/vendor-icons.ts";
 import VendorTile from "../../components/VendorTile.astro";
 import { type Device, modelFile, otherModels as others, rawUrl, registry } from "../../lib/registry.ts";
 import { REGISTER_COLUMNS, REGISTER_PAGE, registerRow, registerRows, roleTitle } from "../../lib/register-row.ts";
@@ -125,6 +126,7 @@ const where = (f: NonNullable<typeof identify>["fields"][number]) =>
 const labels = (tbl: [string, string][]) =>
   tbl.slice(0, 3).map(([k, v]) => `${k} = ${v}`).join(", ") + (tbl.length > 3 ? `, ${translate(locale, "d.moreN", { n: tbl.length - 3 })}` : "");
 
+const vendorIcon = await vendorIconUrl(d.vendorSlug);
 const statusNote = d.status ? statusLong(locale, d.status) : t("d.unreadStatus");
 const groups = [...d.groups].sort((a, b) => a.localeCompare(b, LOCALE_TAG[locale], { numeric: true }));
 const accessCounts = { R: 0, W: 0, RW: 0 };
@@ -182,7 +184,7 @@ for (const r of info.registers) accessCounts[r.access]++;
                 </li>
               ))}
               <li>
-                <button type="button" data-pdf={fileUrl} data-file={`${stem}.pdf`} data-track="pdf">
+                <button type="button" data-pdf={fileUrl} data-file={`${stem}.pdf`} data-icon={vendorIcon} data-track="pdf">
                   <Icon name="fileType" size={18} />
                   <strong>PDF</strong>
                   <small>{t("d.pdfDesc")}</small>
