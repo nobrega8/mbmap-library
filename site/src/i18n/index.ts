@@ -20,9 +20,10 @@ import { it } from "./it.ts";
 import { pl } from "./pl.ts";
 import { sv } from "./sv.ts";
 import { ro } from "./ro.ts";
+import { ja } from "./ja.ts";
 
 export type Key = keyof typeof en;
-const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl, sv, ro };
+const DICT: Record<Locale, Partial<Record<Key, string>>> = { en, pt, zh, hi, es, fr, bn, ru, de, tr, th, hu, id, nl, it, pl, sv, ro, ja };
 
 export type Vars = Record<string, string | number>;
 
@@ -54,8 +55,8 @@ export function pluralKey(locale: Locale, n: number, base: string): Key {
 /** "3 devices": the noun is a key with "one" and "many" forms (key.one, key.many; Russian and Polish also key.few). */
 export function count(locale: Locale, n: number, base: string): string {
   const num = n.toLocaleString(LOCALE_TAG[locale]);
-  // Chinese puts no space between the number and the measure word.
-  return `${num}${locale === "zh" ? "" : " "}${translate(locale, pluralKey(locale, n, base))}`;
+  // Chinese and Japanese put no space between the number and the measure word.
+  return `${num}${locale === "zh" || locale === "ja" ? "" : " "}${translate(locale, pluralKey(locale, n, base))}`;
 }
 
 /** The dictionary of a language as it goes to the browser scripts. */

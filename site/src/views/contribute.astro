@@ -237,6 +237,16 @@ const cardsRo = {
   docs: { title: "Îmbunătățiți documentația", text: "Întrebări despre format, idei pentru el sau o unealtă care citește fișiere .mbmap: porniți o discuție ori propuneți o modificare a documentației.", links: ["Puneți o întrebare", "Propuneți o idee", "Prezentați o unealtă"] },
 } as const;
 
+// Japanese text of the cards, in the order of `cards`.
+const cardsJa = {
+  add: { title: "新しいデバイスを追加する", text: "メーカーの公開資料からマップを作成し、バリデーターで確認して、プルリクエストを作成してください。", links: ["マップの追加方法", "サンプルマップ"] },
+  request: { title: "デバイスをリクエストする", text: "自分でマップを作れない場合はリクエストしてください。メーカーの Modbus 資料へのリンクがあると助かります。", links: ["マップをリクエスト"] },
+  verify: { title: "実機でマップを検証する", text: "マップを使ってデバイスを読み取り、表示部の値と比較してください。マップの作者でなくても、良い結果も悪い結果も報告してください。", links: ["テスト結果を報告", "確認する項目"] },
+  correct: { title: "誤ったデータを報告・修正する", text: "アドレス、型、スケール、バイト順が間違っていますか？各デバイスページには、GitHub でファイルを編集してプルリクエストを作成する「修正を提案」と、「問題を報告」があります。", links: ["マップを変更する", "未解決の issue"] },
+  check: { title: "非公式マップを確認する", text: "変換されたマップをメーカーのマニュアルと比較し、誤りを直して、使った文書を記録してください。それで公式マップになります。", links: ["確認の方法", "非公式マップ"] },
+  docs: { title: "ドキュメントを改善する", text: "形式についての質問やアイデア、.mbmap ファイルを読むツールがあれば、ディスカッションを始めるか、ドキュメントの変更を提案してください。", links: ["質問する", "アイデアを提案", "ツールを紹介"] },
+} as const;
+
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const zh = locale === "zh";
 const pt = locale === "pt";
@@ -255,12 +265,13 @@ const it = locale === "it";
 const pl = locale === "pl";
 const ro = locale === "ro";
 const sv = locale === "sv";
+const ja = locale === "ja";
 ---
 
 <Base
   untranslated={!PROSE_LOCALES.includes(locale)}
-  title={ro ? "Contribuie" : sv ? "Bidra" : zh ? "参与贡献" : it ? "Contribuisci" : pl ? "Współtwórz" : nl ? "Bijdragen" : id ? "Berkontribusi" : hu ? "Közreműködés" : th ? "ร่วมสนับสนุน" : tr ? "Katkıda bulun" : de ? "Mitmachen" : ru ? "Участие" : bn ? "অবদান রাখুন" : fr ? "Contribuer" : es ? "Contribuir" : hi ? "योगदान दें" : pt ? "Contribuir" : "Contribute"}
-  description={ro ? "Adăugați o hartă de dispozitiv Modbus, corectați un registru sau raportați un test pe echipament real. Hărțile MBMap sunt pe GitHub și sunt deschise tuturor." : sv ? "Lägg till en Modbus-enhetskarta, rätta ett register eller rapportera ett test på riktig hårdvara. MBMap-kartorna finns på GitHub och är öppna för alla." : zh ? "添加 Modbus 设备映射表、更正寄存器，或报告在真实硬件上的测试。MBMap 映射表存放在 GitHub 上，向所有人开放。" : it ? "Aggiungi una mappa di dispositivo Modbus, correggi un registro o segnala una prova su hardware reale. Le mappe MBMap sono su GitHub e aperte a tutti." : pl ? "Dodaj mapę urządzenia Modbus, popraw rejestr lub zgłoś test na prawdziwym sprzęcie. Mapy MBMap są na GitHubie i otwarte dla wszystkich." : nl ? "Voeg een Modbus-apparaatkaart toe, corrigeer een register of meld een test op echte hardware. De MBMap-kaarten staan op GitHub en zijn open voor iedereen." : id ? "Tambahkan peta perangkat Modbus, perbaiki register, atau laporkan pengujian pada perangkat keras nyata. Peta MBMap ada di GitHub dan terbuka untuk semua orang." : hu ? "Adjon hozzá Modbus eszköztérképet, javítson egy regisztert, vagy jelentsen tesztet valódi hardveren. Az MBMap térképek a GitHubon vannak, és mindenki számára nyitottak." : th ? "เพิ่มแมปอุปกรณ์ Modbus แก้ไขรีจิสเตอร์ หรือแจ้งผลการทดสอบบนฮาร์ดแวร์จริง แมป MBMap อยู่บน GitHub และเปิดให้ทุกคน" : tr ? "Bir Modbus cihaz haritası ekleyin, bir register'ı düzeltin veya gerçek donanımda bir test bildirin. MBMap haritaları GitHub'dadır ve herkese açıktır." : de ? "Fügen Sie eine Modbus-Gerätemap hinzu, korrigieren Sie ein Register oder melden Sie einen Test an echter Hardware. Die MBMap-Maps liegen auf GitHub und stehen allen offen." : ru ? "Добавьте карту устройства Modbus, исправьте регистр или сообщите о проверке на реальном оборудовании. Карты MBMap находятся на GitHub и открыты для всех." : bn ? "একটি Modbus ডিভাইস ম্যাপ যোগ করুন, একটি রেজিস্টার ঠিক করুন বা বাস্তব হার্ডওয়্যারে পরীক্ষার ফল জানান। MBMap ম্যাপ GitHub-এ এবং সবার জন্য উন্মুক্ত।" : fr ? "Ajoutez une carte de périphérique Modbus, corrigez un registre ou signalez un test sur du matériel réel. Les cartes MBMap sont sur GitHub et ouvertes à tous." : es ? "Añade un mapa de dispositivo Modbus, corrige un registro o informa de una prueba en hardware real. Los mapas de MBMap están en GitHub y abiertos a todos." : hi ? "Modbus डिवाइस मैप जोड़ें, कोई रजिस्टर सुधारें, या असली हार्डवेयर पर परीक्षण की रिपोर्ट करें। MBMap मैप GitHub पर हैं और सबके लिए खुले हैं।" : pt ? "Acrescente um mapa de dispositivo Modbus, corrija um registo ou comunique um teste em hardware real. Os mapas MBMap estão no GitHub e são abertos a todos." : "Add a Modbus device map, correct a register, or report a test on real hardware. MBMap maps live on GitHub and are open to everyone."}
+  title={ja ? "貢献する" : ro ? "Contribuie" : sv ? "Bidra" : zh ? "参与贡献" : it ? "Contribuisci" : pl ? "Współtwórz" : nl ? "Bijdragen" : id ? "Berkontribusi" : hu ? "Közreműködés" : th ? "ร่วมสนับสนุน" : tr ? "Katkıda bulun" : de ? "Mitmachen" : ru ? "Участие" : bn ? "অবদান রাখুন" : fr ? "Contribuer" : es ? "Contribuir" : hi ? "योगदान दें" : pt ? "Contribuir" : "Contribute"}
+  description={ja ? "Modbus デバイスマップの追加、レジスタの修正、実機テストの報告ができます。MBMap のマップは GitHub にあり、誰にでも開かれています。" : ro ? "Adăugați o hartă de dispozitiv Modbus, corectați un registru sau raportați un test pe echipament real. Hărțile MBMap sunt pe GitHub și sunt deschise tuturor." : sv ? "Lägg till en Modbus-enhetskarta, rätta ett register eller rapportera ett test på riktig hårdvara. MBMap-kartorna finns på GitHub och är öppna för alla." : zh ? "添加 Modbus 设备映射表、更正寄存器，或报告在真实硬件上的测试。MBMap 映射表存放在 GitHub 上，向所有人开放。" : it ? "Aggiungi una mappa di dispositivo Modbus, correggi un registro o segnala una prova su hardware reale. Le mappe MBMap sono su GitHub e aperte a tutti." : pl ? "Dodaj mapę urządzenia Modbus, popraw rejestr lub zgłoś test na prawdziwym sprzęcie. Mapy MBMap są na GitHubie i otwarte dla wszystkich." : nl ? "Voeg een Modbus-apparaatkaart toe, corrigeer een register of meld een test op echte hardware. De MBMap-kaarten staan op GitHub en zijn open voor iedereen." : id ? "Tambahkan peta perangkat Modbus, perbaiki register, atau laporkan pengujian pada perangkat keras nyata. Peta MBMap ada di GitHub dan terbuka untuk semua orang." : hu ? "Adjon hozzá Modbus eszköztérképet, javítson egy regisztert, vagy jelentsen tesztet valódi hardveren. Az MBMap térképek a GitHubon vannak, és mindenki számára nyitottak." : th ? "เพิ่มแมปอุปกรณ์ Modbus แก้ไขรีจิสเตอร์ หรือแจ้งผลการทดสอบบนฮาร์ดแวร์จริง แมป MBMap อยู่บน GitHub และเปิดให้ทุกคน" : tr ? "Bir Modbus cihaz haritası ekleyin, bir register'ı düzeltin veya gerçek donanımda bir test bildirin. MBMap haritaları GitHub'dadır ve herkese açıktır." : de ? "Fügen Sie eine Modbus-Gerätemap hinzu, korrigieren Sie ein Register oder melden Sie einen Test an echter Hardware. Die MBMap-Maps liegen auf GitHub und stehen allen offen." : ru ? "Добавьте карту устройства Modbus, исправьте регистр или сообщите о проверке на реальном оборудовании. Карты MBMap находятся на GitHub и открыты для всех." : bn ? "একটি Modbus ডিভাইস ম্যাপ যোগ করুন, একটি রেজিস্টার ঠিক করুন বা বাস্তব হার্ডওয়্যারে পরীক্ষার ফল জানান। MBMap ম্যাপ GitHub-এ এবং সবার জন্য উন্মুক্ত।" : fr ? "Ajoutez une carte de périphérique Modbus, corrigez un registre ou signalez un test sur du matériel réel. Les cartes MBMap sont sur GitHub et ouvertes à tous." : es ? "Añade un mapa de dispositivo Modbus, corrige un registro o informa de una prueba en hardware real. Los mapas de MBMap están en GitHub y abiertos a todos." : hi ? "Modbus डिवाइस मैप जोड़ें, कोई रजिस्टर सुधारें, या असली हार्डवेयर पर परीक्षण की रिपोर्ट करें। MBMap मैप GitHub पर हैं और सबके लिए खुले हैं।" : pt ? "Acrescente um mapa de dispositivo Modbus, corrija um registo ou comunique um teste em hardware real. Os mapas MBMap estão no GitHub e são abertos a todos." : "Add a Modbus device map, correct a register, or report a test on real hardware. MBMap maps live on GitHub and are open to everyone."}
   nav="contribute"
 >
 {zh ? (
@@ -1263,6 +1274,65 @@ const sv = locale === "sv";
     <p>
       Ghidul complet este <a href={LINKS.contributing}>CONTRIBUTING.md</a>. Contribuind, sunteți de acord să publicați
       contribuția sub <a href={LINKS.license}>CC0 1.0</a>.
+    </p>
+  </section>
+</>
+) : ja ? (
+<>
+  <header class="page-head">
+    <h1>貢献する</h1>
+    <p class="lead">
+      良いマップは、次の人が PDF マニュアルに費やす半日を節約します。すべてのマップは GitHub の
+      <a href={LINKS.repo}>mbmap-library</a> リポジトリにあり、貢献はすべてそこを通じて行います。
+    </p>
+  </header>
+
+  <div class="ways">
+    {
+      cards.map((c) => (
+        <section class="card pad way" id={c.id} aria-labelledby={`${c.id}-t`}>
+          <Icon name={c.icon} size={18} />
+          <h2 id={`${c.id}-t`}>{cardsJa[c.id].title}</h2>
+          <p class="muted">{cardsJa[c.id].text}</p>
+          <div class="actions">
+            {c.links.map((l, i) => (
+              <a class={`btn${"primary" in l && l.primary ? " primary" : ""}`} href={l.href}>{cardsJa[c.id].links[i]}</a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="card pad prose diff" aria-labelledby="diff-t">
+    <h2 id="diff-t">マップの投稿と検証</h2>
+    <p>
+      <strong>投稿</strong>はファイルの追加や変更です。情報源をもとにレジスタを記述し、その情報源を <code>sources</code> に示します。メーカーの資料から作成したマップは
+      <span class="status official"><Icon name="official" size={14} /> {statusLabel(locale, "official")}</span>、ほかのカタログ、フォーラム、サードパーティの連携設定から転記したものは
+      <span class="status unofficial"><Icon name="unofficial" size={14} /> {statusLabel(locale, "unofficial")}</span> です。
+    </p>
+    <p>
+      <strong>検証</strong>は、既存のマップを実機でテストすることです。デバイスを読み取り、表示部や専用ソフトウェアの値と比較し（レジスタのグループごとに少なくとも 1 つの値と、32 ビット値のバイト順・ワード順）、使用した機器、ファームウェア、接続方法を報告してください。これで初めて、マップは
+      <span class="status verified"><Icon name="verified" size={14} /> {statusLabel(locale, "verified")}</span> になります。誰でも検証でき、作者である必要はありません。問題が見つかったテストも同じくらい有用です。そのマップが検証済みにならないように、報告してください。
+    </p>
+
+    <h2>プルリクエストを作成する前に</h2>
+    <ul>
+      <li>ファイル名は <code>maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code> とし、小文字のスラッグを使います。例: <code>maps/acme-meters/pm-200.mbmap.json</code></li>
+      <li>バリデーターを実行し、すべてのエラーを修正します: <code>python tools/validate/validate.py maps/&lt;vendor&gt;/&lt;model&gt;.mbmap.json</code></li>
+      <li>索引を再生成します: <code>python tools/index/build_index.py</code></li>
+      <li>デバイスの読み書きに影響する変更では <code>revision</code> を増やします。</li>
+    </ul>
+
+    <h2>ルール</h2>
+    <ul>
+      <li><strong>公開情報のみ。</strong>秘密保持契約の対象や、機密扱いの文書の内容は使わないでください。</li>
+      <li><strong>マニュアルを丸写ししない。</strong>アドレス、型、単位は事実です。説明は自分の言葉で書いてください。</li>
+      <li><strong>個人・現場の情報を含めない。</strong>実際の設備の IP アドレス、シリアル番号、現場名は載せないでください。</li>
+      <li><strong>網羅性より正確さ。</strong>自信のないレジスタは省くか、その旨を書いてください。</li>
+    </ul>
+    <p>
+      詳しい手順は <a href={LINKS.contributing}>CONTRIBUTING.md</a> にあります。貢献することで、その内容を <a href={LINKS.license}>CC0 1.0</a> で公開することに同意したものとみなします。
     </p>
   </section>
 </>
