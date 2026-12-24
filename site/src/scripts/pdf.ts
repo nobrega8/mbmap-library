@@ -199,55 +199,16 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
   if (info.maxReadRegisters < 125) write(`This device answers at most ${info.maxReadRegisters} registers in one request.`, 8.5, INK, true, 1);
   y += 2;
 
-  // Contents: the sections of the document and, under the registers, the table's
-  // groups. Their lines are reserved here, ahead of the text, and written at the
-  // end, when the page of each is known.
-  type Entry = { key: string; title: string; page: number; x: number; y: number; w: number };
-  const contents: Entry[] = [];
-  const targets = new Map<string, { page: number; y: number }>();
-  const anchor = (key: string, at = y) => {
-    if (!targets.has(key)) targets.set(key, { page: doc.getCurrentPageInfo().pageNumber, y: at });
+  // Bookmarks, in the reader's side panel: the sections of the document and,
+  // under the registers, the table's groups, each on the page where it starts
+  const targets = new Map<string, number>();
+  const anchor = (key: string) => {
+    if (!targets.has(key)) targets.set(key, doc.getCurrentPageInfo().pageNumber);
   };
   const readTitle = (read: NonNullable<Raw["function_reads"]>[number]) => `${read.name}: FC${String(read.function).padStart(2, "0")} ${FUNCTION_READ[read.function] ?? ""}`.trim();
   const identifyFn = info.identify && IDENTIFY_FUNCTION[info.identify.func]!;
   const identifyTitle = identifyFn ? `Identity from the device: ${identifyFn.code} ${identifyFn.name}` : "";
-  const sections = [
-    info.registers.some((r) => r.role) && "Identity registers",
-    identifyTitle,
-    ...(raw.function_reads ?? []).map(readTitle),
-    raw.sentinels && "Values that mean no data",
-    info.registers.length && "Registers",
-    (info.sources.length || info.notes.length) && "Sources and notes",
-  ].filter(Boolean) as string[];
-  // A group that comes back further down the table is listed once, where it starts
-  const groups = [...new Set(info.registers.map((r) => r.group).filter(Boolean) as string[])];
-  const LINE = 4.6;
-  const newPage = () => {
-    doc.addPage();
-    y = M + 4;
-  };
-  const place = (key: string, title: string, x: number, at: number, w: number) => contents.push({ key, title, page: doc.getCurrentPageInfo().pageNumber, x, y: at, w });
-  if (sections.length + groups.length > 1) {
-    if (y > H - 45) newPage();
-    write("Contents", 11, INK, true, 2);
-    for (const title of sections) {
-      if (y > H - 20) newPage();
-      place(title, title, M, y, W - 2 * M);
-      y += LINE;
-      if (title !== "Registers") continue;
-      // The groups, in two columns read down and then across
-      const col = (W - 2 * M - 6) / 2;
-      for (let i = 0; i < groups.length; ) {
-        if (y > H - 20) newPage();
-        const room = Math.floor((H - 20 - y) / LINE) + 1;
-        const rows = Math.min(room, Math.ceil((groups.length - i) / 2));
-        groups.slice(i, i + 2 * rows).forEach((g, k) => place(`group:${g}`, g, M + 5 + Math.floor(k / rows) * (col + 1), y + (k % rows) * LINE, col - 5));
-        y += rows * LINE;
-        i += 2 * rows;
-      }
-    }
-    y += 5;
-  }
+  const sections: string[] = [];
 
   /** A small titled table for what is not a register: identity, FC07, no-data values. */
   const block = (title: string, note: string, head: string[], body: string[][]) => {
@@ -256,7 +217,8 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
       doc.addPage();
       y = M + 4;
     }
-    anchor(title, y - 4);
+    sections.push(title);
+    anchor(title);
     write(title, 11, INK, true, 1);
     if (note) write(note, 8, MUTED, false, 1);
     autoTable(doc, {
@@ -366,9 +328,12 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
     },
     didDrawCell: (data) => {
       if (data.section === "body" && data.column.index === 0) {
-        if (data.row.index === 0) anchor("Registers", data.cell.y - 8);
+        if (data.row.index === 0) {
+          sections.push("Registers");
+          anchor("Registers");
+        }
         const starts = titles.get(data.row.index);
-        if (starts) anchor(`group:${starts}`, data.cell.y - 8);
+        if (starts) anchor(`group:${starts}`);
       }
       const title = data.section === "body" && data.column.index === 0 && titles.get(data.row.index);
       if (!title) return;
@@ -380,8 +345,12 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
   y = after() + 8;
 
   if (info.sources.length || info.notes.length) {
-    if (y > H - 30) newPage();
-    anchor("Sources and notes", y - 4);
+    if (y > H - 30) {
+      doc.addPage();
+      y = M + 4;
+    }
+    sections.push("Sources and notes");
+    anchor("Sources and notes");
     write("Sources and notes", 11, INK, true, 2);
     for (const s of info.sources) {
       write([s.title, s.version, s.date, s.accessed && `accessed ${s.accessed}`].filter(Boolean).join(" · "), 8.5, INK, false, 0.5);
@@ -414,16 +383,15 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
   link("Get Modbench", MODBENCH_URL, left, y + 25.5);
   doc.link(M, y, W - 2 * M, AD, { url: MODBENCH_URL });
 
-  for (const e of contents) {
-    const to = targets.get(e.key);
-    if (!to) continue;
-    doc.setPage(e.page);
-    const sub = e.key.startsWith("group:");
-    doc.setFont("Inter", sub ? "normal" : "bold").setFontSize(sub ? 8 : 8.5).setTextColor(...(sub ? MUTED : INK));
-    const [first = "", ...more] = doc.splitTextToSize(clean(e.title), e.w - 10) as string[];
-    doc.text(more.length ? `${first.trimEnd()}…` : first, e.x, e.y);
-    doc.text(String(to.page), e.x + e.w, e.y, { align: "right" });
-    doc.link(e.x, e.y - 3.2, e.w, LINE, { pageNumber: to.page, magFactor: "XYZ", top: Math.max(0, to.y), left: 0, zoom: 0 });
+  // A group that comes back further down the table is listed once, where it starts
+  const groups = [...new Set(info.registers.map((r) => r.group).filter(Boolean) as string[])];
+  for (const title of sections) {
+    const node = doc.outline.add(null, title, { pageNumber: targets.get(title)! });
+    if (title !== "Registers") continue;
+    for (const g of groups) {
+      const page = targets.get(`group:${g}`);
+      if (page) doc.outline.add(node, clean(g), { pageNumber: page });
+    }
   }
 
   const pages = doc.getNumberOfPages();
