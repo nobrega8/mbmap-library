@@ -437,4 +437,12 @@ export const de: Partial<Record<keyof typeof en, string>> = {
   "guide.modbus-rtu-vs-tcp": "RTU, TCP und RS-485",
   "guide.how-to-find-a-modbus-register-map": "Eine Registermap finden",
   "guide.is-it-safe-to-write-modbus": "Sicher schreiben",
+  "d.langHere": "{language} (diese Seite)",
+  "d.langHint": "Dieselbe Map in einer anderen Sprache",
+  "d.langLabel": "Sprache der Map",
+  "d.langNotice": "Diese Map ist auf {language} verfasst: Registernamen, Gruppen und Beschreibungen sind in dieser Sprache. Adressen, Typen und Skalierungen entsprechen der englischen Map.",
+  "d.langOriginal": "Englische Map ansehen",
+  "d.langSwitchTitle": "Map auf {language} öffnen",
+  "d.model3d": "3D-Modell von {name}",
+  "list.alsoIn": "Diese Map gibt es auch auf {list}",
 };
