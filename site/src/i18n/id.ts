@@ -129,6 +129,7 @@ export const id: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "Paling cocok / A–Z",
   "catalogue.sortName": "Nama A–Z",
   "catalogue.sortAdded": "Baru ditambahkan",
+  "catalogue.sortUpdated": "Baru diperbarui",
   "catalogue.sortRegisters": "Register terbanyak",
   "catalogue.sortDownloads": "Unduhan terbanyak",
   "catalogue.noMatch": "Tidak ada peta yang cocok dengan pencarian Anda",

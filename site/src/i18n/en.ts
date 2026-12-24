@@ -126,6 +126,7 @@ export const en = {
   "catalogue.sortBest": "Best match / A–Z",
   "catalogue.sortName": "Name A–Z",
   "catalogue.sortAdded": "Recently added",
+  "catalogue.sortUpdated": "Recently updated",
   "catalogue.sortRegisters": "Most registers",
   "catalogue.sortDownloads": "Most downloads",
   "catalogue.noMatch": "No maps match your search",

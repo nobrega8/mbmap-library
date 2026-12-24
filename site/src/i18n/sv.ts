@@ -119,6 +119,7 @@ export const sv: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "Bästa träff / A–Ö",
   "catalogue.sortName": "Namn A–Ö",
   "catalogue.sortAdded": "Senast tillagda",
+  "catalogue.sortUpdated": "Nyligen uppdaterade",
   "catalogue.sortRegisters": "Flest register",
   "catalogue.sortDownloads": "Flest nedladdningar",
   "catalogue.noMatch": "Inga kartor matchar din sökning",

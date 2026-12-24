@@ -129,6 +129,7 @@ export const hu: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "Legjobb találat / A–Z",
   "catalogue.sortName": "Név A–Z",
   "catalogue.sortAdded": "Nemrég hozzáadott",
+  "catalogue.sortUpdated": "Nemrég frissítve",
   "catalogue.sortRegisters": "Legtöbb regiszter",
   "catalogue.sortDownloads": "Legtöbb letöltés",
   "catalogue.noMatch": "Nincs a keresésre illő térkép",

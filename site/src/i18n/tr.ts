@@ -129,6 +129,7 @@ export const tr: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "En iyi eşleşme / A–Z",
   "catalogue.sortName": "Ad A–Z",
   "catalogue.sortAdded": "Son eklenenler",
+  "catalogue.sortUpdated": "Son güncellenenler",
   "catalogue.sortRegisters": "En çok register",
   "catalogue.sortDownloads": "En çok indirilen",
   "catalogue.noMatch": "Aramanızla eşleşen harita yok",

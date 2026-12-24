@@ -1,5 +1,5 @@
 // The home page: live results under the search field, the example map's
-// tabs, rolling numbers and sections that rise into view.
+// tabs and the download count.
 
 import { statusLabel } from "../i18n/labels.ts";
 import { locale, t as tr } from "./i18n.ts";
@@ -8,7 +8,6 @@ import { localizeUrl, pageHref } from "../lib/base.ts";
 import { registerLink, vendorTile } from "../lib/device-row.ts";
 import { type Hit, REGISTER_QUERY_MIN, escapeHtml, highlight, loadDevices, loadRegisters, search } from "./search-core.ts";
 import { DOWNLOADS_URL, loadCounts } from "../lib/downloads.ts";
-import { decode, magnetic, revealOnScroll, rollNumbers } from "./motion.ts";
 
 const form = document.getElementById("hero-form") as HTMLFormElement;
 const input = document.getElementById("hero-q") as HTMLInputElement;
@@ -105,19 +104,13 @@ for (const t of tabs) {
   });
 }
 
-rollNumbers();
-
 // The downloads so far, shown once the counter answers with one
 const dl = document.getElementById("stat-downloads");
 if (dl && DOWNLOADS_URL) {
   loadCounts().then((c) => {
     if (!c.total) return;
     const out = dl.querySelector("dd")!;
-    out.dataset.roll = out.textContent = c.total.toLocaleString(document.documentElement.lang);
+    out.textContent = c.total.toLocaleString(document.documentElement.lang);
     dl.hidden = false;
-    rollNumbers(dl);
   }, () => {});
 }
-revealOnScroll();
-document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => magnetic(el));
-document.querySelectorAll<HTMLElement>("[data-decode]").forEach((el) => decode(el));

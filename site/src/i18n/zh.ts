@@ -128,6 +128,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "最佳匹配 / A–Z",
   "catalogue.sortName": "名称 A–Z",
   "catalogue.sortAdded": "最近添加",
+  "catalogue.sortUpdated": "最近更新",
   "catalogue.sortRegisters": "寄存器最多",
   "catalogue.sortDownloads": "下载量最多",
   "catalogue.noMatch": "没有与您的搜索匹配的映射表",

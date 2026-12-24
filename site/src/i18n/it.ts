@@ -128,6 +128,7 @@ export const it: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "Più pertinenti / A–Z",
   "catalogue.sortName": "Nome A–Z",
   "catalogue.sortAdded": "Aggiunti di recente",
+  "catalogue.sortUpdated": "Aggiornati di recente",
   "catalogue.sortRegisters": "Più registri",
   "catalogue.sortDownloads": "Più scaricate",
   "catalogue.noMatch": "Nessuna mappa corrisponde alla ricerca",

@@ -25,6 +25,8 @@ export interface DeviceEntry {
   p?: string;
   /** date added to the library */
   a?: string;
+  /** date last changed after being added */
+  c?: string;
   /** manufacturer icon URL */
   i?: string;
   /** languages the map is also written in ("es", "pt-br"), besides English */

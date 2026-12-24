@@ -438,6 +438,7 @@ export function deviceEntry(d: Device, icons?: Map<string, { file: string }>): D
   // Only what the map states: a missing protocol is a default, not a fact
   if (d.info.stated.includes("protocol")) e.p = d.info.protocol;
   if (d.added) e.a = d.added;
+  if (d.updated) e.c = d.updated;
   if (DOWNLOADS_URL) e.f = d.path.replace(/^maps\/|\.mbmap\.json$/g, "");
   const written = d.variants.filter((v) => v.tag !== "en").map((v) => v.tag);
   if (written.length) e.l = written;

@@ -128,6 +128,7 @@ export const bn: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "সেরা মিল / A–Z",
   "catalogue.sortName": "নাম A–Z",
   "catalogue.sortAdded": "সম্প্রতি যোগ হয়েছে",
+  "catalogue.sortUpdated": "সম্প্রতি হালনাগাদ",
   "catalogue.sortRegisters": "সবচেয়ে বেশি রেজিস্টার",
   "catalogue.sortDownloads": "সবচেয়ে বেশি ডাউনলোড",
   "catalogue.noMatch": "আপনার খোঁজের সঙ্গে কোনো ম্যাপ মেলেনি",

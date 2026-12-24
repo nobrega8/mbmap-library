@@ -136,6 +136,7 @@ export const ru: Partial<Record<keyof typeof en | `${string}.few`, string>> = {
   "catalogue.sortBest": "Лучшее совпадение / А–Я",
   "catalogue.sortName": "Название А–Я",
   "catalogue.sortAdded": "Недавно добавленные",
+  "catalogue.sortUpdated": "Недавно обновлённые",
   "catalogue.sortRegisters": "Больше всего регистров",
   "catalogue.sortDownloads": "По числу загрузок",
   "catalogue.noMatch": "Нет карт, подходящих под запрос",

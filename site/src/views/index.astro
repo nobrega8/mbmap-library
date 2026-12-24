@@ -89,7 +89,7 @@ const jsonLd = [
 <Base title={`${SITE_NAME} — ${TAGLINE}`} fullTitle description={description} nav="home" jsonLd={jsonLd}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-text">
-      <p class="key eyebrow" data-decode>{t("home.eyebrow")}</p>
+      <p class="key eyebrow">{t("home.eyebrow")}</p>
       <h1 id="hero-title">{TAGLINE}</h1>
       <p class="lead">{SUBLINE} {t("home.lead")}</p>
 
@@ -117,9 +117,8 @@ const jsonLd = [
       </form>
 
       <div class="actions hero-actions">
-        <a class="btn primary big" data-magnetic href={pageHref("/devices", locale)}>{t("home.browse")} <Icon name="next" size={14} /></a>
+        <a class="btn primary big" href={pageHref("/devices", locale)}>{t("home.browse")} <Icon name="next" size={14} /></a>
         <a class="btn big" href={pageHref("/spec", locale)}>{t("home.readSpec")}</a>
-        <a class="btn big ghost" href={LINKS.repo}><Icon name="github" /> GitHub</a>
       </div>
     </div>
 
@@ -148,8 +147,8 @@ const jsonLd = [
             <thead><tr><th>{t("home.colArea")}</th><th>{t("home.colAddr")}</th><th>{t("home.colName")}</th><th>{t("home.colType")}</th><th>{t("home.colUnit")}</th></tr></thead>
             <tbody>
               {
-                shownRegs.map((r, i) => (
-                  <tr style={`--i:${i}`}>
+                shownRegs.map((r) => (
+                  <tr>
                     <td class="area" title={areaName(locale, r.area)}>{AREA_TAG[r.area]}</td>
                     <td class="mono">{r.address}</td>
                     <td><b>{r.name}</b>{r.group && <span class="grp"> {r.group}</span>}</td>
@@ -171,20 +170,9 @@ const jsonLd = [
 
   <section class="stats-band" aria-label={t("home.numbers")}>
     <dl class="stats big-stats">
-      <div class="stat"><dt class="key">{t("home.statDevices")}</dt><dd data-roll={fmt(devices.length)}>{fmt(devices.length)}</dd></div>
-      <div class="stat"><dt class="key">{t("home.statManufacturers")}</dt><dd data-roll={fmt(manufacturers.length)}>{fmt(manufacturers.length)}</dd></div>
-      <div class="stat"><dt class="key">{t("home.statRegisters")}</dt><dd data-roll={fmt(registerCount)}>{fmt(registerCount)}</dd></div>
-      {
-        STATUSES.map((s) => (
-          <div class="stat" title={statusShort(locale, s)}>
-            <dt class="key">
-              <span class={`dot ${s}`}><Icon name={s} size={13} /></span>
-              {statusLabel(locale, s)}
-            </dt>
-            <dd data-roll={fmt(statusCounts[s])}>{fmt(statusCounts[s])}</dd>
-          </div>
-        ))
-      }
+      <div class="stat"><dt class="key"><Icon name="cpu" size={13} />{t("home.statDevices")}</dt><dd>{fmt(devices.length)}</dd></div>
+      <div class="stat"><dt class="key"><Icon name="factory" size={13} />{t("home.statManufacturers")}</dt><dd>{fmt(manufacturers.length)}</dd></div>
+      <div class="stat"><dt class="key"><Icon name="registers" size={13} />{t("home.statRegisters")}</dt><dd>{fmt(registerCount)}</dd></div>
       {DOWNLOADS_URL && (
         <div class="stat" id="stat-downloads" hidden>
           <dt class="key"><Icon name="download" size={13} />{t("home.statDownloads")}</dt>
@@ -197,7 +185,7 @@ const jsonLd = [
   <div class="two">
     {
       recent.length > 0 && (
-        <section class="card pad" aria-labelledby="recent-title" data-reveal>
+        <section class="card pad" aria-labelledby="recent-title">
           <div class="section-row">
             <h2 id="recent-title">{t("home.recent")}</h2>
             <a class="btn ghost" href={pageHref("/devices?sort=added", locale)}>{t("home.allByDate")} <Icon name="next" size={14} /></a>
@@ -227,9 +215,10 @@ const jsonLd = [
 
     {
       updated.length > 0 && (
-        <section class="card pad" aria-labelledby="updated-title" data-reveal>
+        <section class="card pad" aria-labelledby="updated-title">
           <div class="section-row">
             <h2 id="updated-title">{t("home.updated")}</h2>
+            <a class="btn ghost" href={pageHref("/devices?sort=updated", locale)}>{t("home.allByDate")} <Icon name="next" size={14} /></a>
           </div>
           <ul class="recent">
             {updated.map((d) => (
@@ -251,7 +240,7 @@ const jsonLd = [
     }
   </div>
 
-    <section class="card pad makers-wide" aria-labelledby="makers-title" data-reveal>
+    <section class="card pad makers-wide" aria-labelledby="makers-title">
       <div class="section-row">
         <h2 id="makers-title">{t("home.manufacturers")}</h2>
         <a class="btn ghost" href={pageHref("/manufacturers", locale)}>{t("home.allN", { n: manufacturers.length })} <Icon name="next" size={14} /></a>
@@ -271,32 +260,26 @@ const jsonLd = [
       </ul>
     </section>
 
-  <section class="block" aria-labelledby="how-title" data-reveal>
+  <section class="block" aria-labelledby="how-title">
     <p class="key">{t("home.howKey")}</p>
     <h2 id="how-title" class="big-h2">{t("home.howTitle")}</h2>
-    <ol class="steps">
-      <li class="card pad">
-        <span class="step-n mono">1</span>
-        <Icon name="search" size={18} />
-        <h3>{t("home.step1")}</h3>
+    <ol class="steps card">
+      <li>
+        <h3><span class="step-n mono">1</span> {t("home.step1")}</h3>
         <p class="muted">{t("home.step1Text")}</p>
       </li>
-      <li class="card pad">
-        <span class="step-n mono">2</span>
-        <Icon name="registers" size={18} />
-        <h3>{t("home.step2")}</h3>
+      <li>
+        <h3><span class="step-n mono">2</span> {t("home.step2")}</h3>
         <p class="muted">{t("home.step2Text")}</p>
       </li>
-      <li class="card pad">
-        <span class="step-n mono">3</span>
-        <Icon name="download" size={18} />
-        <h3>{t("home.step3")}</h3>
+      <li>
+        <h3><span class="step-n mono">3</span> {t("home.step3")}</h3>
         <p class="muted">{t("home.step3Pre")} <code>.mbmap.json</code> {t("home.step3Post")}</p>
       </li>
     </ol>
   </section>
 
-  <section class="block" aria-labelledby="trust-title" data-reveal>
+  <section class="block" aria-labelledby="trust-title">
     <p class="key">{t("home.trustKey")}</p>
     <h2 id="trust-title" class="big-h2">{t("home.trustTitle")}</h2>
     <div class="trust">
@@ -306,7 +289,6 @@ const jsonLd = [
             <span class={`status ${s}`}>
               <Icon name={s} size={18} /> {statusLabel(locale, s)}
             </span>
-            <span class="trust-n mono">{fmt(statusCounts[s])}</span>
             <p class="muted">{statusLong(locale, s)}</p>
           </a>
         ))
@@ -316,7 +298,7 @@ const jsonLd = [
     <p class="faint small">{t("home.trustNote")}</p>
   </section>
 
-  <section class="card modbench" aria-labelledby="mb-title" data-reveal>
+  <section class="card modbench" aria-labelledby="mb-title">
     <div class="mb-text">
       <img src={href("/img/modbench-icon.svg")} width="44" height="44" alt="" />
       <p class="key">{t("home.mbKey")}</p>
@@ -340,7 +322,7 @@ const jsonLd = [
     </picture>
   </section>
 
-  <section class="cta" aria-labelledby="cta-title" data-reveal>
+  <section class="cta" aria-labelledby="cta-title">
     <div class="card pad cta-card">
       <div>
         <h2 id="cta-title" class="big-h2">{t("home.ctaTitle")}</h2>
@@ -373,8 +355,8 @@ const jsonLd = [
 
   h1 {
     font-size: clamp(32px, 4.4vw, 48px);
-    font-weight: 650;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.05;
     max-width: 17ch;
     text-wrap: balance;
@@ -429,14 +411,6 @@ const jsonLd = [
     min-width: 0;
     margin: 0;
     padding: 16px;
-    animation: float-in 0.5s var(--ease) both;
-  }
-
-  @keyframes float-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
   }
 
   .preview-head {
@@ -482,23 +456,10 @@ const jsonLd = [
     font-size: 11.5px;
   }
 
-  .preview-table tbody tr {
-    animation: row-in 0.36s var(--ease) both;
-    animation-delay: calc(0.25s + var(--i) * 0.05s);
-  }
-
-  @keyframes row-in {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-  }
-
   .preview-json {
     max-height: 272px;
     margin: 0;
     font-size: 11.5px;
-    animation: row-in 0.24s var(--ease);
   }
 
   .preview figcaption {
@@ -635,33 +596,32 @@ const jsonLd = [
   .steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 20px 0 0;
+    margin: 16px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .steps li {
-    position: relative;
-    transition: box-shadow 0.2s var(--ease);
+    padding: 16px 20px;
+  }
+
+  .steps li + li {
+    border-left: 1px solid var(--border);
   }
 
   .step-n {
-    position: absolute;
-    top: 18px;
-    right: 20px;
+    margin-right: 4px;
     color: var(--text-3);
-    font-size: 13px;
+    font-weight: 400;
   }
 
   .steps h3 {
-    margin: 10px 0 4px;
-    font-size: 15px;
+    margin: 0 0 4px;
   }
 
   .steps p {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 13px;
   }
 
   .trust {
@@ -676,28 +636,15 @@ const jsonLd = [
     flex-direction: column;
     gap: 6px;
     text-decoration: none;
-    transition:
-      box-shadow 0.2s var(--ease),
-      transform 0.2s var(--ease);
-  }
-
-  .trust-card:hover,
-  .steps li:hover {
-    box-shadow: var(--e3);
+    transition: box-shadow 0.2s var(--ease);
   }
 
   .trust-card:hover {
-    transform: translateY(-2px);
+    box-shadow: var(--e3);
   }
 
   .trust-card .status {
     font-size: 15px;
-  }
-
-  .trust-n {
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
   }
 
   .trust-card p {
@@ -718,16 +665,10 @@ const jsonLd = [
     margin-top: 56px;
     padding: 32px;
     overflow: hidden;
-    /* Modbench's blue (tx) and green (rx), as soft glows in two corners */
-    background:
-      radial-gradient(60% 90% at 0% 0%, rgb(var(--tx-rgb) / 0.16), transparent 70%),
-      radial-gradient(60% 90% at 100% 100%, rgb(var(--rx-rgb) / 0.16), transparent 70%), rgb(var(--surface-rgb));
-    border-color: rgb(var(--tx-rgb) / 0.28) rgb(var(--rx-rgb) / 0.28) rgb(var(--rx-rgb) / 0.28) rgb(var(--tx-rgb) / 0.28);
   }
 
   .mb-text .key {
-    margin: 14px 0 6px;
-    color: rgb(var(--tx-rgb));
+    margin: 16px 0 8px;
   }
 
   .mb-text .muted {
@@ -744,10 +685,7 @@ const jsonLd = [
     width: 100%;
     height: auto;
     border-radius: 10px;
-    box-shadow:
-      -14px -10px 40px -18px rgb(var(--tx-rgb) / 0.45),
-      14px 10px 40px -18px rgb(var(--rx-rgb) / 0.45),
-      var(--e3);
+    box-shadow: var(--e2);
   }
 
   .cta {
@@ -786,6 +724,10 @@ const jsonLd = [
     .trust {
       grid-template-columns: minmax(0, 1fr);
     }
+    .steps li + li {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
   }
 
   @media (max-width: 720px) {
@@ -810,9 +752,6 @@ const jsonLd = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .preview,
-    .preview-table tbody tr,
-    .preview-json,
     .hero-results {
       animation: none;
     }

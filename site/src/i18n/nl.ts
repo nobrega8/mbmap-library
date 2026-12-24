@@ -128,6 +128,7 @@ export const nl: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "Beste overeenkomst / A–Z",
   "catalogue.sortName": "Naam A–Z",
   "catalogue.sortAdded": "Recent toegevoegd",
+  "catalogue.sortUpdated": "Recent bijgewerkt",
   "catalogue.sortRegisters": "Meeste registers",
   "catalogue.sortDownloads": "Meeste downloads",
   "catalogue.noMatch": "Geen kaart komt overeen met uw zoekopdracht",

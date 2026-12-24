@@ -119,6 +119,7 @@ export const ro: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "Cea mai bună potrivire / A–Z",
   "catalogue.sortName": "Nume A–Z",
   "catalogue.sortAdded": "Adăugate recent",
+  "catalogue.sortUpdated": "Actualizate recent",
   "catalogue.sortRegisters": "Cele mai multe registre",
   "catalogue.sortDownloads": "Cele mai descărcate",
   "catalogue.noMatch": "Nicio hartă nu corespunde căutării",

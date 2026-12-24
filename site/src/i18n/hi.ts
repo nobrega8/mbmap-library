@@ -128,6 +128,7 @@ export const hi: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "सबसे उपयुक्त / A–Z",
   "catalogue.sortName": "नाम A–Z",
   "catalogue.sortAdded": "हाल में जोड़े गए",
+  "catalogue.sortUpdated": "हाल ही में अपडेट किए गए",
   "catalogue.sortRegisters": "सबसे अधिक रजिस्टर",
   "catalogue.sortDownloads": "सबसे ज़्यादा डाउनलोड",
   "catalogue.noMatch": "आपकी खोज से कोई मैप मेल नहीं खाता",

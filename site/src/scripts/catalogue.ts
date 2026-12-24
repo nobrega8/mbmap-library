@@ -77,6 +77,7 @@ function results(): Hit[] {
   const s = sort.value;
   if (s === "name" || (!s && !query)) hits.sort((a, b) => byName(a.entry, b.entry));
   else if (s === "added") hits.sort((a, b) => (b.entry.a ?? "").localeCompare(a.entry.a ?? "") || byName(a.entry, b.entry));
+  else if (s === "updated") hits.sort((a, b) => (b.entry.c ?? "").localeCompare(a.entry.c ?? "") || byName(a.entry, b.entry));
   else if (s === "registers") hits.sort((a, b) => b.entry.r - a.entry.r || byName(a.entry, b.entry));
   else if (s === "downloads") hits.sort((a, b) => downloadsOf(b.entry) - downloadsOf(a.entry) || byName(a.entry, b.entry));
   return hits;

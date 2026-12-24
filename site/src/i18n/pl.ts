@@ -136,6 +136,7 @@ export const pl: Partial<Record<keyof typeof en | `${string}.few`, string>> = {
   "catalogue.sortBest": "Najlepsze dopasowanie / A–Z",
   "catalogue.sortName": "Nazwa A–Z",
   "catalogue.sortAdded": "Ostatnio dodane",
+  "catalogue.sortUpdated": "Ostatnio zaktualizowane",
   "catalogue.sortRegisters": "Najwięcej rejestrów",
   "catalogue.sortDownloads": "Najczęściej pobierane",
   "catalogue.noMatch": "Żadna mapa nie pasuje do wyszukiwania",

@@ -129,6 +129,7 @@ export const th: Partial<Record<keyof typeof en, string>> = {
   "catalogue.sortBest": "ตรงที่สุด / A–Z",
   "catalogue.sortName": "ชื่อ A–Z",
   "catalogue.sortAdded": "เพิ่มล่าสุด",
+  "catalogue.sortUpdated": "อัปเดตล่าสุด",
   "catalogue.sortRegisters": "รีจิสเตอร์มากที่สุด",
   "catalogue.sortDownloads": "ดาวน์โหลดมากที่สุด",
   "catalogue.noMatch": "ไม่มีแมปที่ตรงกับการค้นหา",
