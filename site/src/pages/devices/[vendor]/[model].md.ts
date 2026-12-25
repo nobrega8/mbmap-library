@@ -4,6 +4,8 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { registry, rawUrl } from "../../../lib/registry.ts";
 import { overview } from "../../../lib/overview.ts";
 import { AREA_TAG, ACCESS_NAME, hex, typeLabel } from "../../../lib/mbmap.ts";
+import { EXPORTS, exportPath } from "../../../lib/exports.ts";
+import { href } from "../../../lib/base.ts";
 import { SITE_NAME } from "../../../lib/site.ts";
 
 export const getStaticPaths = (() =>
@@ -28,6 +30,12 @@ export const GET: APIRoute = ({ props, site }) => {
     `Status: ${d.status ?? "none stated"}${info.revision ? `, revision ${info.revision}` : ""}.`,
     "",
     ...ov.paragraphs.flatMap((p) => [p, ""]),
+    "## Downloads",
+    "",
+    `- PDF (printable sheet: connection, registers, sources): choose PDF in the download menu of ${page}. It is made in the browser and has no direct URL.`,
+    ...EXPORTS.map((f) => `- ${f.label}: ${new URL(href(`/${exportPath(d.path, f.ext)}`), site).href}`),
+    `- MBMap JSON: ${new URL(href(`/${d.path}`), site).href}`,
+    "",
     "## Connection defaults",
     "",
     `- Protocol: ${info.protocol}`,

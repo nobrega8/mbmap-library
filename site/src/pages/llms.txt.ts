@@ -11,9 +11,19 @@ export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
   const text = `# ${SITE_NAME}
 
-> ${TAGLINE}. ${devices.length.toLocaleString("en-US")} Modbus device maps from ${manufacturers.length.toLocaleString("en-US")} manufacturers (${registerCount.toLocaleString("en-US")} registers), each one a plain JSON file in the .mbmap format. Public domain (CC0 1.0).
+> ${TAGLINE}, with PDF, CSV and JSON downloads for every device. ${devices.length.toLocaleString("en-US")} Modbus device maps from ${manufacturers.length.toLocaleString("en-US")} manufacturers (${registerCount.toLocaleString("en-US")} registers), each one a plain JSON file in the .mbmap format. Public domain (CC0 1.0).
 
 Each device has a page with its register map (addresses, areas, data types, byte and word order, scale, units, access) and the connection defaults. Every device page is also available as Markdown at the same address with ".md" instead of the trailing slash. Maps carry a status: "verified" (tested on a real device), "official" (written from the manufacturer's documentation, not tested) or "unofficial" (from other sources, not tested). Check any map against the manufacturer's documentation before writing to a device.
+
+## Downloads
+
+Every device page offers the register map as a PDF, as CSV, as a Home Assistant configuration and as the .mbmap.json file.
+
+- PDF: a printable sheet with the connection settings, every register and the sources. Open the device page and choose PDF in the download menu next to the download button. The PDF is made in the browser, so it has no direct URL: link to the device page.
+- CSV: ${abs(pageHref("/"))}exports/<manufacturer>/<model>.csv
+- .mbmap.json: ${rawUrl("maps/<manufacturer>/<model>.mbmap.json")}
+
+The Markdown page of each device lists its exact download addresses.
 
 ## Data
 

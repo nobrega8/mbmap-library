@@ -294,7 +294,7 @@ export const en = {
   "areaN.holding.one": "holding register",
   "areaN.holding.many": "holding registers",
   "d.title": "{name} Modbus Register Map",
-  "d.description": "Explore the {name} Modbus register map: {registers}{areas}, with addresses, data types, scaling and communication settings. Download it as MBMap JSON, CSV or a Home Assistant configuration.",
+  "d.description": "Explore the {name} Modbus register map: {registers}{areas}, with addresses, data types, scaling and communication settings. Download it as PDF, CSV, MBMap JSON or a Home Assistant configuration.",
   "d.datasetName": "{name} Modbus register map",
   "d.h1sub": "Modbus register map",
   "d.model3d": "3D model of {name}",
