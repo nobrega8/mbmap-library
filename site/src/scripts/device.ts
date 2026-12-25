@@ -265,6 +265,13 @@ document.querySelector<HTMLButtonElement>("[data-pdf]")?.addEventListener("click
     .finally(() => (b.disabled = false));
 });
 
+// A link ending in #pdf (llms.txt and the Markdown pages give it) downloads the PDF on arrival.
+const pdfFromHash = () => {
+  if (location.hash === "#pdf") document.querySelector<HTMLButtonElement>("[data-pdf]")?.click();
+};
+pdfFromHash();
+addEventListener("hashchange", pdfFromHash);
+
 // The 3D model, where the map has one; its code is loaded only then.
 const m3d = document.querySelector<HTMLElement>(".m3d");
 if (m3d) import("./model3d.ts").then((m) => m.draw(m3d));

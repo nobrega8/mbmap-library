@@ -32,7 +32,7 @@ export const GET: APIRoute = ({ props, site }) => {
     ...ov.paragraphs.flatMap((p) => [p, ""]),
     "## Downloads",
     "",
-    `- PDF (printable sheet: connection, registers, sources): choose PDF in the download menu of ${page}. It is made in the browser and has no direct URL.`,
+    `- PDF (printable sheet: connection, registers, sources): ${page}#pdf downloads it when opened in a browser (it is made there, so a plain fetch returns the HTML page).`,
     ...EXPORTS.map((f) => `- ${f.label}: ${new URL(href(`/${exportPath(d.path, f.ext)}`), site).href}`),
     `- MBMap JSON: ${new URL(href(`/${d.path}`), site).href}`,
     "",

@@ -19,7 +19,7 @@ Each device has a page with its register map (addresses, areas, data types, byte
 
 Every device page offers the register map as a PDF, as CSV, as a Home Assistant configuration and as the .mbmap.json file.
 
-- PDF: a printable sheet with the connection settings, every register and the sources. Open the device page and choose PDF in the download menu next to the download button. The PDF is made in the browser, so it has no direct URL: link to the device page.
+- PDF: a printable sheet with the connection settings, every register and the sources. Link to the device page with #pdf added, ${abs(pageHref("/"))}devices/<manufacturer>/<model>/#pdf, and it downloads on opening. The PDF is made in the browser, so fetching that address without running scripts returns the HTML page. It is also in the download menu of the device page.
 - CSV: ${abs(pageHref("/"))}exports/<manufacturer>/<model>.csv
 - .mbmap.json: ${rawUrl("maps/<manufacturer>/<model>.mbmap.json")}
 
