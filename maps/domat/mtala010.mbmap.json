@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "MTala010",
+  "models": [
+    "MTala010"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat MTala010 alarm module with 8 digital inputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, MTala010 Modbus table",
+  "sources": [
+    {
+      "title": "MTala010 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/MTala010_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "f3283fbe83849cdf657259bb4fdb71cdd1dc21fd0bd026c482676f59390974b0"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module identification 0120hex High byte: module identification upper byte"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte value 01 High byte: firmware version upper byte value 00", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – enables EEPROM writing High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt will all data be written to EEPROM - 0 at the next EEPROM write attempt received data will be written to RAM only bit 2 reserved bit 3 reserved bit 4 - 1 bit 5 - 0 bit 6 - 1 bit 7 - 0"},
+    {"name": "Address / Baud rate", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: communication, no parity 10deci … 1 200bps 11deci … 2 400bps 12deci … 4 800bps 13deci … 9 600bps 14deci … 19 200bps 15deci … 38 400bps 16deci … 57 600bps 17deci … 115 200bps The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Inputs / Latched values", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "R", "description": "Low byte: input readouts bit 0 = input 1 … bit 7 = input 8 High byte: latched values 0 – after latch enable there has not been active state at the bits 1 - after latch enable there has been active state at the bits reset the bits by latch disabling and enabling - see latch enable bit 0 = input 1 … bit 7 = input 8"},
+    {"name": "Latch state / Input as alarm", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: state to be considered as active 0 – log. 0 will be catched 1 – log. 1 will be catched High byte: enable the input as alarm (applies for DI1 to DI6) 0 – the input is not an alarm input 1 – the input is an alarm input"},
+    {"name": "Alarm / Latch enable", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: alarm register (applies for bit 0 to bit 5 and bit 7) bit 0 to bit 5 – 1 alarm is active bit 0 to bit 5 – 0 alarm is inactive bit 6 – 1 disable beep when alarm active bit 6 – 0 enable beep when alarm active by writing 1 to a particular bit an alarm is invoked, which remains until the acknowledge button is pushed High byte: enable latch for each input separately – write 1 to set the latched value for the corresponding bit to log. 0. The bit remains in 0 until the corresponding input..."}
+  ]
+}
