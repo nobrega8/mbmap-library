@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "RCIO",
+  "models": [
+    "RCIO"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat RCIO I/O module with 8 DI, 8 DO, 8 AI and 8 AO.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, RCIO Modbus table",
+  "sources": [
+    {
+      "title": "RCIO Modbus table",
+      "url": "https://domat.blob.core.windows.net/cms/UserFiles/Modbus_tabulky/RCIO_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "c974a7c7696747e78988397a1b3155c58afa864d72364a9a0ab255e5beec3ede"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 8101hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte High byte: firmware version upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 1 – SW reset enable bit 2 – central write enable bit 4 – EEPROM init bit 5 – calibration offset bit 6 – calibration span bit 7 – calibration enable EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) SW reset is executed by writing of non-zero value in reg. 1002 calibration is enabled when the INIT switch was ON at power-up, and switched..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address !!!The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38400 bps 16dec … 57600 bps 17dec … 115200 bps !!!The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Input range for AI1, AI2 / Input range for AI3, AI4", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: 1 …Pt1000 (-50 to 150 °C) (-5000 to 15000), divide by 100 to get the correct value 2 … voltage 0V ... 10 V (0 to 10000), divide by 1000 to get the correct value 3 … resistance 0 ... 1600 ohm (0 to 16000), divide by 10 to get the correct value 4 … current 0 ... 20 mA (0 to 20000), divide by 1000 to get the correct value (NB. This range applies only for AI1 to AI4, the switch at the respective input must be set to ON) 5 … resistance 0 – 5000 ohm (0 to 50000), divide by 10 to get the..."},
+    {"name": "Input range for AI5, AI6 / Input range for AI7, AI8", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW"},
+    {"name": "Latch state / Relay com", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: state to be catched 0 – log. 0 1 - log. 1 High byte: 0 – when no communication, relays stay in last state 1 – when no communication, relays are set to relay state values bit 0 is relay 1 … bit 7 is relay 8"},
+    {"name": "Relay state / Relay time", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: relays go on or off (according to corresponding bits) if there was no communication with module for a given time and in relay com the corresponding relay bit is set to 1 bit 0 is relay 1 … bit 7 is relay 8 High byte: time in [s] of no communication which is considered as communication failure if set to 0, the function is disabled"},
+    {"name": "Relay start enable / Relay start", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: startup relay behaviour 0 – relays are not commanded 1 – the corresponding relay is set to its relay start value after module startup bit 0 is relay 1 … bit 7 is relay 8 High byte: relay status between power-up and first bus command bit 0 is relay 1 … bit 7 is relay 8"},
+    {"name": "Relay / Latch enable", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: commands to control relay outputs (DO1-DO8) bit 0 is relay 1 … bit 7 is relay 8 High byte: latch function enable for each input – if set to 1 the latched value bit goes to 0 and stays so until the latched value is detected; after RESET the register is set to 0 reset the latched value register bits to 0 by changing the value of latch enable bits from 0 to 1 (= disable and e nable latching for individual bits)"},
+    {"name": "Analogue outputs AO1", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "Low byte: the AO values are ranged 0000hex – 0FFFhex which is (0 dec – 4095dec) 0000hex is for 0V 0FFFhex is for 10V analogue output channels"},
+    {"name": "Analogue outputs AO2", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "RW"},
+    {"name": "Analogue outputs AO3", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "RW"},
+    {"name": "Analogue outputs AO4", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "RW"},
+    {"name": "Analogue outputs AO5", "group": "Registers", "area": "holding", "address": 14, "type": "uint16", "access": "RW"},
+    {"name": "Analogue outputs AO6", "group": "Registers", "area": "holding", "address": 15, "type": "uint16", "access": "RW"},
+    {"name": "Inputs / Latched value", "group": "Registers", "area": "holding", "address": 16, "type": "uint16", "access": "R", "description": "Low byte: readout of binary inputs (DI1-DI8) bit 0 is input 1 … bit 7 is input 8 High byte: catched values 0 – if since latch enable the latched state has not been detected at the input 1 - if since latch enable the latched state has been detected at the input reset of individual bits: disable and enable the corresponding bits – see register latch enable"},
+    {"name": "Channel value AI1", "group": "Registers", "area": "holding", "address": 17, "type": "uint16", "access": "R", "description": "Low byte: measured values at analogue inputs; scaling: 0000 to FFFF corresponds with the range – see regs 5 and 6 above. readouts of analogue inputs AI1..AI8"},
+    {"name": "Channel value AI2", "group": "Registers", "area": "holding", "address": 18, "type": "uint16", "access": "R"},
+    {"name": "Channel value AI3", "group": "Registers", "area": "holding", "address": 19, "type": "uint16", "access": "R"},
+    {"name": "Channel value AI4", "group": "Registers", "area": "holding", "address": 20, "type": "uint16", "access": "R"},
+    {"name": "Channel value AI5", "group": "Registers", "area": "holding", "address": 21, "type": "uint16", "access": "R"},
+    {"name": "Channel value AI6", "group": "Registers", "area": "holding", "address": 22, "type": "uint16", "access": "R"},
+    {"name": "Channel value AI7", "group": "Registers", "area": "holding", "address": 23, "type": "uint16", "access": "R"},
+    {"name": "Channel value AI8", "group": "Registers", "area": "holding", "address": 24, "type": "uint16", "access": "R"},
+    {"name": "Up time", "group": "Registers", "area": "holding", "address": 25, "type": "uint16", "access": "R", "description": "Time [secs] from power-up or reset"},
+    {"name": "Number EE cal", "group": "Registers", "area": "holding", "address": 28, "type": "uint16", "access": "R", "description": "Number of EEPROM writes – calibration counter 0 … FFFEh, counter stops at FFFEh"},
+    {"name": "Up time (999)", "group": "Registers", "area": "holding", "address": 999, "type": "uint16", "access": "R", "description": "Time [secs] from power-up or reset"},
+    {"name": "SW reset", "group": "Registers", "area": "holding", "address": 1000, "type": "uint16", "access": "RW", "description": "SW reset is executed by writing of non-zero value, if SW reset is enabled in reg. 3 LSB"},
+    {"name": "Serial number", "group": "Registers", "area": "holding", "address": 1002, "type": "uint16", "access": "RW", "description": "module serial number (one time programmable only, at the production) not implemented yet"},
+    {"name": "Serial port settings", "group": "Registers", "area": "holding", "address": 1004, "type": "uint16", "access": "RW", "description": "Low byte: sérial port settings bity 0, 1 – parity 0 none 1 even 2 odd bit 2 – 0 one stopbit 1 two stopbity !!!The changes will become active only after module restart (the register is written immediately, but the changes are effective after restart) High byte: reserve"}
+  ]
+}
