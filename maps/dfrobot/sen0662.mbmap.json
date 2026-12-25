@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "DFRobot",
+  "model": "SEN0662 BMV080 particulate sensor",
+  "models": [
+    "SEN0662"
+  ],
+  "vendor_website": "https://www.dfrobot.com",
+  "description": "Gravity particulate matter module based on the Bosch BMV080.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "DFRobot Wiki, Modbus Register Definitions",
+  "sources": [
+    {
+      "title": "Modbus Register Definitions",
+      "url": "https://wiki.dfrobot.com/sen0662/docs/25056",
+      "accessed": "2026-12-25",
+      "sha256": "6269e9726f2488add41f433865aa4fb8b36c819ba270483fe34746cd5159539f"
+    }
+  ],
+  "notes": [
+    "Transcribed from the manufacturer's wiki page. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Product ID", "group": "Identity", "area": "input", "address": 0, "type": "uint16", "access": "R", "description": "0x0296.", "role": "model"},
+    {"name": "Vendor ID", "group": "Identity", "area": "input", "address": 1, "type": "uint16", "access": "R", "description": "0x3343 (DFRobot)."},
+    {"name": "Firmware version", "group": "Identity", "area": "input", "address": 2, "type": "uint16", "access": "R", "role": "firmware"},
+    {"name": "Register map version", "group": "Identity", "area": "input", "address": 3, "type": "uint16", "access": "R"},
+    {"name": "Operating status", "group": "Status", "area": "input", "address": 4, "type": "uint16", "access": "R", "enum": {"0": "Booting", "1": "Ready", "2": "Continuous measurement", "3": "Duty-cycle measurement", "4": "Stopped", "5": "Error"}},
+    {"name": "Last status code", "group": "Status", "area": "input", "address": 5, "type": "uint16", "access": "R", "description": "Status of the last BMV080 SDK call; 0 = success."},
+    {"name": "PM1.0", "group": "Measurements", "area": "input", "address": 6, "type": "float32", "access": "R", "unit": "µg/m³"},
+    {"name": "PM2.5", "group": "Measurements", "area": "input", "address": 8, "type": "float32", "access": "R", "unit": "µg/m³"},
+    {"name": "PM10", "group": "Measurements", "area": "input", "address": 10, "type": "float32", "access": "R", "unit": "µg/m³"},
+    {"name": "Operating duration", "group": "Measurements", "area": "input", "address": 12, "type": "float32", "access": "R", "unit": "s"},
+    {"name": "Status flags", "group": "Status", "area": "input", "address": 14, "type": "uint16", "access": "R", "description": "Bit 0 blockage, 1 PM2.5 out of range, 2 new data, 3 initialised, 4 measuring, 5 pending parameters, 6 parameters valid, 7 applying parameters, 9 non-finite input."},
+    {"name": "Sample counter", "group": "Measurements", "area": "input", "address": 15, "type": "uint16", "access": "R"},
+    {"name": "SDK major version", "group": "Identity", "area": "input", "address": 16, "type": "uint16", "access": "R"},
+    {"name": "SDK minor version", "group": "Identity", "area": "input", "address": 17, "type": "uint16", "access": "R"},
+    {"name": "SDK patch version", "group": "Identity", "area": "input", "address": 18, "type": "uint16", "access": "R"},
+    {"name": "Sensor unique ID", "group": "Identity", "area": "input", "address": 19, "type": "string", "access": "R", "length": 6, "role": "serial"},
+    {"name": "RTU slave address", "group": "Settings", "area": "holding", "address": 0, "type": "uint16", "access": "RW", "description": "Default 0x57.", "write_min": 1, "write_max": 247},
+    {"name": "Baud rate", "group": "Settings", "area": "holding", "address": 1, "type": "uint16", "access": "RW", "description": "Takes effect after reboot.", "enum": {"1": "2400", "2": "4800", "3": "9600", "4": "14400", "5": "19200", "6": "38400", "7": "57600", "8": "115200"}},
+    {"name": "Parity and stop bits", "group": "Settings", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "High byte parity: 0 none, 1 even, 2 odd. Low byte stop bits: 1 = 1, 2 = 1.5, 3 = 2."},
+    {"name": "Operation command", "group": "Commands", "area": "holding", "address": 3, "type": "uint16", "access": "W", "enum": {"1": "Start measurement", "2": "Stop measurement", "3": "Restore defaults"}},
+    {"name": "Measurement mode", "group": "Settings", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "enum": {"0": "Continuous", "1": "Duty cycle"}},
+    {"name": "Measurement algorithm", "group": "Settings", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "enum": {"1": "Fast response", "2": "Balanced", "3": "High precision"}},
+    {"name": "Blockage detection", "group": "Settings", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "enum": {"0": "Disabled", "1": "Enabled"}},
+    {"name": "Vibration filter", "group": "Settings", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "enum": {"0": "Disabled", "1": "Enabled"}},
+    {"name": "Integration time", "group": "Settings", "area": "holding", "address": 8, "type": "float32", "access": "RW", "description": "Default 10.0.", "unit": "s"},
+    {"name": "Duty-cycle period", "group": "Settings", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "unit": "s"}
+  ]
+}
