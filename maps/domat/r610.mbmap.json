@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "R610",
+  "models": [
+    "R610"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat R610 module with 8 voltage outputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, R610 Modbus table",
+  "sources": [
+    {
+      "title": "R610 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/R610_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "c84014b6d4caf5070705eeaf1a04431f3b81690b3630bc1a3e1511d53513cca4"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Module identification Module ID: 8061hex", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Firmware version FW version (in dec) corresponds with version of this document; for example: FW 13 hex (19 dec) = document V 01900 first three digits: FW version, remaining two digits: document revision", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – enable EEPROM write bit 1 – SW reset enable bit 4 – enable EEPROM init bit 5 – central write disable (all RW registers) EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) SW reset enables device restart (see register 1002) High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next write attempt received data will be written..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: Modbus module address !!! The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: 10dec … 1 200bps 11dec … 2 400bps 12dec … 4 800bps 13dec … 9 600bps 14dec … 19 200bps 15dec … 38 400bps 16dec … 57 600bps 17dec … 115 200bps !!! The changes will become active only after module restart (the register is written immediately, but the new baud rate is effective after restart)"},
+    {"name": "Output / Output range, channels 3, 4", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: 2... voltage 0 – 10 V bit 0 ... bit 3 … channel 1 bit 4 ... bit 7 … channel 2 High byte: bit 0 ... bit 3 … channel 3 bit 4 ... bit 7 … channel 4"},
+    {"name": "Output range, channels 5, 6 / Output range, channels 7, 8", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: bit 0 ... bit 3 … channel 5 bit 4 ... bit 7 … channel 6 High byte: bit 0 ... bit 3 … channel 7 bit 4 ... bit 7 … channel 8"},
+    {"name": "Channel 1 value", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "the AO values are ranged 0000 hex – 0FFF hex which is 0 dec – 4095 dec; set values at analogue output channels"},
+    {"name": "Channel 2 value", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "0000 hex is for 0 V 0FFF hex is for 10 V"},
+    {"name": "Channel 3 value", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW"},
+    {"name": "Channel 4 value", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW"},
+    {"name": "Channel 5 value", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW"},
+    {"name": "Channel 6 value", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "RW"},
+    {"name": "Channel 7 value", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "RW"},
+    {"name": "Channel 8 value", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "RW"},
+    {"name": "Up time", "group": "Registers", "area": "holding", "address": 14, "type": "uint16", "access": "R", "description": "Time [in seconds] since module power-up or reset"},
+    {"name": "Number EE writes", "group": "Registers", "area": "holding", "address": 16, "type": "uint16", "access": "R", "description": "number of EEPROM writing cycles (address, baud rate, range, …), just for information Counter 0 … FFFE h; no overflow, when FFFE h is reached, the counter stops"},
+    {"name": "Uptime", "group": "Registers", "area": "holding", "address": 999, "type": "uint16", "access": "R", "description": "Uptime [s]"},
+    {"name": "SW reset", "group": "Registers", "area": "holding", "address": 1001, "type": "uint16", "access": "RW", "description": "Writing of a non-zero value executes software restart (function must be enabled in Status LSB bit 1)."},
+    {"name": "Serial number", "group": "Registers", "area": "holding", "address": 1002, "type": "uint16", "access": "RW", "description": "Module serial number (one-time programmable only, at production)"},
+    {"name": "Serial port settings", "group": "Registers", "area": "holding", "address": 1004, "type": "uint16", "access": "RW", "description": "Low byte: Serial port settings bits 0,1 – parity 0 none 1 even 2 odd bit 2 – 0 one stopbit 1 two stopbits !!! The changes will become active only after module restart (the register is written immediately, but the new settings are effective after restart)"},
+    {"name": "Dip switch", "group": "Registers", "area": "holding", "address": 1005, "type": "uint16", "access": "R", "description": "Low byte: Actual value of the addressing DIP switch"}
+  ]
+}
