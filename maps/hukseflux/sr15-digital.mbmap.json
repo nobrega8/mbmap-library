@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Hukseflux",
+  "model": "SR15 series",
+  "models": [
+    "SR15-D1",
+    "SR15-D2A2"
+  ],
+  "vendor_website": "https://www.hukx.com",
+  "description": "Hukseflux SR15 digital first class (class B) pyranometers.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Hukseflux, SR15 digital series user manual",
+  "sources": [
+    {
+      "title": "SR15 digital series user manual",
+      "url": "https://www.hukx.com/uploads/SR15-digital-series-user-manual.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "5671f84856315531e07e92a40a37b609364fc74e40e907435068bd2e991d2501"
+    }
+  ],
+  "notes": [
+    "Addresses are the register numbers printed in the manual, used as zero-based addresses; some masters need an offset of +1.",
+    "Holding and input registers share one address space (function codes 03 and 04).",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Modbus address", "group": "Configuration", "area": "holding", "address": 0, "type": "uint16", "access": "RW", "write_min": 1, "write_max": 247, "description": "Takes effect after a restart."},
+    {"name": "Serial communication settings", "group": "Configuration", "area": "holding", "address": 1, "type": "uint16", "access": "RW", "enum": {"1": "9600 8N1", "2": "9600 8E1", "3": "9600 8O1", "4": "19200 8N1", "5": "19200 8E1", "6": "19200 8O1", "7": "38400 8N1", "8": "38400 8E1", "9": "38400 8O1", "10": "115200 8N1", "11": "115200 8E1", "12": "115200 8O1"}, "description": "Takes effect after a restart."},
+    {"name": "Irradiance", "group": "Measurements", "area": "holding", "address": 2, "type": "int32", "access": "R", "unit": "W/m²", "scale": 0.01},
+    {"name": "Sensor body temperature", "group": "Measurements", "area": "holding", "address": 6, "type": "int16", "access": "R", "unit": "°C", "scale": 0.01},
+    {"name": "Sensor electrical resistance", "group": "Measurements", "area": "holding", "address": 7, "type": "uint16", "access": "R", "unit": "Ω", "scale": 0.1, "description": "Returns 0 until a measurement is started with coil 2."},
+    {"name": "Irradiance scaling factor", "group": "Measurements", "area": "holding", "address": 8, "type": "uint16", "access": "R", "description": "Default 100."},
+    {"name": "Temperature scaling factor", "group": "Measurements", "area": "holding", "address": 9, "type": "uint16", "access": "R", "description": "Default 100."},
+    {"name": "Sensor voltage output", "group": "Measurements", "area": "holding", "address": 10, "type": "int32", "access": "R", "unit": "V", "scale": 1e-09},
+    {"name": "Sensor model", "group": "Identification", "area": "holding", "address": 32, "type": "string", "access": "R", "length": 8, "description": "Two characters per register, least significant byte first (some older units send one character per register)."},
+    {"name": "Sensor serial number", "group": "Identification", "area": "holding", "address": 40, "type": "uint16", "access": "R", "role": "serial"},
+    {"name": "Sensor sensitivity", "group": "Calibration", "area": "holding", "address": 41, "type": "float32", "access": "R", "unit": "µV/(W/m²)"},
+    {"name": "Response time", "group": "Calibration", "area": "holding", "address": 43, "type": "uint16", "access": "R", "unit": "s", "scale": 0.1},
+    {"name": "Sensor resistance at calibration", "group": "Calibration", "area": "holding", "address": 44, "type": "uint16", "access": "R", "unit": "Ω", "scale": 0.1},
+    {"name": "Calibration date", "group": "Calibration", "area": "holding", "address": 46, "type": "uint32", "access": "R", "description": "YYYYMMDD."},
+    {"name": "Firmware version", "group": "Identification", "area": "holding", "address": 61, "type": "uint16", "access": "R", "role": "firmware"},
+    {"name": "Hardware version", "group": "Identification", "area": "holding", "address": 62, "type": "uint16", "access": "R"},
+    {"name": "Sensitivity history 1", "group": "Calibration", "area": "holding", "address": 63, "type": "float32", "access": "R", "unit": "µV/(W/m²)", "description": "0 if no recalibration was written."},
+    {"name": "Calibration date history 1", "group": "Calibration", "area": "holding", "address": 65, "type": "uint32", "access": "R", "description": "YYYYMMDD."},
+    {"name": "Sensitivity history 2", "group": "Calibration", "area": "holding", "address": 67, "type": "float32", "access": "R", "unit": "µV/(W/m²)", "description": "0 if no recalibration was written."},
+    {"name": "Calibration date history 2", "group": "Calibration", "area": "holding", "address": 69, "type": "uint32", "access": "R", "description": "YYYYMMDD."},
+    {"name": "Sensitivity history 3", "group": "Calibration", "area": "holding", "address": 71, "type": "float32", "access": "R", "unit": "µV/(W/m²)", "description": "0 if no recalibration was written."},
+    {"name": "Calibration date history 3", "group": "Calibration", "area": "holding", "address": 73, "type": "uint32", "access": "R", "description": "YYYYMMDD."},
+    {"name": "Sensitivity history 4", "group": "Calibration", "area": "holding", "address": 75, "type": "float32", "access": "R", "unit": "µV/(W/m²)", "description": "0 if no recalibration was written."},
+    {"name": "Calibration date history 4", "group": "Calibration", "area": "holding", "address": 77, "type": "uint32", "access": "R", "description": "YYYYMMDD."},
+    {"name": "Sensitivity history 5", "group": "Calibration", "area": "holding", "address": 79, "type": "float32", "access": "R", "unit": "µV/(W/m²)", "description": "0 if no recalibration was written."},
+    {"name": "Calibration date history 5", "group": "Calibration", "area": "holding", "address": 81, "type": "uint32", "access": "R", "description": "YYYYMMDD."},
+    {"name": "Restart", "group": "Commands", "area": "coil", "address": 0, "type": "bool", "access": "W", "description": "Write 0xFF00 to restart."},
+    {"name": "Measure sensor resistance", "group": "Commands", "area": "coil", "address": 2, "type": "bool", "access": "W", "description": "Write 0xFF00; the result appears in register 7."}
+  ]
+}
