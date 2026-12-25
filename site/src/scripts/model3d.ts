@@ -9,8 +9,8 @@ export interface Part {
   /** rounds the four corners of a box, as seen from the front */
   radius?: number;
   cylinder?: [number, number];
-  /** a cylinder stands along z unless this is "y" */
-  axis?: "y";
+  /** a cylinder stands along z unless this is "y" or "x" */
+  axis?: "x" | "y";
   at: Vec;
   color: string;
   repeat?: { count: number; step: Vec };
@@ -76,9 +76,11 @@ const MATERIAL: Record<string, [number, number, number]> = {
 function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
   const tris: number[] = [];
   const lines: number[] = [];
-  // An upright cylinder is built along z and then has y and z swapped.
-  const upright = part.axis === "y" && !part.box;
-  const [x, y, z] = upright ? [at[0], at[2], at[1]] : at;
+  // A cylinder along y or x is built along z and then has that axis and z swapped.
+  const swap = part.box || !part.axis ? null : part.axis === "y" ? 1 : 0;
+  const local: Vec = [...at];
+  if (swap !== null) [local[swap], local[2]] = [local[2], local[swap]];
+  const [x, y, z] = local;
   // A solid is a polygon in x/y pushed along z.
   let ring: [number, number][];
   let depth: number;
@@ -117,9 +119,9 @@ function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
       }
     }
   });
-  if (upright) {
+  if (swap !== null) {
     for (const data of [tris, lines]) {
-      for (let k = 0; k < data.length; k += 3) [data[k + 1], data[k + 2]] = [data[k + 2]!, data[k + 1]!];
+      for (let k = 0; k < data.length; k += 3) [data[k + swap], data[k + 2]] = [data[k + 2]!, data[k + swap]!];
     }
   }
   return { tris, lines };

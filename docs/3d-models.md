@@ -64,7 +64,7 @@ the reader. `at` is the **centre** of a part.
 | `box` | `[width, height, depth]` |
 | `radius` | Optional, on a box: rounds its four corners as seen from the front |
 | `cylinder` | `[radius, length]`, along `z`; drawn with 12 sides |
-| `axis` | `"y"` stands a cylinder upright |
+| `axis` | `"y"` stands a cylinder upright, `"x"` lays it sideways |
 | `at` | Centre, `[x, y, z]` |
 | `color` | One of the names below |
 | `repeat` | `{"count": n, "step": [x, y, z]}` |
