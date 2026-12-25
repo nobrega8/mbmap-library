@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "MLIO",
+  "models": [
+    "MLIO"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat MLIO I/O module with 2 DO, 4 AI and 1 AO.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, MLIO Modbus table",
+  "sources": [
+    {
+      "title": "MLIO Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/MLIO_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "0ddfe51335e24c69fb750593a217d6d8b589c6ff4b28228a077d5804217f9a44"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module ID lower byte 0x0104 hex High byte: module ID upper byte"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version, lower byte 6hex High byte: firmware version, upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "R", "description": "Low byte: module status, lower byte bit 0 – EEPROM writing enabled bit 4 – EEPROM init bit 5 – calibration offset bit 6 – calibration span bit 7 – calibration enabled EEPROM init is executed if the INIT was ON at the module power-up; when writing 1 to bit 4, the switch must be OFF (indicated by bit 2 of status MSB) calibration enabled is executed by writing a 1 into bit 7 (indicated by bit 3 in status MSB) calibration offset is executed by writing a 0 (must have been 1) to bit 7 and writing..."},
+    {"name": "Address / Baud rate", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address !!! the change will be effective after restart only (however the register will be set immediately) This is the actual module address configured by software or hardware switches. High byte: communication, no parity 10 = 1200 bps dec 11 = 2400 bps dec 12 = 4800 bps dec 13 = 9600 bps dec 15 = 19200 bps dec 16 = 57600 bps dec 17 = 115200 bps dec !!! the change will be effective after restart only (however the register will be set immediately)"},
+    {"name": "Input range for channels AI1, AI2 / Input range for channels AI3, AI4", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "R", "description": "Low byte: 2 … voltage 0 to 10 V 5 … resistance 0 to 5000 ohm bit 0 – bit 3… channel 1 bit 4 – bit 7… channel 2 High byte: 5 … resistance 0 to 5000 ohm bit 0 – bit 3… channel 3 bit 4 – bit 7… channel 4"},
+    {"name": "SSR threshold value", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "There is a position for another output (SSR) on the board. The output is optionally linked with the analogue output. The value in this register specifies the switching threshold value. It is multiplied by 10, e.g. 50 (0x32) is for 5V. With this setting the SSR will be off for 0...5V, and on for 5.1V to 10.0V. If this register is set to 0, the SSR is controllerd separately over register relay (10LSB)"},
+    {"name": "SSR hysteresis", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Hysteresis for SSR relay switching. The hysteresis applies both above and below the setpoint. See register 6LSB, MSB. The value is multiplied by 10. 1 = 0.1 V Example: if the value is 2 dec and register 6 value is 50dec, the SSR switches on at 5.2 V, and off at 4.8 V"},
+    {"name": "Relay state / Relay time", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: relays go on or off (according to corresponding bits) if there was no communication with module for a given time and in relay com the corresponding relay bit is set to 1 bit 0 is relay 1 bit 1 is relay 2 High byte: time in [s] of no communication which is considered as communication failure if set to 0, the function is disabled"},
+    {"name": "Relay start enable / Relay start", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: startup relay behaviour 0 – relays are not commanded 1 – the corresponding relay is set to its relay start value after module startup bit 0 is relay 1 bit 1 is relay 2 High byte: relay status between power-up and first bus command bit 0 is relay 1 bit 1 is relay 2"},
+    {"name": "Relay", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: value for commanding the digital outputs bit 0 is relay 1 bit 1 is relay 2 bit 2 is SSR (reserved)"},
+    {"name": "AO value", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "analogue output value in %, or V * 10 maximum value is 100 dec 0 = 0 V 100 = 10 V"},
+    {"name": "Relay com", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "RW", "description": "0 – when no communication, relays stay in last state 1 – when no communication, relays are set to relay state values bit 0 is relay 1 bit 1 is relay 2"},
+    {"name": "Input AI1 voltage", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "R", "description": "0 to 10V 0dec … 0,00V 9999dec … 10,00V measured values at the inputs"},
+    {"name": "Input AI2 voltage", "group": "Registers", "area": "holding", "address": 14, "type": "uint16", "access": "R", "description": "0 to 10V 0dec … 0,00V 9999dec … 10,00V measured values at the inputs"},
+    {"name": "Input AI3 voltage", "group": "Registers", "area": "holding", "address": 15, "type": "uint16", "access": "R", "description": "0 to 10V 0dec … 0,00V 9999dec … 10,00V measured values at the inputs"},
+    {"name": "Input AI4 voltage", "group": "Registers", "area": "holding", "address": 16, "type": "uint16", "access": "R", "description": "0 to 10V 0dec … 0,00V 9999dec … 10,00V measured values at the inputs"},
+    {"name": "Input AI1 resistance", "group": "Registers", "area": "holding", "address": 17, "type": "uint16", "access": "R", "description": "0 to 5000 Ohm 0dec … 0 Ohm 50 000dec … 5 000 Ohm measured values at the inputs"},
+    {"name": "Input AI2 resistance", "group": "Registers", "area": "holding", "address": 18, "type": "uint16", "access": "R", "description": "0 to 5000 Ohm 0dec … 0 Ohm 50 000dec … 5 000 Ohm measured values at the inputs"},
+    {"name": "Input AI3 resistance", "group": "Registers", "area": "holding", "address": 19, "type": "uint16", "access": "R", "description": "0 to 5000 Ohm 0dec … 0 Ohm 50 000dec … 5 000 Ohm measured values at the inputs"},
+    {"name": "Input AI4 resistance", "group": "Registers", "area": "holding", "address": 20, "type": "uint16", "access": "R", "description": "0 to 5000 Ohm 0dec … 0 Ohm 50 000dec … 5 000 Ohm measured values at the inputs"},
+    {"name": "Input AI1 temperature", "group": "Registers", "area": "holding", "address": 21, "type": "uint16", "access": "R", "description": "a Pt 1000 must be connected 60536dec … -50,00 °C 0dec … 0,00 °C 15000dec … 150,00 °C measured values at the inputs"},
+    {"name": "Input AI2 temperature", "group": "Registers", "area": "holding", "address": 22, "type": "uint16", "access": "R", "description": "a Pt 1000 must be connected 60536dec … -50,00 °C 0dec … 0,00 °C 15000dec … 150,00 °C measured values at the inputs"},
+    {"name": "Input AI3 temperature", "group": "Registers", "area": "holding", "address": 23, "type": "uint16", "access": "R", "description": "a Pt 1000 must be connected 60536dec … -50,00 °C 0dec … 0,00 °C 15000dec … 150,00 °C measured values at the inputs"},
+    {"name": "Input AI4 temperature", "group": "Registers", "area": "holding", "address": 24, "type": "uint16", "access": "R", "description": "a Pt 1000 must be connected 60536dec … -50,00 °C 0dec … 0,00 °C 15000dec … 150,00 °C measured values at the inputs"},
+    {"name": "AI values as binary inputs", "group": "Registers", "area": "holding", "address": 25, "type": "uint16", "access": "R", "description": "AI values, if the inputs are used as potential-free on/off contacts. true ... contact closed false... contact open bit 0 = AI1 bit 1 = AI2 bit 2 = AI3 bit 3 = AI4"},
+    {"name": "Input AI1 special", "group": "Registers", "area": "holding", "address": 26, "type": "uint16", "access": "R", "description": "AI1 value is changed according to the HW input range switch: VOLTAGE (0...10V) *100 0 = 0,00 V, 9999 = 10,00 V RESISTANCE (R) *10 0 = 0,0 Ohm 50000 = 5000,0 Ohm measured values at the inputs"},
+    {"name": "Input AI2 special", "group": "Registers", "area": "holding", "address": 27, "type": "uint16", "access": "R", "description": "AI2 value, same as AI1 measured values at the inputs"},
+    {"name": "Input AI3 special", "group": "Registers", "area": "holding", "address": 28, "type": "uint16", "access": "R", "description": "AI3 value, same as AI1 measured values at the inputs"},
+    {"name": "Input AI4 special", "group": "Registers", "area": "holding", "address": 29, "type": "uint16", "access": "R", "description": "AI4 value, same as AI1 measured values at the inputs"}
+  ]
+}
