@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "M210",
+  "models": [
+    "M210"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat M210 module with 8 digital outputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, M210 Modbus table",
+  "sources": [
+    {
+      "title": "M210 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/M210_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "7481b145ad916c05e9e2c70ba80e46d9e080b325560f2a6a177659391644f11a"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0021hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 3hex High byte: firmware version upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt received data will be written to RAM only bit 2 reserved bit 3 reserved bit 4 - 0 bit 5 - 1 bit 6 - 0 bit 7 - 1"},
+    {"name": "Address / Baud rate (communication speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38400 bps 16dec … 57600 bps 17dec … 115200 bps The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Relay", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: relay outputs on / off bit 0 is relay 1 ... bit 7 is relay 8"},
+    {"name": "Relay com / Relay state", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: 0 – when no communication, relays stay in last state 1 – when no communication, relays are set to relay state values bit 0 is relay 1 ... bit 7 is relay 8 High byte: relays go on or off (according to corresponding bits) if there was no communication with module for a given time and in relay com the corresponding relay bit is set to 1 bit 0 is relay 1 ... bit 7 is relay 8"},
+    {"name": "Relay time / Relay start enable", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: time in [s] of no communication which is considered as communication failure if set to 0, the function is disabled High byte: startup relay behaviour 0 – relays are not commanded 1 – the corresponding relay is set to its relay start value after module startup bit 0 is relay 1 ... bit 7 is relay 8"},
+    {"name": "Relay start", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: relay status between power-up and first bus command if set to 0, the function is disabled"},
+    {"name": "Uptime (1-2)", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "R", "description": "Low byte: time in seconds since module power-up or reset LSB"},
+    {"name": "Uptime (3-4)", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "R", "description": "High byte: MSB"},
+    {"name": "Number of EE write cycles 1", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "R", "description": "Low byte: number of EEPROM writing cycles (address, baud rate, range...), just for information counter 0...FFFE; no overflow. When FFFE is reached, the counter stops."}
+  ]
+}
