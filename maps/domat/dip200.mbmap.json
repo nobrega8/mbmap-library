@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "DIP200",
+  "models": [
+    "DIP200"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat DIP200 presence and light intensity sensor.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, DIP200 Modbus table",
+  "sources": [
+    {
+      "title": "DIP200 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/DIP200_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "fe5d67f71f98055ce3d6327463797e160bf14b436b2b1d9e2c4741f8c19c7d29"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 3100hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "FW version 0009hex", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 4 – EEPROM init EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt all data will be written to RAM only bit 2 – 1 – EPROM initialised bit 3 – 0 bit 4 - 0 bit 5..."},
+    {"name": "Address / Baud rate", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: Modbus module address (default = 1) !!! the change will be effective after restart only (however the register will be set immediately) High byte: 10dec … 1 200 bps 11dec … 2 400 bps 12dec … 4 800 bps 13dec … 9 600 bps (default) 14dec … 19 200 bps 15dec … 38 400 bps 16dec … 57 600 bps 17dec … 115 200 bps !!! the change will be effective after restart only (however the register will be set immediately)"},
+    {"name": "Serial port settings", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: serial port communication parameters (default = no parity, one stop bit, 0x00) bit 0-1 ... parity (00 – no parity, 01 – even, 10 – odd) bit 2 ... number stop bits (0 – one, 1 - two) !!! the change will be effective after restart only (however the register will be set immediately) High byte: reserved, default value 0000hex"},
+    {"name": "Light intensity", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "R", "description": "light intensity 0002hex - 2lx 0BB8hex – 3 000lx"},
+    {"name": "Presence", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "R", "description": "Low byte: bit 0 – 0 nobody present - 1 occupied bit 1 to bit 7 not used default 0 High byte: reserved, default value 0000hex"},
+    {"name": "PIR Trigger Delay Time", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "0005hex - 5sec 0E10hex – 3600sec(MAX.) 1 bit = 1 sec Default is 300seconds"},
+    {"name": "LUX sample Rate", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: 0001hex - 1sec 003Chex – 60sec(MAX.) 1 bit = 1 sec Default is 15seconds High byte: reserved, default value 0000hex"},
+    {"name": "LED Control", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: bit 0 – 1 LED enable (LED flashes when PIR is triggered) - 0 LED disable bit 1 to bit 7 not used default 0 D efault of Bit 0 is 1 High byte: reserved, default value 00hex"}
+  ]
+}
