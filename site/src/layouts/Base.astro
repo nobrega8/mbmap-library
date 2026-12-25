@@ -26,11 +26,16 @@ interface Props {
   noindex?: boolean;
   /** The page has no translation: it is shown in English, with a note */
   untranslated?: boolean;
+  /**
+   * Only the labels are translated, the content is English (devices, manufacturers): search engines
+   * get the English page alone, the other languages stay usable but out of their index
+   */
+  englishContent?: boolean;
   /** The same page as Markdown, for tools that read pages (offered as <link rel="alternate">) */
   markdownUrl?: string;
 }
 
-const { title, fullTitle = false, description, nav, jsonLd = [], ogType = "website", noindex = false, untranslated = false, markdownUrl } = Astro.props;
+const { title, fullTitle = false, description, nav, jsonLd = [], ogType = "website", noindex = false, untranslated = false, englishContent = false, markdownUrl } = Astro.props;
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const t = useT(locale);
 // The same page in every language, for the switcher and the hreflang links
@@ -38,7 +43,9 @@ const englishPath = stripLocale(Astro.url.pathname, locale);
 const inLocale = (l: Locale) => new URL(l === DEFAULT_LOCALE ? englishPath : englishPath.replace(href("/"), href(`/${l}/`)), Astro.site).href;
 const alternates = (untranslated ? [DEFAULT_LOCALE] : LOCALES).map((l) => [l, inLocale(l)] as const);
 // An English page shown under another language is not a page of its own
-const hidden = noindex || (untranslated && locale !== DEFAULT_LOCALE);
+const hidden = noindex || ((untranslated || englishContent) && locale !== DEFAULT_LOCALE);
+// Languages announced to search engines
+const hreflangs = englishContent ? [] : alternates;
 const pageTitle = fullTitle ? title : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname.replace(/\/index$|\.html$/, "") || "/", Astro.site).href;
 const ogImage = new URL(href("/social-banner.png"), Astro.site).href;
@@ -74,8 +81,8 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alternates.map(([l, url]) => <link rel="alternate" hreflang={hreflang(l as Locale)} href={url} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0]![1]} />
+    {hreflangs.map(([l, url]) => <link rel="alternate" hreflang={hreflang(l as Locale)} href={url} />)}
+    {hreflangs.length > 0 && <link rel="alternate" hreflang="x-default" href={hreflangs[0]![1]} />}
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     {
       // First visit to the English page: open it in the language of the browser, unless the visitor

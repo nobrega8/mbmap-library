@@ -29,7 +29,8 @@ function clearAnalyticsCookies() {
 
 let loaded = false;
 function loadAnalytics() {
-  if (loaded || !id) return;
+  // Local builds and `astro dev` are not visits
+  if (loaded || !id || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
   loaded = true;
   const w = window as unknown as { dataLayer: Record<string, unknown>[] };
   w.dataLayer = w.dataLayer || [];
