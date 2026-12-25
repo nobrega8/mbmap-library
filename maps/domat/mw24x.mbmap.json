@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "MW24x series",
+  "models": [
+    "MW240",
+    "MW241"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat MW24x series compact modules with 2 DI and 2 DO.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, MW24x series Modbus table",
+  "sources": [
+    {
+      "title": "MW24x series Modbus table",
+      "url": "https://domat.blob.core.windows.net/cms/UserFiles/Modbus_tabulky/MW24x_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "f3c129e3c5d53a4a3bfb69ffb9001c4e6a6fa3a63d73a39a01601819fd307179"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Modbus ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "module ID the module ID is: mw240 … 0A24hex mw241 … 0A25hex"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "firmware version lower byte FW version", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 1 – SW reset enable bit 4 – EEPROM init EEPROM init is performed if the INIT switch was ON at start, and when setting bit 4 to 1 the switch must be off (indicated by bit 2 in status MSB); SW reset by writing to the register SW reset (addr. 1002) High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address !! Attention !! The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: communication, no parity 10dec … 1 200bps 11dec … 2 400bps 12dec … 4 800bps 13dec … 9 600bps 14dec … 19 200bps 15dec … 38 400bps 16dec … 57 600bps 17dec … 115 200bps !! Attention !! The changes will become active only after module restart (the register is written immediately, the new baud rate is..."},
+    {"name": "SW config (1-2)", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: with edge on the input, the relay toggles (edge) bit 0 – input 1 relay 1 bit 1 – input 2 relay 2 bit 2 – input 1 relay 2 bit 3 – input 2 relay 1 copies the input state, but writing on the relay follows only if the input changes its state (state change) bit 4 – input 1 relay 1 bit 5 – input 2 relay 2 bit 6 – input 1 relay 2 bit 7 – input 2 relay 1 log. 0 the function is inactive log. 1 function activated for this input and relay See also below, Diagrams... Edge on inputs is..."},
+    {"name": "SW / MB config 1", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "bit 0 – when reacting on pulse, the module reacts on rising or falling edge bit 1 – relay 1 priority in state mode (see MB config 1) bit 2 – relay 2 priority in state mode (see MB config 1) bit 0 log. 0 reaction on rising edge bit 0 log. 1 reaction on falling edge bit 1,2 log. 0 button has higher priority bit 1,2 log. 1 Modbus has higher priority"},
+    {"name": "Latch state / Relay com", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: state to be catched at digital inputs 0 – will catch log. 0 1 – will catch log. 1 bit 0 is button 1 bit 1 is button 2 High byte: 0 – on the corresponding bit means that there is no action at no communication 1 – on the corresponding bit means that the output is set to the relay state value at no communication bit 0 is relay 1 bit 1 is relay 2"},
+    {"name": "Relay state / Relay time", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: the relays go on or off (according to the settings here) if the module has not been requested over Modbus for a defined time and the relay com is set to 1 for the particular bit bit 0 is relay 1 bit 1 is relay 2 High byte: timeout [s] which is considered as communication failure and relays go to predefined states if set to 0, no action is taken on comm. failure"},
+    {"name": "Relay start enable / Relay start", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: startup relay settings enable 0 – on the corresponding bit means that there is no action until the first Modbus writing or input command comes 1 – on the corresponding bit means that the output is set to the relay start at startup bit 0 is relay 1 bit 1 is relay 2 High byte: relay status after startup bit 0 is relay 1 bit 1 is relay 2"},
+    {"name": "Modbus relay", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: relay state set over Modbus bit 0 is relay 1 bit 1 is relay 2"},
+    {"name": "Latch enable", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "Low byte: latch function enable for each input – if set to 1 the latched value bit goes to 0 and stays so until the latched value is detected; after RESET the register is set to 0 reset the latched value register bits to 0 by changing the value of latch enable bits from 0 to 1 (= disable and enable latching for individual bits) bit 0 is input 1 bit 1 is input 2"},
+    {"name": "Inputs / Latched value", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "R", "description": "Low byte: reading of the inputs (DI1-DI2) bit 0 is input 1 bit 1 is input 2 High byte: catched values 0 – if the latched state has not been detected at the input since latch enable 1 - if the latched state has been detected at the input since latch enable reset of individual bits: disable and enable the corresponding bits – see register latch enable bit 0 is button 1 bit 1 is button 2"},
+    {"name": "Relay / Buttons", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "R", "description": "Low byte: actual status of relay outputs bit 0 is relay 1 bit 1 is relay 2 High byte: requested state of relays by the buttons bit 0 is button 1 bit 1 is button 2"},
+    {"name": "Up button short pushes / Up button long pushes", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "R", "description": "Low byte: number of short pushes for the UP button, after overflow starts at 0 High byte: number of long pushes for the UP button, after overflow starts at 0"},
+    {"name": "Down button short pushes / Down button long pushes", "group": "Registers", "area": "holding", "address": 14, "type": "uint16", "access": "R", "description": "Low byte: number of short pushes for the DOWN button, after overflow starts at 0 High byte: number of long pushes for the DOWN button, after overflow starts at 0"},
+    {"name": "Actual position / Actual slat position", "group": "Registers", "area": "holding", "address": 15, "type": "uint16", "access": "R", "description": "Low byte: actual position of the blinds (updated once per second when moving) in %, range 0 .. 100 % 0% = up, 100% = down High byte: the current position of the slats (calibration during longer movement); approximate value, calculated from the time rotation time reg. 18 MSB to output resolution -> 100ms in %, range 0 .. 100 % 0% = up, 100% = down"},
+    {"name": "Manual control / Position command", "group": "Registers", "area": "holding", "address": 16, "type": "uint16", "access": "RW", "description": "Low byte: manual blinds control: if the bit 0 is 1, blinds are controlled over the bus and local user intervention is blocked (see position command) Note: If rising edge (0->1) is detected on bit0, there are three possible actions: Position command (17MSB) is same as actual position (16LSB) and position command is not 0 or 100 %. In this case the blinds do not change position. Position command (17MSB) is 0 or 100 %. In this case blinds travel to the minimum / maximum position for the whole..."},
+    {"name": "Rotation time", "group": "Registers", "area": "holding", "address": 17, "type": "uint16", "access": "RW", "description": "time to change the position of the slats between end positions (0 -> 100 % or 100 -> 0 %) in [0.1 s], range 1 to 255"},
+    {"name": "Whole position time down / Switch short time", "group": "Registers", "area": "holding", "address": 18, "type": "uint16", "access": "RW", "description": "Low byte: time to travel the blinds between end positions (downward) in [s], range 1 to 255 High byte: time to discriminate between short and long push (short -slat rotation of move short time, long – travel to end position (up / down)) in [0.1 s]"},
+    {"name": "Move short time / Waiting time up/down", "group": "Registers", "area": "holding", "address": 19, "type": "uint16", "access": "RW", "description": "Low byte: time to rotate the slats at short push in [0.1 s], range 1 to 255 High byte: time delay for movement direction change (up / down), motor protection in [0.1 s], range 6 to 30"},
+    {"name": "Serial num mirror", "group": "Registers", "area": "holding", "address": 20, "type": "uint16", "access": "RW", "description": "module serial number (read-only mirror, see reg. serial num)"},
+    {"name": "Set slat position", "group": "Registers", "area": "holding", "address": 23, "type": "uint16", "access": "RW", "description": "Adjusting the position(angle) of the slats, the appropriate action is performed only when the value is changed; approximate value, calculated from the time of reg. rotation time 18 MSB to output resolution -> 100ms in %, range 0 .. 100%, [100% full shading, downward movement]"},
+    {"name": "Manual control mirror", "group": "Registers", "area": "holding", "address": 24, "type": "uint16", "access": "RW", "description": "changes in this register are copied to manual control reg. 17 LSB"},
+    {"name": "Position command mirror", "group": "Registers", "area": "holding", "address": 25, "type": "uint16", "access": "RW", "description": "changes in this register are copied to position command reg. 17 MSB"},
+    {"name": "Whole position time up / Sunblind post-rotation", "group": "Registers", "area": "holding", "address": 26, "type": "uint16", "access": "RW", "description": "Low byte: time to travel the blinds between end positions (upwards) in [s], range 1 to 255 High byte: setting the blinds to original angle after finishing movement caused by a long push by the user; enabling for this function see reg. sunblind settings 18 LSB bit 2 Range [0..100%] convention: 100% -slats fully folded (standard tilt on movement down), 0% - slats fully open (standard tilt during upward movement); approximate value, calculated from rotation time reg. 18MSB to output resolution..."},
+    {"name": "Uptime", "group": "Registers", "area": "holding", "address": 999, "type": "uint16", "access": "R", "description": "Module uptime (since power-up or reset) [s]"},
+    {"name": "SW reset", "group": "Registers", "area": "holding", "address": 1001, "type": "uint16", "access": "RW", "description": "Writing a non-zero value performs a software reset if it has been allowed, see status LSB bit1"},
+    {"name": "Serial num", "group": "Registers", "area": "holding", "address": 1002, "type": "uint16", "access": "RW", "description": "module serial number (written in factory; one time programmable only if the value is 0, writing must be made in a single Modbus telegram)"}
+  ]
+}
