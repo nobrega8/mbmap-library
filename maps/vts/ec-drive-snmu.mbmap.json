@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "VTS",
+  "model": "SNMU EC drive",
+  "models": [
+    "1.5 kW SNMU EC",
+    "2.4 kW SNMU EC"
+  ],
+  "vendor_website": "https://www.vtsgroup.com",
+  "description": "VTS 1.5 and 2.4 kW SNMU EC fan motor drives.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "VTS, EC drives in VTS devices, version 1.4",
+  "sources": [
+    {
+      "title": "EC drives in VTS devices, version 1.4",
+      "url": "https://vtsgroup.com/files/document-files/3829/EC%20drives%20in%20VTS%20devices%20v1.4%20%2804.2025%29.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "dd28d6235a278c9ae21496beb974b56acd70b23df4d3a568988fb7ede7df6e04"
+    }
+  ],
+  "notes": [
+    "Addresses are the values printed in the document, used as zero-based.",
+    "Spare-part drives are delivered at address 129.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Status", "group": "Status", "area": "input", "address": 26883, "type": "uint16", "access": "R", "description": "Bit 0: running test passed."},
+    {"name": "Sequencer state", "group": "Status", "area": "input", "address": 26884, "type": "uint16", "access": "R", "enum": {"0": "Power on", "1": "Stop", "2": "Measuring offset current", "3": "Charging bootstrap capacitors", "4": "Motor running", "5": "Fault", "6": "Catch spin", "7": "Parking", "8": "Open loop acceleration"}},
+    {"name": "Modbus address", "group": "Identification", "area": "input", "address": 26885, "type": "uint16", "access": "R"},
+    {"name": "Fault flags", "group": "Status", "area": "input", "address": 26887, "type": "uint16", "access": "R", "description": "Bit 0 PWM, 1 DC critical overvoltage, 2 DC overvoltage, 3 DC undervoltage, 4 PLL, 5 zero speed, 6 over temperature, 7 locked rotor, 10 controller, 12 parameter load, 13 communication."},
+    {"name": "Speed", "group": "Measurements", "area": "input", "address": 26894, "type": "uint16", "access": "R", "unit": "rpm"},
+    {"name": "Motor current", "group": "Measurements", "area": "input", "address": 26895, "type": "uint16", "access": "R", "unit": "A", "scale": 0.01},
+    {"name": "DC bus voltage", "group": "Measurements", "area": "input", "address": 26900, "type": "uint16", "access": "R", "unit": "V"},
+    {"name": "Transistor temperature", "group": "Measurements", "area": "input", "address": 26902, "type": "int16", "access": "R", "unit": "°C", "scale": 0.1},
+    {"name": "Controller temperature", "group": "Measurements", "area": "input", "address": 26904, "type": "int16", "access": "R", "unit": "°C", "scale": 0.1},
+    {"name": "Power-on minutes", "group": "Status", "area": "input", "address": 26908, "type": "uint16", "access": "R", "unit": "min"},
+    {"name": "Power-on hours", "group": "Status", "area": "input", "address": 26909, "type": "uint16", "access": "R", "unit": "h"},
+    {"name": "Rated speed", "group": "Identification", "area": "input", "address": 26917, "type": "uint16", "access": "R", "unit": "rpm"},
+    {"name": "Operation minutes", "group": "Status", "area": "input", "address": 26918, "type": "uint16", "access": "R", "unit": "min"},
+    {"name": "Operation hours", "group": "Status", "area": "input", "address": 26919, "type": "uint16", "access": "R", "unit": "h"},
+    {"name": "Baud rate", "group": "Communication", "area": "holding", "address": 26627, "type": "uint16", "access": "RW", "enum": {"9600": "9600", "19200": "19200"}},
+    {"name": "Control mode", "group": "Configuration", "area": "holding", "address": 26628, "type": "uint16", "access": "RW", "enum": {"0": "Modbus", "1": "0-10 V"}},
+    {"name": "Failsafe speed", "group": "Configuration", "area": "holding", "address": 26629, "type": "uint16", "access": "RW", "unit": "rpm"},
+    {"name": "Fire speed", "group": "Configuration", "area": "holding", "address": 26630, "type": "uint16", "access": "RW", "unit": "rpm"},
+    {"name": "Maximum speed", "group": "Configuration", "area": "holding", "address": 26632, "type": "uint16", "access": "RW", "unit": "rpm"},
+    {"name": "Communication loss alarm delay", "group": "Communication", "area": "holding", "address": 26641, "type": "uint16", "access": "RW", "unit": "s", "scale": 0.01},
+    {"name": "Parity", "group": "Communication", "area": "holding", "address": 26644, "type": "uint16", "access": "RW", "enum": {"0": "None", "1": "Odd", "2": "Even"}},
+    {"name": "Stop bits", "group": "Communication", "area": "holding", "address": 26645, "type": "uint16", "access": "RW"},
+    {"name": "Speed setpoint", "group": "Control", "area": "holding", "address": 26648, "type": "uint16", "access": "RW", "unit": "rpm"},
+    {"name": "Communication alarm source", "group": "Configuration", "area": "holding", "address": 26653, "type": "uint16", "access": "RW", "enum": {"0": "Modbus", "1": "0-10 V", "2": "None"}},
+    {"name": "Alarm relay function", "group": "Configuration", "area": "holding", "address": 26662, "type": "uint16", "access": "RW", "enum": {"0": "Fault indication 1", "1": "Running", "2": "Fault indication 2"}},
+    {"name": "Failsafe voltage level", "group": "Configuration", "area": "holding", "address": 26668, "type": "uint16", "access": "RW", "unit": "V", "scale": 0.1},
+    {"name": "Modbus address setting", "group": "Communication", "area": "holding", "address": 26669, "type": "uint16", "access": "RW"}
+  ]
+}
