@@ -1,0 +1,44 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Sentera",
+  "model": "DTS series",
+  "models": ["DTS-M", "DTS-L", "DTS-M-080", "DTS-M-160", "DTS-L-080"],
+  "vendor_website": "sentera.eu",
+  "description": "Temperature sensor for air ducts",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Sentera, DTS series Modbus register map",
+  "sources": [
+    {"title": "DTS-M-080 Modbus register map", "url": "https://www.sentera.eu/en/files/article/document/mbrm/dts-m-080-modbus-register-map.pdf", "accessed": "2026-12-25", "sha256": "b094c3662ed996533acf2e1fb55dcf1a072329178ac9d20c90cf1117c0c3f256"},
+    {"title": "DTS-M-160 Modbus register map", "url": "https://www.sentera.eu/en/files/article/document/mbrm/dts-m-160-modbus-register-map.pdf", "accessed": "2026-12-25", "sha256": "b094c3662ed996533acf2e1fb55dcf1a072329178ac9d20c90cf1117c0c3f256"},
+    {"title": "DTS-L-080 Modbus register map", "url": "https://www.sentera.eu/en/files/article/document/mbrm/dts-l-080-modbus-register-map.pdf", "accessed": "2026-12-25", "sha256": "e3bcef0eba1725ae8d91e0df894d619a835dcd14a0179527501a28172c5234c7"}
+  ],
+  "notes": [
+    "The manufacturer numbers registers from 1; addresses here are zero-based (register 1 is address 0).",
+    "Default serial settings: address 1, 19200 bit/s, 8E1.",
+    "Transcribed from the manufacturer's register map. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Temperature reading", "group": "Measurements", "area": "input", "address": 0, "type": "int16", "access": "R", "unit": "°C", "scale": 0.1},
+    {"name": "Temperature sensor fault", "group": "Measurements", "area": "input", "address": 4, "type": "uint16", "access": "R", "enum": {"0": "No", "1": "Yes"}},
+    {"name": "Device slave address", "group": "Communication", "area": "holding", "address": 0, "type": "uint16", "access": "RW", "write_min": 1, "write_max": 247, "description": "Modbus device address"},
+    {"name": "Modbus baud rate", "group": "Communication", "area": "holding", "address": 1, "type": "uint16", "access": "RW", "scale": 9600.0, "description": "Modbus communication baud rate"},
+    {"name": "Modbus parity", "group": "Communication", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "enum": {"0": "8N1", "1": "8E1"}},
+    {"name": "Device type", "group": "Identification", "area": "holding", "address": 3, "type": "uint16", "access": "R", "enum": {"1112": "DTS-M", "1113": "DTS-L"}, "role": "model"},
+    {"name": "HW version", "group": "Identification", "area": "holding", "address": 4, "type": "uint16", "access": "R", "description": "0x0100 is version 1.0"},
+    {"name": "FW version", "group": "Identification", "area": "holding", "address": 5, "type": "uint16", "access": "R", "role": "firmware", "description": "0x0100 is version 1.0"},
+    {"name": "Modbus network resistor termination (NRT)", "group": "Communication", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "enum": {"0": "NBT disconnected", "1": "NBT connected"}},
+    {"name": "Modbus registers reset", "group": "Communication", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "enum": {"0": "Idle", "1": "Reset Modbus Registers"}}
+  ]
+}
