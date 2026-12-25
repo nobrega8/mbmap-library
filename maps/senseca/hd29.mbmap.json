@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Senseca",
+  "model": "HD29",
+  "models": [
+    "HD29"
+  ],
+  "vendor_website": "senseca.com",
+  "description": "Air velocity transmitter",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Senseca, HD29 instruction manual",
+  "sources": [
+    {
+      "title": "HD29 instruction manual",
+      "url": "https://www.senseca.com/asset-center/environmental/manuals/ambient-and-comfort/air-speed/HVAC-transmitter/umn_fam_HD29_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "59a82667f9a2a406f5711f7c1607b5a7ce281972dd1ecf20f7b71d1fa673d6b5"
+    }
+  ],
+  "notes": [
+    "Addresses are the register addresses printed in the manual, used as zero-based protocol addresses.",
+    "32-bit values use two registers, most significant word at the lower address unless noted.",
+    "Coils and discrete inputs are not listed. Which registers exist depends on the model variant.",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Air speed [x100]", "group": "General", "area": "input", "address": 0, "type": "int16", "access": "R", "description": "Air speed in the set unit of measurement [x100]"},
+    {"name": "Temperature [x10]", "group": "General", "area": "input", "address": 1, "type": "int16", "access": "R", "description": "Temperature in the set unit of measurement [x10]"},
+    {"name": "Relative humidity [x10]", "group": "General", "area": "input", "address": 2, "type": "int16", "access": "R", "unit": "%RH", "description": "Relative humidity in % [x10]"},
+    {"name": "Dew Point (calculated from T/RH) [x10]", "group": "General", "area": "input", "address": 3, "type": "int16", "access": "R", "description": "Dew Point (calculated from T/RH) in the set unit of measurement [x10]"},
+    {"name": "Absolute humidity (calculated from T/RH) [x10]", "group": "General", "area": "input", "address": 4, "type": "int16", "access": "R", "unit": "g/m³", "description": "Absolute humidity (calculated from T/RH) in g/m3 [x10]"},
+    {"name": "Wet bulb temperature (calculated from T/RH) [x10]", "group": "General", "area": "input", "address": 5, "type": "int16", "access": "R", "description": "Wet bulb temperature (calculated from T/RH) in the set unit of measurement [x10]"},
+    {"name": "Error register - Air speed measurement error", "group": "General", "area": "input", "address": 6, "type": "bool", "bit": 0, "access": "R"},
+    {"name": "Error register - Temperature measurement error", "group": "General", "area": "input", "address": 6, "type": "bool", "bit": 1, "access": "R"},
+    {"name": "Error register - Relative humidity measurement error", "group": "General", "area": "input", "address": 6, "type": "bool", "bit": 2, "access": "R"},
+    {"name": "Instrument firmware revision", "group": "General", "area": "input", "address": 7, "type": "int16", "access": "R", "description": "Instrument firmware revision The most significant byte indicates the major revision; the least significant byte indicates the minor revision"},
+    {"name": "Number of Modbus communication errors", "group": "General", "area": "input", "address": 8, "type": "int16", "access": "R"},
+    {"name": "Current setting of “FAST/SLOW” short jumper", "group": "General", "area": "input", "address": 9, "type": "int16", "access": "R", "enum": {"0": "SLOW", "1": "FAST"}, "description": "Current setting of “FAST/SLOW” short jumper: 0=SLOW, 1=FAST The short jumper setting is only significant if the use of the jumper is enabled (see Holding Register with address 7)."},
+    {"name": "RS485 Baud Rate", "group": "General", "area": "holding", "address": 0, "type": "int16", "access": "RW", "enum": {"0": "1200", "1": "2400", "2": "4800", "3": "9600", "5": "38400", "6": "57600", "7": "115200"}, "description": "RS485 Baud Rate: 0=1200, 1=2400, 2=4800, 3=9600, 4=19200 (default) 5=38400, 6=57600, 7=115200"},
+    {"name": "RS485 parity and stop bits", "group": "General", "area": "holding", "address": 1, "type": "int16", "access": "RW", "description": "RS485 parity and stop bits: 0=8N1, 1=8N2, 2=8E1 (default), 3=8E2, 4=8O1, 5=8O2 (N=no parity, E=even parity, O=odd parity)"},
+    {"name": "Instrument address for the Modbus protocol", "group": "General", "area": "holding", "address": 2, "type": "int16", "access": "RW", "description": "Instrument address for the Modbus protocol (1…247, default=1)."},
+    {"name": "Temperature unit of measurement", "group": "General", "area": "holding", "address": 3, "type": "int16", "access": "RW", "enum": {"0": "°C (default", "1": "°F"}, "description": "Temperature unit of measurement: 0=°C (default), 1=°F"},
+    {"name": "Air speed unit of measurement", "group": "General", "area": "holding", "address": 4, "type": "int16", "access": "RW", "enum": {"0": "m", "1": "km", "2": "ft", "3": "mph"}, "description": "Air speed unit of measurement: 0=m/s (default), 1=km/h, 2=ft/s, 3=mph"},
+    {"name": "Setting of the type of RH calibration to be used", "group": "General", "area": "holding", "address": 5, "type": "int16", "access": "RW", "enum": {"0": "user calibration", "1": "factory calibration (default"}, "description": "Setting of the type of RH calibration to be used: 0=user calibration, 1=factory calibration (default)"},
+    {"name": "Filtering factor “N”", "group": "General", "area": "holding", "address": 6, "type": "int16", "access": "RW", "description": "Filtering factor “N” (0…29, default=0) for calculating air speed measurement. Warning: the filtering factor set in this register is only used if the Holding Register with address 7 is set to 0."},
+    {"name": "Selection of which filtering factor to use for calculating air speed measurement", "group": "General", "area": "holding", "address": 7, "type": "int16", "access": "RW", "description": "Selection of which filtering factor to use for calculating air speed measurement: 0=use the filtering factor set with Holding Register with address 6. 1=use the filtering factor set with “FAST/SLOW” short jumper (default)."}
+  ]
+}
