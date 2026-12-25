@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "UTx00 series",
+  "models": [
+    "UTx00"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat UTx00 series outdoor temperature sensors.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, UTx00 series Modbus table",
+  "sources": [
+    {
+      "title": "UTx00 series Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/UTx00_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "b63198caa60eb1750d4aaef5d0fa4372e25c8cd36b4402325c6805cf87c32d11"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is UT100 000E hex UT200 000F hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 11hex High byte: firmware version upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 4 – EEPROM init bit 5 – calibration offset bit 6 – calibration span bit 7 – calibration enable EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) calibration is enabled when the INIT switch was ON at power-up, and switched OFF before bit 7 was set to 1 (indicated by bit 3 in status MSB) calibration offset change bit 7 from 1 to 0 and..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) !!! The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps !!! The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Input temperature range", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: 1 … Pt 1000 (range -50 °C ÷ +150°C) bit 0 – bit 3 … channel 1"},
+    {"name": "Measured analogue value – channel 1", "group": "Registers", "area": "holding", "address": 5, "type": "int16", "access": "R", "description": "Low byte: 0000 hex = 0 dec … -50.00 °C 3A98 hex = 15000 dec … 100.00 °C 4E20 hex = 20000 dec … 150.00 °C temperature = (measured value / 100 ) - 50 °C", "scale": 0.01, "unit": "°C"},
+    {"name": "Up time (1-2)", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "R", "description": "Low byte: time in seconds since module power-up or reset LSB"},
+    {"name": "Up time (3-4)", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "R", "description": "High byte: MSB"},
+    {"name": "Number of EE write cycles (1-2)", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "R", "description": "Low byte: number of EEPROM writing cycles (address, baud rate, range...), just for information counter 0...FFFE; no overflow. When FFFE is reached, the counter stops."},
+    {"name": "Number of EE calibration (1-2)", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "R", "description": "Low byte: number of EEPROM writing cycles-calibration, just for information counter 0...FFFE; no overflow. When FFFE is reached, the counter stops."},
+    {"name": "Correction (1-2)", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "Low byte: temperature correction number / 100 maximal correction range: -10.00 (-1000) …+10.00 (1000) bit 15 0(default)… final value = (measured value – correction)/100 1 … final value = (measured value + correction)/100"}
+  ]
+}
