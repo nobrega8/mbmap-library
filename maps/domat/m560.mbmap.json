@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "M560",
+  "models": [
+    "M560"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat M560 module with 8 analog inputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, M560 Modbus table",
+  "sources": [
+    {
+      "title": "M560 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/M560_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "0dd497103d309ffb495054932f3287a8b9d8598ab508c5ef6e6f4838b9baee97"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0056hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 1hex High byte: firmware version upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 4 – EEPROM init bit 5 – calibration offset bit 6 – calibration span bit 7 – calibration enable EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) calibration is enabled when the INIT switch was ON at power-up, and switched OFF before bit 7 was set to 1 (indicated by bit 3 in status MSB) calibration offset change bit 7 from 1 to 0 and..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) !!!The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38400 bps 16dec … 57600 bps 17dec … 115200 bps !!!The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Input range for inputs 1, 2 / Input range for inputs 3, 4", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: 1 …Pt1000 (-50 to 150 °C) (-5000 to 15000), divide by 100 to get the correct value 2 … voltage 0V ... 10 V (0 to 10000), divide by 1000 to get the correct value 3 … resistance 0 ... 1600 ohm (0 to 16000), divide by 10 to get the correct value 4 … current 0 ... 20 mA (0 to 20000), divide by 1000 to get the correct value (AI 1-4: internal resistor 125 Ohm must be connected via DIP switch AI 5-8: external resistor 125 Ohm necessary) 5 … resistance 0 – 5000 ohm (0 to 50000), divide by..."},
+    {"name": "Input range for inputs 5, 6 / Input range for inputs 7, 8", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: bit 0 to bit 3: input 5 bit 4 to bit 7: input 6 High byte: bit 0 to bit 3: input 7 bit 4 to bit 7: input 8"},
+    {"name": "Input 1 value", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "R"},
+    {"name": "Input 2 value", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "R"},
+    {"name": "Input 3 value", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "R"},
+    {"name": "Input 4 value", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "R"},
+    {"name": "Input 5 value", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "R"},
+    {"name": "Input 6 value", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "R"},
+    {"name": "Input 7 value", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "R"},
+    {"name": "Input 8 value", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "R"},
+    {"name": "Uptime (1-2)", "group": "Registers", "area": "holding", "address": 15, "type": "uint16", "access": "R", "description": "Low byte: time in seconds since module power-up or reset LSB"},
+    {"name": "Uptime (3-4)", "group": "Registers", "area": "holding", "address": 16, "type": "uint16", "access": "R", "description": "High byte: MSB"},
+    {"name": "Number of EE write cycles -values (1-2)", "group": "Registers", "area": "holding", "address": 17, "type": "uint16", "access": "R", "description": "Low byte: number of EEPROM writing cycles (address, baud rate, range...), just for information counter 0...FFFE; no overflow. When FFFE is reached, the counter stops."},
+    {"name": "Number of EE write cycles -calibration 1 / Number of EE write cycles – calibration 2", "group": "Registers", "area": "holding", "address": 18, "type": "uint16", "access": "R", "description": "Low byte: number of EEPROM writing cycles - calibration counter 0...FFFE; no overflow. When FFFE is reached, the counter stops."}
+  ]
+}
