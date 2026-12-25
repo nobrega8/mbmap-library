@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "M320",
+  "models": [
+    "M320"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat M320 module with 16 open collector outputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, M320 Modbus table",
+  "sources": [
+    {
+      "title": "M320 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/M320_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "93e9c89123aaf3217c99a76dfd4e5eab4eab1f028b4b813e07875ca27676ee79"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0032hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 01 High byte: firmware version upper byte 00", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt all data will be written to RAM only bit 2 - reserved bit 3 - reserved bit 4 - 0 bit 5 - 1 bit 6 - 0 bit 7 - 1"},
+    {"name": "Address / Baud rate (communication speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38400 bps 16dec … 57600 bps 17dec … 115200 bps The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Relay low / Relay high", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: OC outputs on / off bit 0 is OC1 bit 1 is OC2 bit 2 is OC3 bit 3 is OC4 bit 4 is OC5 bit 5 is OC6 bit 6 is OC7 bit 7 is OC8 High byte: OC outputs on / off bit 0 is OC9 bit 1 is OC10 bit 2 is OC11 bit 3 is OC12 bit 4 is OC13 bit 5 is OC14 bit 6 is OC15 bit 7 is OC16"},
+    {"name": "Relay com low / Relay com high", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: 0 – when no communication, relays stay in last state 1 – when no communication, relays are set to relay state values bit 0 is OC1 ... bit 7 is OC8 High byte: 0 – when no communication, relays stay in last state 1 – when no communication, relays are set to relay state values bit 0 is OC9 ... bit 7 is OC16"},
+    {"name": "Relay state low / Relay state high", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: OCs go on or off (according to corresponding bits) if there was no communication with module for a given time and in relay com the corresponding relay bit is set to 1 bit 0 is OC1 ... bit 7 is OC8 High byte: OCs go on or off (according to corresponding bits) if there was no communication with module for a given time and in relay com the corresponding relay bit is set to 1 bit 0 is OC9 ... bit 7 is OC16"},
+    {"name": "Relay time", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: time in [s] of no communication which is considered as communication failure if set to 0, the function is disabled"},
+    {"name": "Relay start enable low / Relay start enable high", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: startup OC behaviour 0 – relays are not commanded 1 – the corresponding relay is set to its relay start value after module startup bit 0 is OC1 ... bit 7 is OC8 High byte: startup OC behaviour 0 – relays are not commanded 1 – the corresponding relay is set to its relay start value after module startup bit 0 is OC9 ... bit 7 is OC16"},
+    {"name": "Relay start low / Relay start high", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: relay status between power-up and first bus command bit 0 is OC1 ... bit 7 is OC8 High byte: relay status between power-up and first bus command bit 0 is OC9 ... bit 7 is OC16"}
+  ]
+}
