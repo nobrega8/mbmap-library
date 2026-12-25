@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "R312 series",
+  "models": [
+    "R312",
+    "R313"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat R312 series 8-channel SSR output modules.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, R312 series Modbus table",
+  "sources": [
+    {
+      "title": "R312 series Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/R312_R313_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "0a5cf437a5af51abfde1a4fed1e55f6b7e164730fec38516252a8ec2c1518dc5"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Module identification R312 -> 8033hex R312 -> 8034hex", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Firmware version", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – enable EEPROM write bit 1 – SW reset enable bit 4 – enable EEPROM init High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next write attempt received data will be written to EEPROM - 0 at the next write attempt received data will be written to RAM only bit 2 – EEPROM init bit 3 bit 4 –0 bit 5 – SW reset enable bit 6 –0 bit 7 –1"},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address !!! The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: 10dec … 1 200bps 11dec … 2 400bps 12dec … 4 800bps 13dec … 9 600bps 14dec … 19 200bps 15dec … 38 400bps 16dec … 57 600bps 17dec … 115 200bps !!! The changes will become active only after module restart (the register is written immediately, but the baud rate is effective after restart)"},
+    {"name": "SSR", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: relay outputs on/off bit 0 is SSR 1 bit 1 is SSR 2 bit 2 is SSR 3 bit 3 is SSR 4 bit 4 is SSR 5 bit 5 is SSR 6 bit 6 is SSR 7 bit 7 is SSR 8"},
+    {"name": "SSR com / SSR state", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: 0– when no communication, relays stay in last state 1– when no communication, relays are set to SSR state values bit 0 is SSR 1 … bit 7 is SSR 8 High byte: relays go on or off (according to corresponding bits) if there was no communication with module for a given time and in SSR com the corresponding relay bit is set to 1 bit 0 is SSR 1 … bit 7 is SSR 8"},
+    {"name": "SSR time / SSR start enable", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: time [in s] since communication, after which SSR will be set in required state If set on 0, nothing happens when communication is not active High byte: startup relay behaviour 0 – relays are not commanded 1 – the corresponding relay is set to its module startup SSR start value bit 0 is SSR 1 … bit 7 is SSR 8"},
+    {"name": "SSR start / SSR PWM", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: SSR state after power-up bit 0 is SSR 1 … bit 7 is SSR 8 High byte: On corresponding outputs PWM will be generated (rather than on/off control over reg. 5 LSB) bit 0 is SSR 1 … bit 7 is SSR 8"},
+    {"name": "PWM time", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "PWM cycle time, in 100ms; 0 ... PWM function off 10 ... 1 second 65535 ... 6553.5 seconds unsigned 16bit range [1 … 65535]"},
+    {"name": "SSR1 on time", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle unsigned 16bit; range [0 .. 1000]; 0 … 0% 1 … 0,1% 10 … 1,0% 100 … 10,0% 999 … 99,9% 1000 … 100,0%"},
+    {"name": "SSR2 on time", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle see register 10"},
+    {"name": "SSR3 on time", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle see register 10"},
+    {"name": "SSR4 on time", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle see register 10"},
+    {"name": "SSR5 on time", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle see register 10"},
+    {"name": "SSR6 on time", "group": "Registers", "area": "holding", "address": 14, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle see register 10"},
+    {"name": "SSR7 on time", "group": "Registers", "area": "holding", "address": 15, "type": "uint16", "access": "RW", "description": "Time [in %*10] of SSR activity during one PWM cycle see register 10"},
+    {"name": "EEPROM writes", "group": "Registers", "area": "holding", "address": 18, "type": "uint16", "access": "R", "description": "number of EEPROM write cycles (stops at overflow) unsigned 16bit"},
+    {"name": "Uptime", "group": "Registers", "area": "holding", "address": 999, "type": "uint16", "access": "R", "description": "uptime [s] 16bit access only"},
+    {"name": "SW reset", "group": "Registers", "area": "holding", "address": 1001, "type": "uint16", "access": "RW", "description": "writing of a non-zero value executes software restart (function must be enabled in Status LSB bit 1). 16bit access only"},
+    {"name": "Serial num", "group": "Registers", "area": "holding", "address": 1002, "type": "uint16", "access": "RW", "description": "module serial number (one-time programmable only, at production time) 16bit access only"},
+    {"name": "Serial port settings", "group": "Registers", "area": "holding", "address": 1004, "type": "uint16", "access": "RW", "description": "Low byte: Serial port settings bits 0,1 – parity 0 none 1 even 2 odd bit 2 – 0 one stopbit 1 two stopbits 16bit access only !!! The changes will become active only after module restart"}
+  ]
+}
