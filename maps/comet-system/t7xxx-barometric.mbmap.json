@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Comet System",
+  "model": "T7xxx transmitters",
+  "models": ["T7310", "T7410", "T7311", "T7411", "T7318", "T7418"],
+  "vendor_website": "cometsystem.com",
+  "description": "Temperature, relative humidity and atmospheric pressure transmitters with RS232 or RS485",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Comet System, Description of communication protocols of Txxxx series, T7310/T7410 instruction manual, T7311/T7411 instruction manual",
+  "sources": [
+    {"title": "Description of communication protocols of Txxxx series", "url": "https://www.cometsystem.com/userfiles/dokumenty_menu/17/IE-SNC-ProtocolsTxxxx.pdf", "accessed": "2026-12-25", "sha256": "58a1afe7b7a00007c7a7ba6cb7964c74e776b1a2cb0c88015e7b5143af7b7870"},
+    {"title": "T7310/T7410 instruction manual", "url": "https://www.cometsystem.com/userfiles/dokumenty_menu/48/ie-snc-t33_4_11-t73_4_10-09.pdf", "accessed": "2026-12-25", "sha256": "5924f9c23bc0e1c21fae75419a91c2599d4c1e92f8069b8875a34cce705259bb"},
+    {"title": "T7311/T7411 instruction manual", "url": "https://www.cometsystem.com/userfiles/dokumenty_menu/48/ie-snc-t3419-t73_4_11-11.pdf", "accessed": "2026-12-25", "sha256": "910271795a87996b0b5b8d6a75a0faa8ce9c86bb52dc08a9848f858fc7e9de94"}
+  ],
+  "notes": [
+    "Addresses here are zero-based, as sent on the bus: the manual numbers registers from 1 (temperature is 0x0031 in the manual and 0x0030 on the bus).",
+    "Serial number and firmware version are BCD coded: read the hexadecimal digits.",
+    "Temperature (°C or °F) and pressure units follow the device settings; this map assumes °C and hPa.",
+    "Modbus RTU is the factory setting (address 1, 9600 bit/s, no parity, 2 stop bits).",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 2,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Temperature", "group": "Measurements", "area": "holding", "address": 48, "type": "int16", "access": "R", "unit": "°C", "scale": 0.1},
+    {"name": "Relative humidity", "group": "Measurements", "area": "holding", "address": 49, "type": "int16", "access": "R", "unit": "%RH", "scale": 0.1},
+    {"name": "Computed value", "group": "Measurements", "area": "holding", "address": 50, "type": "int16", "access": "R", "scale": 0.1, "description": "Dew point or another humidity quantity, as selected in the settings"},
+    {"name": "Atmospheric pressure", "group": "Measurements", "area": "holding", "address": 51, "type": "int16", "access": "R", "unit": "hPa", "scale": 0.1, "description": "Scale and unit depend on the pressure unit set in the device"},
+    {"name": "Dew point temperature", "group": "Computed values", "area": "holding", "address": 52, "type": "int16", "access": "R", "unit": "°C", "scale": 0.1},
+    {"name": "Absolute humidity", "group": "Computed values", "area": "holding", "address": 53, "type": "int16", "access": "R", "unit": "g/m3", "scale": 0.1},
+    {"name": "Specific humidity", "group": "Computed values", "area": "holding", "address": 54, "type": "int16", "access": "R", "unit": "g/kg", "scale": 0.1},
+    {"name": "Mixing ratio", "group": "Computed values", "area": "holding", "address": 55, "type": "int16", "access": "R", "unit": "g/kg", "scale": 0.1},
+    {"name": "Specific enthalpy", "group": "Computed values", "area": "holding", "address": 56, "type": "int16", "access": "R", "unit": "kJ/kg", "scale": 0.1},
+    {"name": "Serial number", "group": "Identification", "area": "holding", "address": 4148, "type": "uint32", "access": "R", "role": "serial", "description": "8 BCD digits"},
+    {"name": "Firmware version", "group": "Identification", "area": "holding", "address": 12288, "type": "uint32", "access": "R", "role": "firmware", "description": "BCD"},
+    {"name": "Device address", "group": "Communication", "area": "holding", "address": 8192, "type": "uint16", "access": "R"},
+    {"name": "Communication speed code", "group": "Communication", "area": "holding", "address": 8193, "type": "uint16", "access": "R"},
+    {"name": "Unit settings", "group": "Communication", "area": "holding", "address": 8254, "type": "uint16", "access": "R", "description": "Bits 0-1: temperature (0 °C, 1 °F). Bits 2-4: pressure (0 hPa, 1 PSI, 2 inHg, 3 mbar, 4 oz/in2, 5 mmHg, 6 inH2O, 7 kPa)"}
+  ]
+}
