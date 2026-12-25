@@ -54,7 +54,7 @@ pie showData
     title Maps by status
     "Verified" : 29
     "Official" : 1512
-    "Unofficial" : 54
+    "Unofficial" : 55
 ```
 <!-- status-chart:end -->
 

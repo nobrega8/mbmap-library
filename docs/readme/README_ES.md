@@ -56,7 +56,7 @@ pie showData
     title Mapas por estado
     "Verificado" : 29
     "Oficial" : 1512
-    "No oficial" : 54
+    "No oficial" : 55
 ```
 <!-- status-chart:end -->
 
