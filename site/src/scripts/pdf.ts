@@ -9,6 +9,7 @@ import semibold from "@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf
 import logo from "../assets/mbmap-logo.svg?raw";
 import { protocolName } from "../i18n/labels.ts";
 import { href } from "../lib/base.ts";
+import { snapshot } from "./model3d.ts";
 import { AREA_TAG, IDENTIFY_FUNCTION, OBJECT_NAME, ROLE_INFO, typeLabel } from "../lib/mbmap.ts";
 import { parseMap, type Register } from "../lib/normalize.ts";
 
@@ -124,11 +125,17 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
   const H = doc.internal.pageSize.getHeight();
   const M = 14;
   let y = 0;
+  // The device's 3D model, where the page has one: top right of the first page, with the text beside it
+  const host = document.querySelector<HTMLElement>(".m3d");
+  const shot = host ? snapshot(host) : null;
+  const PICTURE = 46; // the side of the square it fits in, mm
+  const pictureEnd = shot ? 24 + PICTURE : 0;
 
   const write = (s: string, size: number, color: RGB, bold = false, gap = 1.5) => {
     doc.setFont("Inter", bold ? "bold" : "normal").setFontSize(size).setTextColor(...color);
     const step = size * 0.46;
-    for (const line of doc.splitTextToSize(clean(s), W - 2 * M) as string[]) {
+    const beside = doc.getNumberOfPages() === 1 && y < pictureEnd ? PICTURE + 4 : 0;
+    for (const line of doc.splitTextToSize(clean(s), W - 2 * M - beside) as string[]) {
       if (y + step > H - 18) {
         doc.addPage();
         y = M + 4;
@@ -150,6 +157,12 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
   doc.setFont("Inter", "bold").setFontSize(14).setTextColor(255, 255, 255).text("MBMap", M + 12.5, 12.6);
   doc.setFont("Inter", "normal").setFontSize(9);
   link(new URL(site).host, site, W - M - doc.getTextWidth(new URL(site).host), 12, [255, 255, 255]);
+
+  if (shot) {
+    const k = PICTURE / Math.max(shot.width, shot.height);
+    const [w, h] = [shot.width * k, shot.height * k];
+    doc.addImage(shot.url, "PNG", W - M - PICTURE + (PICTURE - w) / 2, 24 + (PICTURE - h) / 2, w, h);
+  }
 
   y = 31;
   if (maker) {
@@ -174,7 +187,7 @@ export async function downloadPdf(mapUrl: string, fileName: string, vendorIcon?:
   link("Open this map on MBMap", page, M, y);
   link("Download the .mbmap.json", new URL(mapUrl, location.href).href.replace(location.origin, site), M + 46, y);
   link("Report a problem", `${REPO}/issues/new/choose`, M + 96, y);
-  y += 5;
+  y = Math.max(y + 5, pictureEnd + 2);
 
   const order = (o: string) => (o === "little" ? "low first" : "high first");
   autoTable(doc, {

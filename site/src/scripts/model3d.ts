@@ -125,10 +125,23 @@ function solid(part: Part, at: Vec): { tris: number[]; lines: number[] } {
   return { tris, lines };
 }
 
-export function draw(host: HTMLElement) {
+export interface Shot {
+  url: string;
+  width: number;
+  height: number;
+}
+
+/** One still picture of the model in its first pose, for the PDF, cut to the meter itself. */
+export function snapshot(host: HTMLElement): Shot | null {
+  return draw(host, document.createElement("canvas")) ?? null;
+}
+
+/** `still` draws a single frame on that canvas and returns it; without it the host's canvas comes alive. */
+export function draw(host: HTMLElement, still?: HTMLCanvasElement): Shot | undefined {
   const model = JSON.parse(host.dataset.model!) as Model;
-  const canvas = host.querySelector("canvas")!;
-  const gl = canvas.getContext("webgl", { antialias: true });
+  const canvas = still ?? host.querySelector("canvas")!;
+  if (still) still.width = still.height = 1000;
+  const gl = canvas.getContext("webgl", { antialias: true, preserveDrawingBuffer: !!still });
   if (!gl) return;
 
   const program = gl.createProgram()!;
@@ -190,8 +203,8 @@ export function draw(host: HTMLElement) {
   let pitch = model.tilt ?? 0.22;
   function render() {
     const scale = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.round(canvas.clientWidth * scale);
-    const h = Math.round(canvas.clientHeight * scale);
+    const w = still ? still.width : Math.round(canvas.clientWidth * scale);
+    const h = still ? still.height : Math.round(canvas.clientHeight * scale);
     if (canvas.width !== w || canvas.height !== h) (canvas.width = w), (canvas.height = h);
     gl!.viewport(0, 0, w, h);
     gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT);
@@ -213,6 +226,14 @@ export function draw(host: HTMLElement) {
         gl!.drawArrays(mode, 0, part.count);
       }
     }
+  }
+
+  if (still) {
+    readColors();
+    render();
+    const shot = trim(still);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return shot;
   }
 
   // One turn in about 18 seconds, only while on screen. A drag or a key holds it
@@ -283,4 +304,30 @@ export function draw(host: HTMLElement) {
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
   new ResizeObserver(render).observe(canvas);
+}
+
+/** A copy of the canvas without its transparent margins. */
+function trim(source: HTMLCanvasElement): Shot {
+  const { width, height } = source;
+  const copy = document.createElement("canvas");
+  copy.width = width;
+  copy.height = height;
+  const ctx = copy.getContext("2d")!;
+  ctx.drawImage(source, 0, 0);
+  const { data } = ctx.getImageData(0, 0, width, height);
+  let [left, top, right, bottom] = [width, height, 0, 0];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (!data[(y * width + x) * 4 + 3]) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x + 1);
+      top = Math.min(top, y);
+      bottom = y + 1;
+    }
+  }
+  const out = document.createElement("canvas");
+  out.width = Math.max(1, right - left);
+  out.height = Math.max(1, bottom - top);
+  out.getContext("2d")!.drawImage(copy, -left, -top);
+  return { url: out.toDataURL("image/png"), width: out.width, height: out.height };
 }
