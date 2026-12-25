@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "EPC102",
+  "models": [
+    "EPC102"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat EPC102 room heating controller.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, EPC102 Modbus table",
+  "sources": [
+    {
+      "title": "EPC102 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/EPC102_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "de54cfdfeb290f83e38709c12557a3f8b2f50edee5c21041d0f6ca45c6c15a86"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "module identification Module ID is 0322hex", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "firmware version FW version (v dec) corresponds with version of this document; for example: FW 13h (19dec) = document V 01900 first three digits: FW version, remaining two digits: document revision", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 1 – enable SW reset bit 4 – EEPROM init EEPROM init is enabled when the INIT switch was ON at the power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) SW reset Enables device restart (see register 1002) High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt received data..."},
+    {"name": "Address / Baud rate", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) !!! The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: communication speed 10dec … 1 200bps 11dec … 2 400bps 12dec … 4 800bps 13dec … 9 600bps 14dec … 19 200bps 15dec … 38 400bps 16dec … 57 600bps 17dec … 115 200bps !!! The changes will become active only after module restart (the register is set immediately)"},
+    {"name": "Serial port settings", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: settings of serial port bit 0-1 ... parity (00 – without parity, 01 – even, 10 – odd) bit 2 ... number of stop bits (0 – one, 1 - two) !!! The changes will become active only after module restart (the register is set immediately)"},
+    {"name": "EEPROM writes", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "R", "description": "number of EEPROM writing cycles (EEPROM init does not reset register; no overflow)"},
+    {"name": "Relay / Inputs", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "R", "description": "Low byte: output relay status (DO1) bit 0 ... relay 1, heating High byte: input DI (window contact), heating/cooling demands; bit 0 ... reserved bit 1 ... DI bit 2 ... heating demand (PID output HEAT > 5%) bit 3 ... missing sensor (1 – missing sensor, temperature value is invalid, will be set as 0 °C) bit 4 ... reserved"},
+    {"name": "PID output HEAT / Valve position", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "R", "description": "Low byte: heating controller output in %, range 0 .. 100% High byte: Corresponding to reg. PID output HEAT with respect to reg. Contact disconnect in %, range 0 .. 100%"},
+    {"name": "Contact disconnect", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: in the time heating source is not active – controller output is not active as well. Contact is open, no voltage on output, for energy consumption reduction 0… controller is active 1… economy mode, contact is not active"},
+    {"name": "Manual control", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: Manual output control; if a corresponding bit is set to 1, the output values are manually defined (see manual heat output) otherwise controller output values apply bit 0 ... reserved bit 1 ... heat output bit 2 - 4 ... reserved High byte: reserve"},
+    {"name": "Manual heat output", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "Low byte: Manual heat output setting (only if corresponding bit in the manual control register is set) in %, range 0 .. 100%"},
+    {"name": "Actual temp set point HEAT", "group": "Registers", "area": "holding", "address": 12, "type": "int16", "access": "R", "description": "actual heating temperature setpoint incl. setpoint correction recalculate: set temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "Valve opening yesterday", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "R", "description": "time of valve opening at previous day (at midnight the value of valve open registry will be written here) [minutes], !! attention !! – at EEPROM init default value will be written"},
+    {"name": "Set day/ comfort heating temp", "group": "Registers", "area": "holding", "address": 14, "type": "int16", "access": "RW", "description": "day/comfort heating temperature set by user recalculate: set temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "Set night/ precomfort heating temp", "group": "Registers", "area": "holding", "address": 15, "type": "int16", "access": "RW", "description": "night/precomfort heating temperature set by user recalculate: measured temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "Set depression/ economy heating temp", "group": "Registers", "area": "holding", "address": 16, "type": "int16", "access": "RW", "description": "depression/economy mode heating temperature set by user recalculate: set temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "Inputs settings (inputs enable, inputs logic)", "group": "Registers", "area": "holding", "address": 25, "type": "uint16", "access": "RW", "description": "inputs settings DI ... window contact bit 0 … reserve bit 1 … enable DI for controller function bit 2 ... reserved bit 3 ... input logic DI (0– NC – normally close, 1– NO–normally open)"},
+    {"name": "P band / On-Off hysteresis", "group": "Registers", "area": "holding", "address": 26, "type": "uint16", "access": "RW", "description": "controller P-band (PI control mode) or hysteresis (on/off control mode) in 0.1 K"},
+    {"name": "I const", "group": "Registers", "area": "holding", "address": 27, "type": "uint16", "access": "RW", "description": "controller I – constant; if out of bounds, a new recalculated value is set after restart in seconds; if set to 0, integration part is disabled"},
+    {"name": "Temp sensor corr", "group": "Registers", "area": "holding", "address": 30, "type": "int16", "access": "RW", "description": "temperature sensor correction -20.00 to 20.00 recalculate: temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "RTC", "group": "Registers", "area": "holding", "address": 31, "type": "uint16", "access": "RW", "description": "real time clock See table, BCD coding"},
+    {"name": "DI filtration HIGH period", "group": "Registers", "area": "holding", "address": 35, "type": "uint16", "access": "RW", "description": "filtration DI high level, 50ms / sample, total number of samples range 0 .. 65535, 0 = OFF"},
+    {"name": "DI filtration HIGH samples", "group": "Registers", "area": "holding", "address": 36, "type": "uint16", "access": "RW", "description": "filtration DI high level, minimal number of HIGH level samples for level DI to be declared HIGH range 0 .. 65535, less or equal to DI filtration HIGH period check"},
+    {"name": "DI filtration last HIGH samples", "group": "Registers", "area": "holding", "address": 37, "type": "uint16", "access": "R", "description": "number of samples from the last period on HIGH level"},
+    {"name": "Uptime", "group": "Registers", "area": "holding", "address": 999, "type": "uint16", "access": "R", "description": "uptime [s], lower word on lower address"},
+    {"name": "SW reset", "group": "Registers", "area": "holding", "address": 1001, "type": "uint16", "access": "RW", "description": "writing of a non-zero value executes SW reset (function must be enabled in Status LSB bit 1)."}
+  ]
+}
