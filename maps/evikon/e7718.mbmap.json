@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Evikon",
+  "model": "E7718",
+  "models": [
+    "E7718"
+  ],
+  "vendor_website": "https://evikon.eu",
+  "description": "Evikon E7718 µLAN controller for temperature cables.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Evikon MCI, E7718 user manual",
+  "sources": [
+    {
+      "title": "E7718 user manual",
+      "url": "https://evikon.eu/pdf/evikon/E7718_UM_EN.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "9d963c53aba11f4a3de1daa1bcd17892f214a57ae11640d87ad9456a51616140"
+    },
+    {
+      "title": "E7718 product page",
+      "url": "https://evikon.eu/products-c-17/meters-controllers-c-28/network-devices-c-52/lan-controller-p-68",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "notes": [
+    "Register addresses are the zero-based values printed in the manual.",
+    "The default bus speed is 19200 bit/s.",
+    "The temperature data format is not specified in the manual table.",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Instrument type", "group": "Identification", "area": "holding", "address": 1, "type": "uint16", "access": "R", "role": "model"},
+    {"name": "Software version", "group": "Identification", "area": "holding", "address": 2, "type": "uint16", "access": "R", "role": "firmware", "description": "High byte version, low byte subversion"},
+    {"name": "Serial number", "group": "Identification", "area": "holding", "address": 3, "type": "uint16", "access": "R", "role": "serial"},
+    {"name": "RS485 network address", "group": "Configuration", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "write_min": 1, "write_max": 253},
+    {"name": "Baud rate", "group": "Configuration", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "unit": "bit/s"},
+    {"name": "Response delay", "group": "Configuration", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "unit": "ms", "write_min": 10, "write_max": 255},
+    {"name": "µLAN polling period", "group": "Configuration", "area": "holding", "address": 16, "type": "uint16", "access": "RW", "unit": "s"},
+    {"name": "Restart", "group": "Configuration", "area": "holding", "address": 17, "type": "uint16", "access": "RW", "description": "Write 0xA55A to restart; reads the number of restarts"},
+    {"name": "Time since last µLAN polling", "group": "Status", "area": "holding", "address": 18, "type": "uint16", "access": "R", "unit": "s"},
+    {"name": "µLAN polling counter", "group": "Status", "area": "holding", "address": 19, "type": "uint16", "access": "R"},
+    {"name": "I2C parameters", "group": "Status", "area": "holding", "address": 20, "type": "uint16", "access": "R"},
+    {"name": "µLAN parameters", "group": "Status", "area": "holding", "address": 21, "type": "uint16", "access": "R"},
+    {"name": "µLAN status", "group": "Status", "area": "holding", "address": 255, "type": "uint16", "access": "R", "description": "High byte: 0x01 no bus power, 0x02 overcurrent, 0x04 no slaves detected, 0x08 short circuit"},
+    {"name": "First temperature cable descriptor", "group": "Cables", "area": "holding", "address": 256, "type": "uint16", "access": "RW", "description": "High byte cable ID, 6 low bits number of sensors; write 0xNN00 to assign an ID. The block runs to register 511"},
+    {"name": "First temperature sensor", "group": "Cables", "area": "holding", "address": 512, "type": "uint16", "access": "R", "description": "Sensor data of the detected cables; the block runs to register 1023"}
+  ]
+}
