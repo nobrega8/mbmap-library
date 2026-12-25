@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Tecsystem",
+  "model": "BB211 + TPL503",
+  "models": [
+    "BB211 + TPL503"
+  ],
+  "vendor_website": "tecsystem.it",
+  "description": "Protection relay for oil transformers (temperature, pressure, level)",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Tecsystem, BB211 + TPL503 instruction manual",
+  "sources": [
+    {
+      "title": "BB211 + TPL503 instruction manual",
+      "url": "https://www.tecsystem.it/docs/2023/img_c89d871130.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "48814afaba9201129337d0c92b1f53ef0f1ca37006caa7d56c89514ae25cc61d"
+    }
+  ],
+  "notes": [
+    "Addresses are the register numbers printed in the Modbus mapping table (Address LO), used as protocol addresses.",
+    "Read with function 3, write with function 16.",
+    "Registers holding two different values are split into high and low bytes.",
+    "Status and setting bit meanings are explained in the manual. Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Model", "group": "Device", "area": "holding", "address": 1, "type": "string", "length": 2, "access": "R", "role": "model"},
+    {"name": "Firmware version", "group": "Device", "area": "holding", "address": 3, "type": "string", "length": 2, "access": "R", "role": "firmware"},
+    {"name": "Wrong datum received", "group": "Device", "area": "holding", "address": 7, "type": "uint16", "access": "R"},
+    {"name": "Commands", "group": "Device", "area": "holding", "address": 8, "type": "uint16", "access": "W"},
+    {"name": "CPU Setting", "group": "Settings", "area": "holding", "address": 10, "type": "uint16", "access": "RW"},
+    {"name": "CPU Error", "group": "Settings", "area": "holding", "address": 11, "type": "uint16", "access": "R"},
+    {"name": "Relays Status", "group": "Settings", "area": "holding", "address": 12, "type": "uint16", "access": "R"},
+    {"name": "TPL error", "group": "Settings", "area": "holding", "address": 13, "type": "uint16", "access": "R"},
+    {"name": "Address", "group": "Settings", "area": "holding", "address": 14, "type": "uint16", "access": "RW", "description": "Modbus address 1÷255"},
+    {"name": "Bdr", "group": "Settings", "area": "holding", "address": 15, "type": "uint16", "access": "RW", "enum": {"0": "2 400", "1": "4800", "2": "9600", "3": "19200", "4": "38400"}, "description": "Modbus baud rate 0=2 400 1=4800 2=9600 3=19200 4=38400"},
+    {"name": "Parity", "group": "Settings", "area": "holding", "address": 16, "type": "uint16", "access": "RW", "enum": {"0": "No+ 1stop", "1": "Even", "2": "Odd", "3": "No+2stop"}, "description": "Modbus parity bit 0=No+ 1stop 1=Even 2=Odd 3=No+2stop"},
+    {"name": "Temperature", "group": "Measurements", "area": "holding", "address": 20, "type": "int16", "access": "R", "unit": "°C", "description": "40 ÷ 120°C"},
+    {"name": "Max temperature", "group": "Measurements", "area": "holding", "address": 21, "type": "int16", "access": "R", "unit": "°C", "description": "0 ÷ 120°C"},
+    {"name": "Temperature alarm set point", "group": "Measurements", "area": "holding", "address": 22, "type": "int16", "access": "RW", "unit": "°C", "description": "1 ÷ 120 °C"},
+    {"name": "Temperature trip set point", "group": "Measurements", "area": "holding", "address": 23, "type": "int16", "access": "RW", "unit": "°C", "description": "2 ÷ 120 °C"},
+    {"name": "Relative pressure", "group": "Measurements", "area": "holding", "address": 24, "type": "int16", "access": "R", "unit": "mbar", "scale": 0.1, "description": "400 ÷ 500 mBar/10"},
+    {"name": "Relative max pressure", "group": "Measurements", "area": "holding", "address": 25, "type": "int16", "access": "R", "unit": "mbar", "scale": 0.1, "description": "0 ÷ 500 mBar/10"},
+    {"name": "Relative pressure alarm set point", "group": "Measurements", "area": "holding", "address": 26, "type": "int16", "access": "RW", "unit": "mbar", "scale": 0.1, "description": "1 ÷ 500 mBar/10"},
+    {"name": "Relative pressure trip set point", "group": "Measurements", "area": "holding", "address": 27, "type": "int16", "access": "RW", "unit": "mbar", "scale": 0.1, "description": "2 ÷ 500 mBar/10"},
+    {"name": "Ambient pressure (absolute value)", "group": "Measurements", "area": "holding", "address": 28, "type": "int16", "access": "R", "unit": "mbar", "scale": 0.1, "description": "≥ 600 mBar/10"},
+    {"name": "Level", "group": "Measurements", "area": "holding", "address": 29, "type": "uint16", "access": "R", "enum": {"3": "OK;", "2": "Alarm 0", "1": "Trip (*) (*)", "0": "sensor fault"}, "description": "3=OK; 2=Alarm 0/1 = Trip (*) (*) 0 = sensor fault"},
+    {"name": "TPL electronic temperature", "group": "Measurements", "area": "holding", "address": 30, "type": "int16", "access": "R", "unit": "°C", "description": "20 ÷ 85°C"},
+    {"name": "Temperature Max PCB_TPL", "group": "Measurements", "area": "holding", "address": 31, "type": "int16", "access": "R", "unit": "°C", "description": "0 ÷ 85°C"},
+    {"name": "Temperature Setting", "group": "Measurements", "area": "holding", "address": 36, "type": "uint16", "access": "RW", "description": "See setting notes"},
+    {"name": "Setting pressure", "group": "Measurements", "area": "holding", "address": 37, "type": "uint16", "access": "RW", "description": "See setting notes"},
+    {"name": "Setting level", "group": "Measurements", "area": "holding", "address": 38, "type": "uint16", "access": "RW", "description": "See setting notes"},
+    {"name": "Temperature History", "group": "Measurements", "area": "holding", "address": 40, "type": "uint16", "bit": 8, "bits": 8, "access": "R"},
+    {"name": "Temperature Status", "group": "Measurements", "area": "holding", "address": 40, "type": "uint16", "bit": 0, "bits": 8, "access": "R"},
+    {"name": "Pressure History", "group": "Measurements", "area": "holding", "address": 41, "type": "uint16", "bit": 8, "bits": 8, "access": "R"},
+    {"name": "Pressure Status", "group": "Measurements", "area": "holding", "address": 41, "type": "uint16", "bit": 0, "bits": 8, "access": "R"},
+    {"name": "Level History", "group": "Measurements", "area": "holding", "address": 42, "type": "uint16", "bit": 8, "bits": 8, "access": "R"},
+    {"name": "Level Status", "group": "Measurements", "area": "holding", "address": 42, "type": "uint16", "bit": 0, "bits": 8, "access": "R"}
+  ]
+}
