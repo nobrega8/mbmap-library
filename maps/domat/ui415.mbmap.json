@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "UI415",
+  "models": [
+    "UI415"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat UI415 solar integrator.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, UI415 Modbus table",
+  "sources": [
+    {
+      "title": "UI415 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/UI415_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "b862087e8cbc70621a638e5def55d2dec02f2ae4e301ee8ed48e1e70903356c9"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0415hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 66hex High byte: firmware version upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 4 – EEPROM init bit 5 – calibration offset bit 6 – calibration span bit 7 – calibration enable EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) calibration is enabled when the INIT switch was ON at power-up, and switched OFF before bit 7 was set to 1 (indicated by bit 3 in status MSB) calibration offset change bit 7 from 1 to 0 and..."},
+    {"name": "Address / Baud rate (communication speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38 400 bps 16dec … 57 600 bps 17dec … 115 200 bps The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Serial port settings", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: serial line parameter settings (default = no parity, 1 stop bit) bit 0-1 ... parity (00 – no parity, 01 – even, 10 – odd) bit 2 ... stop bits (0 – one, 1 - two)"},
+    {"name": "EEPROM writes", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "R", "description": "number of EEPROM writing cycles (EEPROM initialization does not reset register; no overflow) EEPROM writes"},
+    {"name": "Maximum irradiation", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "maximum irradiation constant (for full range; AI=10 V; default 1300 W/m2, 0x0514) [W/m2]"},
+    {"name": "Limit", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "limit for integration to register irradiation above limit; default 300 W/m2, 0x012C [W/m2]"},
+    {"name": "Activation", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "Low byte: inverters operation signal = 0 … inverters are off >0 … inverters are on signal for integration into the irradiation when active register"},
+    {"name": "Actual irradiation", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "R", "description": "actual irradiation value (LCD display in kW/m2) [W/m2]"},
+    {"name": "Day irradiation accumulated", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "R", "description": "accumulated irradiation value for current day [Wh/m2]"},
+    {"name": "Last day irradiation accumulated", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "R", "description": "accumulated irradiation value for the day before (from midnight to midnight) [Wh/m2]"},
+    {"name": "Total irradiation", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "R", "description": "total accumulated irradiation value (for device lifetime), lower word is on lower address [Wh/m2]"},
+    {"name": "Irradiation above limit", "group": "Registers", "area": "holding", "address": 15, "type": "uint16", "access": "R", "description": "accumulated irradiation value above minimum irradiation (register limit), lower word is on lower address [Wh/m2]"},
+    {"name": "Irradiation when active", "group": "Registers", "area": "holding", "address": 17, "type": "uint16", "access": "R", "description": "total accumulated irradiation value (see register activation) lower word is on lower address [Wh/m2]"},
+    {"name": "AI input", "group": "Registers", "area": "holding", "address": 20, "type": "uint16", "access": "R", "description": "input voltage 0…10 V [in 0.001 V]"},
+    {"name": "RTC", "group": "Registers", "area": "holding", "address": 21, "type": "uint16", "access": "RW", "description": "Real time clock (BCD code) see table below. To write to these register, writing to EEPROM must be enabled in register status LSB."},
+    {"name": "Actual temp", "group": "Registers", "area": "holding", "address": 26, "type": "int16", "access": "R", "description": "actual measured value from module incl. sensor correction (see temp sensor corr) recalculate: set temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "Temp sensor corr", "group": "Registers", "area": "holding", "address": 27, "type": "int16", "access": "RW", "description": "correction: adds to the actual temperature measured by the internal sensor; compensates the internal thermal dissipation -20.00 to 20.00 (default = -3.15°C, 0xFEC5) recalculate: temperature = read value / 100 0 … 0 199.99 … 19999 -0.01 … 0FFFFhex -199.99 … 0B1E1hex", "scale": 0.01, "unit": "°C"},
+    {"name": "Uptime", "group": "Registers", "area": "holding", "address": 999, "type": "uint16", "access": "R", "description": "uptime (s); lower word is on lower address"}
+  ]
+}
