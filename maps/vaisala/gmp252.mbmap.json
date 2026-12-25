@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Vaisala",
+  "model": "GMP252",
+  "models": [
+    "GMP252"
+  ],
+  "vendor_website": "https://www.vaisala.com",
+  "description": "Vaisala GMP252 carbon dioxide probe.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Vaisala, GMP252 User Guide",
+  "sources": [
+    {
+      "title": "GMP252 User Guide",
+      "url": "https://docs.vaisala.com/api/khub/maps/gFQIvKfNhnXy5fSgRDPDYw/attachments/7kv5jZ2iUccN4L3f6zzrTQ-gFQIvKfNhnXy5fSgRDPDYw/content",
+      "accessed": "2026-12-25",
+      "sha256": "45b6794231898f5ea3ccf494c4fc745e141fb578d0f9490f3b2f8bba63535c9e"
+    }
+  ],
+  "notes": [
+    "Addresses are the zero-based values printed in the guide (register number minus 1).",
+    "32-bit values have the least significant word first, as the Modbus specification and the guide describe.",
+    "Transcribed from the manufacturer's guide. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 2,
+  "byte_order": "big",
+  "word_order": "little",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Measured CO2 value", "group": "Measurements", "area": "holding", "address": 0, "type": "float32", "access": "R", "unit": "ppm"},
+    {"name": "Compensation T", "group": "Measurements", "area": "holding", "address": 2, "type": "float32", "access": "R", "unit": "°C"},
+    {"name": "Measured T", "group": "Measurements", "area": "holding", "address": 4, "type": "float32", "access": "R", "unit": "°C"},
+    {"name": "Measured CO2 value (256)", "group": "Measurements", "area": "holding", "address": 256, "type": "int16", "access": "R", "description": "ppm (up to 32 000 ppm)", "unit": "ppm"},
+    {"name": "Measured CO2 value (257)", "group": "Measurements", "area": "holding", "address": 257, "type": "int16", "access": "R", "description": "ppm1) (scaled, up to approx. 320 000 ppm)", "unit": "ppm", "scale": 10},
+    {"name": "Power-up value for pressure compensation", "group": "Configuration", "area": "holding", "address": 512, "type": "float32", "access": "RW", "unit": "hPa"},
+    {"name": "Power-up value for temperature compensation", "group": "Configuration", "area": "holding", "address": 514, "type": "float32", "access": "RW", "unit": "°C"},
+    {"name": "Power-up value for humidity compensation", "group": "Configuration", "area": "holding", "address": 516, "type": "float32", "access": "RW", "unit": "%RH"},
+    {"name": "Power-up value for oxygen compensation", "group": "Configuration", "area": "holding", "address": 518, "type": "float32", "access": "RW", "unit": "%O2"},
+    {"name": "Volatile (value cleared at probe reset) pressure compensation", "group": "Configuration", "area": "holding", "address": 520, "type": "float32", "access": "RW", "description": "500–1100 hPa (Init copied from power-up value)"},
+    {"name": "Volatile (value cleared at probe reset) temperature compensation", "group": "Configuration", "area": "holding", "address": 522, "type": "float32", "access": "RW", "description": "−40 … +60 °C (Init copied from power-up value)"},
+    {"name": "Volatile (value cleared at probe reset) humidity compensation", "group": "Configuration", "area": "holding", "address": 524, "type": "float32", "access": "RW", "description": "0–100 %RH (Init copied from power-up value)"},
+    {"name": "Volatile (value cleared at probe reset) oxygen compensation", "group": "Configuration", "area": "holding", "address": 526, "type": "float32", "access": "RW", "description": "0–100 %O2 (Init copied from power-up value)"},
+    {"name": "Modbus address", "group": "Configuration", "area": "holding", "address": 768, "type": "uint16", "access": "RW", "description": "1–247 (default: 240)"},
+    {"name": "Serial speed", "group": "Configuration", "area": "holding", "address": 769, "type": "uint16", "access": "RW", "enum": {"0": "4800", "1": "9600", "2": "19200", "3": "38400", "4": "57600", "5": "115200"}},
+    {"name": "Serial parity", "group": "Configuration", "area": "holding", "address": 770, "type": "uint16", "access": "RW", "enum": {"0": "None", "1": "Even", "2": "Odd"}},
+    {"name": "Serial stop bits", "group": "Configuration", "area": "holding", "address": 771, "type": "uint16", "access": "RW", "description": "1–2 (default: 2)"},
+    {"name": "Pressure compensation mode", "group": "Configuration", "area": "holding", "address": 772, "type": "uint16", "access": "RW", "enum": {"0": "Off", "1": "On"}},
+    {"name": "Temperature compensation mode", "group": "Configuration", "area": "holding", "address": 773, "type": "uint16", "access": "RW", "enum": {"0": "Off", "1": "Given", "2": "Internal 1)"}},
+    {"name": "Humidity compensation mode", "group": "Configuration", "area": "holding", "address": 774, "type": "uint16", "access": "RW", "enum": {"0": "Off", "1": "On"}},
+    {"name": "Oxygen compensation mode", "group": "Configuration", "area": "holding", "address": 775, "type": "uint16", "access": "RW", "enum": {"0": "Off", "1": "On"}},
+    {"name": "CO2 filtering factor", "group": "Configuration", "area": "holding", "address": 776, "type": "uint16", "access": "RW", "description": "0–100 (default: 100 (no filtering)). For information on setting the filtering factor, see Filtering factor (page 136)."},
+    {"name": "Device status", "group": "Status", "area": "holding", "address": 2048, "type": "uint16", "access": "R", "enum": {"0": "Status OK.", "1": "Critical error.", "2": "Error.", "4": "Warning."}},
+    {"name": "CO2 status", "group": "Status", "area": "holding", "address": 2049, "type": "uint16", "access": "R", "enum": {"0": "Status OK.", "2": "CO2 reading not reliable. Appears during", "256": "Measurement not ready. Appears"}},
+    {"name": "Error code", "group": "Status", "area": "holding", "address": 2051, "type": "uint32", "access": "R", "description": "See table Error codes in register 2052 below."}
+  ]
+}
