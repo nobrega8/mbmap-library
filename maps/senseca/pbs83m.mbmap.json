@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Senseca",
+  "model": "PBS83M",
+  "models": [
+    "PBS83M"
+  ],
+  "vendor_website": "senseca.com",
+  "description": "Barometric pressure transmitter",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Senseca, PBS83M instruction manual",
+  "sources": [
+    {
+      "title": "PBS83M instruction manual",
+      "url": "https://www.senseca.com/asset-center/environmental/manuals/weather-and-renewable-energy/pressure/barometer/umn_fam_PBS83M_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "0ec4bc0fa00b2c63869f8d798436af69787a64e042dc5e25f82cac063e58cfcd"
+    }
+  ],
+  "notes": [
+    "Addresses are the register addresses printed in the manual, used as zero-based protocol addresses.",
+    "32-bit values use two registers, most significant word at the lower address unless noted.",
+    "Coils and discrete inputs are not listed. Which registers exist depends on the model variant.",
+    "Transcribed from the manufacturer's manual. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "unit_id": 1,
+  "baudrate": 19200,
+  "databits": 8,
+  "parity": "E",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Pressure 5 for the resolution) (IR 0)", "group": "General", "area": "input", "address": 0, "type": "int32", "access": "R", "description": "Pressure in the set unit of measurement (see table on page 5 for the resolution)."},
+    {"name": "Pressure 5 for the resolution) (IR 2)", "group": "General", "area": "input", "address": 2, "type": "int16", "access": "R", "description": "Pressure in the set unit of measurement (see table on page 5 for the resolution)."},
+    {"name": "Power supply voltage in Volt [x10]", "group": "General", "area": "input", "address": 3, "type": "int16", "access": "R"},
+    {"name": "Internal temperature [x10]", "group": "General", "area": "input", "address": 4, "type": "int16", "access": "R", "description": "Internal temperature in the set unit of measurement [x10]"},
+    {"name": "Error register - Pressure measurement error", "group": "General", "area": "input", "address": 5, "type": "bool", "bit": 0, "access": "R"},
+    {"name": "Error register - Internal temperature measurement error", "group": "General", "area": "input", "address": 5, "type": "bool", "bit": 1, "access": "R"},
+    {"name": "Error register - Environ. temperature measurement error", "group": "General", "area": "input", "address": 5, "type": "bool", "bit": 2, "access": "R"},
+    {"name": "Error register - Relative humidity measurement error", "group": "General", "area": "input", "address": 5, "type": "bool", "bit": 3, "access": "R"},
+    {"name": "Environmental temperature (T/RH probe) [x10]", "group": "General", "area": "input", "address": 11, "type": "int16", "access": "R", "description": "Environmental temperature (T/RH probe) in the set unit of measurement [x10]"},
+    {"name": "Relative humidity (T/RH probe) [x10]", "group": "General", "area": "input", "address": 12, "type": "int16", "access": "R", "unit": "%", "description": "Relative humidity (T/RH probe) in % [x10]"},
+    {"name": "Dew Point (calculated from T/RH) [x10]", "group": "General", "area": "input", "address": 13, "type": "int16", "access": "R", "description": "Dew Point (calculated from T/RH) in the set unit of measurement [x10]"},
+    {"name": "Absolute humidity (calculated from T/RH) [x10]", "group": "General", "area": "input", "address": 14, "type": "int16", "access": "R", "unit": "g/m³", "description": "Absolute humidity (calculated from T/RH) in g/m3 [x10]"},
+    {"name": "Wet bulb temperature (calculated from T/RH) [x10]", "group": "General", "area": "input", "address": 15, "type": "int16", "access": "R", "description": "Wet bulb temperature (calculated from T/RH) in the set unit of measurement [x10]"},
+    {"name": "RS485 Baud Rate", "group": "General", "area": "holding", "address": 0, "type": "int16", "access": "RW", "enum": {"0": "1200", "1": "2400", "2": "4800", "3": "9600", "7": "115200"}, "description": "RS485 Baud Rate: 0=1200 4=19200 (default) 1=2400 5=38400 2=4800 6=57600 3=9600 7=115200"},
+    {"name": "RS485 parity and stop bits", "group": "General", "area": "holding", "address": 1, "type": "int16", "access": "RW", "description": "RS485 parity and stop bits: 0=8N1 3=8E2 1=8N2 4=8O1 2=8E1 (default) 5=8O2 [N=no parity, E=even parity, O=odd parity]"},
+    {"name": "Instrument address for the MODBUS-RTU protocol", "group": "General", "area": "holding", "address": 2, "type": "int16", "access": "RW", "description": "Instrument address for the MODBUS-RTU protocol (1…247, default=1)."},
+    {"name": "Pressure unit of measurement", "group": "General", "area": "holding", "address": 3, "type": "int16", "access": "RW", "description": "Pressure unit of measurement: 0 = Torr, 1 = Pa, 2 = hPa, 3 = kPa, 4 = mbar, 5 = psi, 6 = kg/cm2, 7 = mmH2O, 8 = mmHg, 2 9 = mmH2O, 10 = inHg, 11 = atm, 12 = bar 2 Default: 2 = hPa"},
+    {"name": "Offset added to the measured pressure value", "group": "General", "area": "holding", "address": 4, "type": "int16", "access": "RW", "unit": "hPa", "description": "Offset added to the measured pressure value. For the value, see Note 4. The offset must be within the ±10 hPa range or equivalent range in the set unit of measurement, if different from hPa. Default: 0."},
+    {"name": "Temperature unit of measurement", "group": "General", "area": "holding", "address": 5, "type": "int16", "access": "RW", "description": "Temperature unit of measurement: 0 = °C, 1 = °F Default: 0 = °C"},
+    {"name": "Measurement interval in seconds", "group": "General", "area": "holding", "address": 6, "type": "int16", "access": "RW", "unit": "s", "description": "Measurement interval in seconds (1…30, default=1)."},
+    {"name": "Minimum value of the quantity associated with the current analog output", "group": "General", "area": "holding", "address": 8, "type": "int32", "access": "RW", "description": "Minimum value of the quantity associated with the current analog output. For the value, see Note 4. Default : 60000 (=600.00 hPa). See Note 5."},
+    {"name": "Maximum value of the quantity associated with the current analog output", "group": "General", "area": "holding", "address": 10, "type": "int32", "access": "RW", "description": "Maximum value of the quantity associated with the current analog output. For the value, see Note 4. Default : 110000 (=1100.00 hPa). See Note 5."},
+    {"name": "Minimum value of the quantity associated with the voltage analog output", "group": "General", "area": "holding", "address": 13, "type": "int32", "access": "RW", "description": "Minimum value of the quantity associated with the voltage analog output. For the value, see Note 4. Default : 60000 (=600.00 hPa). See Note 5."},
+    {"name": "Maximum value of the quantity associated with the voltage analog output", "group": "General", "area": "holding", "address": 15, "type": "int32", "access": "RW", "description": "Maximum value of the quantity associated with the voltage analog output. For the value, see Note 4. Default : 110000 (=1100.00 hPa). See Note 5."},
+    {"name": "Setting of the type of RH calibration to be used", "group": "General", "area": "holding", "address": 17, "type": "int16", "access": "RW", "enum": {"0": "user calibration", "1": "factory calibration (default"}, "description": "Setting of the type of RH calibration to be used: 0=user calibration; 1=factory calibration (default)."},
+    {"name": "Enabling/disabling of the quantities to be displayed - P", "group": "General", "area": "holding", "address": 18, "type": "bool", "bit": 0, "access": "RW"},
+    {"name": "Enabling/disabling of the quantities to be displayed - T (HR 18.1)", "group": "General", "area": "holding", "address": 18, "type": "bool", "bit": 1, "access": "RW"},
+    {"name": "Enabling/disabling of the quantities to be displayed - UR", "group": "General", "area": "holding", "address": 18, "type": "bool", "bit": 2, "access": "RW"},
+    {"name": "Enabling/disabling of the quantities to be displayed - T (HR 18.3)", "group": "General", "area": "holding", "address": 18, "type": "bool", "bit": 3, "access": "RW"},
+    {"name": "Enabling/disabling of the quantities to be displayed - UA", "group": "General", "area": "holding", "address": 18, "type": "bool", "bit": 4, "access": "RW"},
+    {"name": "Enabling/disabling of the quantities to be displayed - T (HR 18.5)", "group": "General", "area": "holding", "address": 18, "type": "bool", "bit": 5, "access": "RW"}
+  ]
+}
