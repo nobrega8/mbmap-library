@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "DFRobot",
+  "model": "SEN0696 10DOF IMU",
+  "models": [
+    "SEN0696"
+  ],
+  "vendor_website": "https://www.dfrobot.com",
+  "description": "10DOF inertial measurement unit with Modbus RTU over UART.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "DFRobot Wiki, Modbus Register Definitions for 10DOF IMU Sensor",
+  "sources": [
+    {
+      "title": "Modbus Register Definitions for 10DOF IMU Sensor",
+      "url": "https://wiki.dfrobot.com/sen0696/docs/24047",
+      "accessed": "2026-12-25",
+      "sha256": "2d1ced5f08ce5579f6a3c93f0b0bb15756c0d06619a7715171cc64ffe46eb6f6"
+    }
+  ],
+  "notes": [
+    "The page does not state the sign or the engineering units of the raw data; motion values are read as two's complement.",
+    "Transcribed from the manufacturer's wiki page. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "little",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Vendor ID", "group": "Identity", "area": "input", "address": 0, "type": "uint16", "access": "R", "description": "0x3343 (DFRobot)."},
+    {"name": "Product ID", "group": "Identity", "area": "input", "address": 1, "type": "uint16", "access": "R", "role": "model"},
+    {"name": "Device address", "group": "Identity", "area": "input", "address": 2, "type": "uint16", "access": "R", "description": "0x4A to 0x4D, set by DIP switch."},
+    {"name": "Parity and stop bits", "group": "Identity", "area": "input", "address": 4, "type": "uint16", "access": "R"},
+    {"name": "Firmware version", "group": "Identity", "area": "input", "address": 5, "type": "uint16", "access": "R", "role": "firmware"},
+    {"name": "Accelerometer X", "group": "Measurements", "area": "input", "address": 6, "type": "int16", "access": "R", "description": "Raw value."},
+    {"name": "Accelerometer Y", "group": "Measurements", "area": "input", "address": 7, "type": "int16", "access": "R", "description": "Raw value."},
+    {"name": "Accelerometer Z", "group": "Measurements", "area": "input", "address": 8, "type": "int16", "access": "R", "description": "Raw value."},
+    {"name": "Gyroscope X", "group": "Measurements", "area": "input", "address": 9, "type": "int16", "access": "R", "description": "Raw value."},
+    {"name": "Gyroscope Y", "group": "Measurements", "area": "input", "address": 10, "type": "int16", "access": "R", "description": "Raw value."},
+    {"name": "Gyroscope Z", "group": "Measurements", "area": "input", "address": 11, "type": "int16", "access": "R", "description": "Raw value."},
+    {"name": "Magnetometer X", "group": "Measurements", "area": "input", "address": 12, "type": "int32", "access": "R", "description": "Low word first."},
+    {"name": "Magnetometer Y", "group": "Measurements", "area": "input", "address": 14, "type": "int32", "access": "R", "description": "Low word first."},
+    {"name": "Magnetometer Z", "group": "Measurements", "area": "input", "address": 16, "type": "int32", "access": "R", "description": "Low word first."},
+    {"name": "Barometer", "group": "Measurements", "area": "input", "address": 18, "type": "uint32", "access": "R", "description": "Low word first."},
+    {"name": "Pedometer", "group": "Measurements", "area": "input", "address": 20, "type": "uint32", "access": "R", "description": "Step count, low word first."},
+    {"name": "Tap status", "group": "Status", "area": "input", "address": 22, "type": "uint16", "access": "R", "enum": {"0": "None", "1": "Single tap", "2": "Double tap", "3": "Triple tap"}},
+    {"name": "Orientation", "group": "Status", "area": "input", "address": 23, "type": "uint16", "access": "R", "description": "High byte: 1 portrait front, 2 landscape left, 3 landscape right, 4 portrait upside down. Low byte: 0 face forward, 1 face backward."},
+    {"name": "Baud rate", "group": "Settings", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "enum": {"1": "2400", "3": "9600", "4": "14400", "5": "19200", "6": "38400", "7": "57600", "8": "115200"}},
+    {"name": "Working mode", "group": "Settings", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "0 is sleep mode. Default 2.", "write_min": 0, "write_max": 3},
+    {"name": "Factory reset", "group": "Commands", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Write 1."},
+    {"name": "Accelerometer range", "group": "Settings", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "enum": {"0": "±2 g", "1": "±4 g", "2": "±8 g", "3": "±16 g"}},
+    {"name": "Gyroscope range", "group": "Settings", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "enum": {"0": "±125 °/s", "1": "±250 °/s", "2": "±500 °/s", "3": "±1000 °/s", "4": "±2000 °/s"}},
+    {"name": "Barometer threshold", "group": "Settings", "area": "holding", "address": 10, "type": "uint32", "access": "RW", "description": "Low word first."},
+    {"name": "Barometer threshold range", "group": "Settings", "area": "holding", "address": 12, "type": "uint16", "access": "RW"},
+    {"name": "Barometer threshold count limit", "group": "Settings", "area": "holding", "address": 13, "type": "uint16", "access": "RW", "write_min": 0, "write_max": 3},
+    {"name": "Interrupt pin 1", "group": "Settings", "area": "holding", "address": 14, "type": "uint16", "access": "RW", "enum": {"0": "Disabled", "1": "6DOF data ready", "2": "Any motion", "3": "Still", "4": "Significant motion", "5": "Pedometer", "6": "Tilt plane", "7": "Orientation", "8": "Tap", "9": "Tilt"}},
+    {"name": "Interrupt pin 2", "group": "Settings", "area": "holding", "address": 15, "type": "uint16", "access": "RW", "enum": {"0": "Disabled", "1": "6DOF data ready", "2": "Any motion", "3": "Still", "4": "Significant motion", "5": "Pedometer", "6": "Tilt plane", "7": "Orientation", "8": "Tap", "9": "Tilt"}},
+    {"name": "Interrupt pin 3", "group": "Settings", "area": "holding", "address": 16, "type": "uint16", "access": "RW", "description": "0 disables the interrupt.", "write_min": 0, "write_max": 1},
+    {"name": "Interrupt pin 4", "group": "Settings", "area": "holding", "address": 17, "type": "uint16", "access": "RW", "description": "0 disables the interrupt.", "write_min": 0, "write_max": 2}
+  ]
+}
