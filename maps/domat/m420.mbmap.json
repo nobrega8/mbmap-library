@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "M420",
+  "models": [
+    "M420"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat M420 module with 16 digital inputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, M420 Modbus table",
+  "sources": [
+    {
+      "title": "M420 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/M420_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "3f82668e5ecdea23d1afa147345ca620df4c104bd8b3d16b9e20ffae810f9ca5"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0042hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 3hex High byte: firmware version upper byte", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt received data will be written to RAM only bit 2 – reserved bit 3 – reserved bit 4 - 0 bit 5 - 1 bit 6 - 0 bit 7 - 1"},
+    {"name": "Address / Baud rate (communication speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38 400bps 16dec … 57 600bps 17dec … 115 200bps The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Input states low / Input states high", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "R", "description": "Low byte: readouts of the inputs bit 0...input DI1 .. bit 7...input DI8 High byte: readouts of the inputs bit 0...input DI9 .. bit 7...input DI16"},
+    {"name": "Latched value low / Latched value high", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "R", "description": "Low byte: catched values 0 – if since latch enable the latched state has not been detected at the input 1 - if since latch enable the latched state has been detected at the input reset of individual bits: disable and enable the corresponding bits – see register latch enable bit 0...input DI1 .. bit 7...input DI8 High byte: catched values 0 – if since latch enable the latched state has not been detected at the input 1 - if since latch enable the latched state has been detected at the input..."},
+    {"name": "Latch state low / Latch state high", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "Low byte: state to be catched 0 – log. 0 1 - log. 1 bit 0...input DI1 .. bit 7...input DI8 High byte: state to be catched 0 – log. 0 1 - log. 1 bit 0...input DI9 .. bit 7...input DI16"},
+    {"name": "Latch enable low / Latch enable high", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: latch function enable for each input – if set to 1 the latched value bit goes to 0 and stays so until the latched value is detected; after RESET the register is set to 0 reset the latched value register bits to 0 by changing the value of latch enable bits from 0 to 1 (= disable and e nable latching for individual bits) bit 0...input DI1 .. bit 7...input DI8 High byte: latch function enable for each input – if set to 1 the latched value bit goes to 0 and stays so until the latched..."},
+    {"name": "Uptime (1-2)", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "R", "description": "Low byte: time in seconds since module power-up or reset LSB"},
+    {"name": "Uptime (3-4)", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "R", "description": "High byte: MSB"},
+    {"name": "Number of EE write cycles (1-2)", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "R", "description": "Low byte: number of EEPROM writing cycles (address, baud rate, range...), just for information counter 0...FFFE; no overflow. When FFFE is reached, the counter stops."}
+  ]
+}
