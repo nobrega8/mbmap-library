@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "UI400",
+  "models": [
+    "UI400"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat UI400 signalling I/O module.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, UI400 Modbus table",
+  "sources": [
+    {
+      "title": "UI400 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/UI400_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "e792743b294a0521472f287b6994ed05d48fcff4ea123c4b64f73201df45fc50"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0400hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "FW version 3hex", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 4 – EEPROM init bit 5 – calibration offset bit 6 – calibration span bit 7 – calibration enable EEPROM init is enabled when the INIT switch was ON at power-up, and switched OFF before bit 4 was set to 1 (indicated by bit 2 in status MSB) calibration is enabled when the INIT switch was ON at power-up, and switched OFF before bit 7 was set to 1 (indicated by bit 3 in status MSB) calibration offset change bit 7 from 1 to 0 and..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module Modbus RTU address !!!The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38400 bps 16dec … 57600 bps 17dec … 115200 bps !!!The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "DI values / Settings", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "Low byte: input states bit 0 – door bit 1 – LED bit 2 – beeper bit 3 – temperature alarm bit 4 – not used bit 5 – not used bit 6 – not used bit 7 – not used High byte: settings: bit 0 – door contact: log. 0 – door open when contact open log. 1 – door open when contact closed"},
+    {"name": "Count (Count0-Count1)", "group": "Registers", "area": "holding", "address": 5, "type": "uint16", "access": "RW", "description": "Low byte: cumulated door open time in the current day [s] count0 … LSB … count3 … MSB"},
+    {"name": "Count (Count2-Count3)", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "R"},
+    {"name": "Actual (Actual0-Actual1)", "group": "Registers", "area": "holding", "address": 7, "type": "uint16", "access": "RW", "description": "Low byte: time of last door opening [s] (= duration) actual0 … LSB … actual3 … MSB"},
+    {"name": "Actual (Actual2-Actual3)", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "R"},
+    {"name": "Actual time (time0-time1)", "group": "Registers", "area": "holding", "address": 9, "type": "uint16", "access": "RW", "description": "Low byte: real time of last door opening [s] (= when the door was opened) actual time0 … LSB … actual time3 … MSB"},
+    {"name": "Actual time (time2-time3)", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "R"},
+    {"name": "Actual time (time4-time5)", "group": "Registers", "area": "holding", "address": 11, "type": "uint16", "access": "R"},
+    {"name": "Last count (count0-count1)", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "R"},
+    {"name": "Last count (count2-count3)", "group": "Registers", "area": "holding", "address": 13, "type": "uint16", "access": "R"},
+    {"name": "Actual temp", "group": "Registers", "area": "holding", "address": 14, "type": "int16", "access": "R", "description": "Low byte: actual temperature minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"},
+    {"name": "Min temp", "group": "Registers", "area": "holding", "address": 15, "type": "int16", "access": "RW", "description": "Low byte: actual temperature minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"},
+    {"name": "Max temp", "group": "Registers", "area": "holding", "address": 16, "type": "int16", "access": "RW", "description": "Low byte: actual temperature minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"},
+    {"name": "Last min temp", "group": "Registers", "area": "holding", "address": 17, "type": "int16", "access": "RW", "description": "Low byte: actual temperature minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"},
+    {"name": "Last max temp", "group": "Registers", "area": "holding", "address": 18, "type": "int16", "access": "RW", "description": "Low byte: actual temperature minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"},
+    {"name": "RTC (RTC0-RTC1)", "group": "Registers", "area": "holding", "address": 19, "type": "uint16", "access": "RW", "description": "Low byte: real time See table below. When writing to these registers, write to EEPROM in register status LSB bit 0 must be enabled."},
+    {"name": "RTC (RTC2-RTC3)", "group": "Registers", "area": "holding", "address": 20, "type": "uint16", "access": "R"},
+    {"name": "RTC (RTC4-RTC5)", "group": "Registers", "area": "holding", "address": 21, "type": "uint16", "access": "R"},
+    {"name": "RTC (RTC6-RTC7)", "group": "Registers", "area": "holding", "address": 22, "type": "uint16", "access": "R"},
+    {"name": "Time LED", "group": "Registers", "area": "holding", "address": 23, "type": "uint16", "access": "RW", "description": "Low byte: time delay between open door and start flashing LED [s]"},
+    {"name": "Time beep", "group": "Registers", "area": "holding", "address": 24, "type": "uint16", "access": "RW", "description": "Low byte: time delay between open door and start beeping [s]"},
+    {"name": "Time temp", "group": "Registers", "area": "holding", "address": 25, "type": "uint16", "access": "RW", "description": "Low byte: time delay between temperature (in set temperature range) above/below limit and start/stop alarm [s]"},
+    {"name": "Min alarm temp", "group": "Registers", "area": "holding", "address": 26, "type": "int16", "access": "RW", "description": "Low byte: minimum temperature for start alarm minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"},
+    {"name": "Max alarm temp", "group": "Registers", "area": "holding", "address": 27, "type": "int16", "access": "RW", "description": "Low byte: maximum temperature for start alarm minimum value: 0000dec -> -50.00 maximum value: 1500dec -> 100.00 real value = (read value/100) - 50", "scale": 0.01, "unit": "°C"}
+  ]
+}
