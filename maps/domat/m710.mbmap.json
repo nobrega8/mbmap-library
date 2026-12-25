@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Domat",
+  "model": "M710",
+  "models": [
+    "M710"
+  ],
+  "vendor_website": "https://www.domat-int.com",
+  "description": "Domat M710 counter module with 4 inputs.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Domat Control System, M710 Modbus table",
+  "sources": [
+    {
+      "title": "M710 Modbus table",
+      "url": "https://domat-int.com/wp-content/uploads/modbus/M710_modbus_en.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "342babba0676c89232d816849699fe6db230c99a85bf40451687e31761af5cb6"
+    }
+  ],
+  "notes": [
+    "Address is the register number in the table minus 1.",
+    "Where the table splits a register into LSB and MSB parts, the map lists the whole 16-bit register and names both parts.",
+    "Writable settings marked EEPROM in the table have a limited number of write cycles.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Module ID", "group": "Registers", "area": "holding", "address": 0, "type": "uint16", "access": "R", "description": "Low byte: module identification lower byte module ID is 0071hex High byte: module identification upper byte", "role": "model"},
+    {"name": "Firmware version", "group": "Registers", "area": "holding", "address": 1, "type": "uint16", "access": "R", "description": "Low byte: firmware version lower byte 01 High byte: firmware version upper byte 00", "role": "firmware"},
+    {"name": "Status", "group": "Registers", "area": "holding", "address": 2, "type": "uint16", "access": "RW", "description": "Low byte: module status lower byte bit 0 – EEPROM write enable bit 4 – EEPROM init (go to factory defaults) EEPROM init: set INIT switch to ON start module set INIT switch to OFF set bit 4 to true High byte: module status upper byte bit 0 - 0 normal mode - 1 init mode bit 1 - 1 at the next EEPROM write attempt all data will be saved to EEPROM - 0 at the next write attempt received data will be written to RAM only bit 2 – 1 – EPROM initialised bit 3 – not used bit 4 - 0 bit 5 - 1 bit 6 - 0..."},
+    {"name": "Address / Baud rate (comm speed)", "group": "Registers", "area": "holding", "address": 3, "type": "uint16", "access": "RW", "description": "Low byte: module address (0x01) !!!The changes will become active only after module restart (the register is written immediately, but the new address is effective after restart) High byte: no parity 10dec … 1200 bps 11dec … 2400 bps 12dec … 4800 bps 13dec … 9600 bps 14dec … 19200 bps 15dec … 38400 bps 16dec … 57600 bps 17dec … 115200 bps !!!The changes will become active only after module restart (the register is written immediately, the new baud rate is effective after restart)"},
+    {"name": "Count 1", "group": "Registers", "area": "holding", "address": 4, "type": "uint16", "access": "RW", "description": "pulse counter at CNT1 value is backed up when power off – counting input"},
+    {"name": "Count 2", "group": "Registers", "area": "holding", "address": 6, "type": "uint16", "access": "RW", "description": "pulse counter at CNT2 value is backed up when power off – counting input and sync input for 15min. load shedding"},
+    {"name": "Actual", "group": "Registers", "area": "holding", "address": 8, "type": "uint16", "access": "RW", "description": "pulses counted in the current 15min period; with rising edge at CNT2 this value is copied to register last and the actual register is set to zero value is backed up when power off, after power restore the counting continues until rising edge at CNT2"},
+    {"name": "Last", "group": "Registers", "area": "holding", "address": 10, "type": "uint16", "access": "RW", "description": "pulses counted in the last 15min period value is backed up when power off"},
+    {"name": "Time 1/4", "group": "Registers", "area": "holding", "address": 12, "type": "uint16", "access": "RW", "description": "time (in secs) of current 15 min. interval when power off, the counter is paused, and continues after power restoration"},
+    {"name": "Count 3", "group": "Registers", "area": "holding", "address": 14, "type": "uint16", "access": "RW", "description": "pulse counter at CNT3 value is backed up when power off – counting input"},
+    {"name": "Count 4", "group": "Registers", "area": "holding", "address": 16, "type": "uint16", "access": "RW", "description": "pulse counter at CNT4 value is backed up when power off – counting input"},
+    {"name": "RTC", "group": "Registers", "area": "holding", "address": 18, "type": "uint16", "access": "RW", "description": "real time clock see table below; to write to these registers, Write to EEPROM must be enabled – see status LSB"}
+  ]
+}
