@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "Senseair",
+  "model": "S8",
+  "models": [
+    "S8 LP",
+    "S8 %"
+  ],
+  "vendor_website": "https://senseair.com",
+  "description": "Senseair S8 miniature CO2 sensor over Modbus RTU on its UART.",
+  "revision": 1,
+  "revised": "2026-12-25",
+  "source": "Senseair, Modbus on Senseair S8 (TDE2067)",
+  "sources": [
+    {
+      "title": "Modbus on Senseair S8 (TDE2067)",
+      "url": "https://rmtplusstoragesenseair.blob.core.windows.net/docs/Dev/publicerat/TDE2067.pdf",
+      "accessed": "2026-12-25",
+      "sha256": "4fe942105006af4f5032c2c8ca38431433b6e0365629421eabc347d2337cff42"
+    }
+  ],
+  "notes": [
+    "Address is the register number minus 1.",
+    "Address 254 reaches any connected sensor; use it only with one device on the line.",
+    "The sensor limits each request to a few registers.",
+    "High-range (%) variants scale the CO2 value differently; check the sensor specification.",
+    "Transcribed from the manufacturer's document. Not tested on a device."
+  ],
+  "protocol": "rtu",
+  "baudrate": 9600,
+  "databits": 8,
+  "parity": "N",
+  "stopbits": 1,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {"name": "Fatal error", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 0},
+    {"name": "Offset regulation error", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 1},
+    {"name": "Algorithm error", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 2},
+    {"name": "Output error", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 3},
+    {"name": "Self-diagnostics error", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 4},
+    {"name": "Out of range", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 5},
+    {"name": "Memory error", "group": "Status", "area": "input", "address": 0, "type": "uint16", "access": "R", "bit": 6},
+    {"name": "Alarm status", "group": "Status", "area": "input", "address": 1, "type": "uint16", "access": "R"},
+    {"name": "Alarm output (inverted, open collector)", "group": "Status", "area": "input", "address": 2, "type": "uint16", "access": "R", "bit": 0},
+    {"name": "PWM output at full scale", "group": "Status", "area": "input", "address": 2, "type": "uint16", "access": "R", "bit": 1},
+    {"name": "CO2 concentration", "group": "Measurements", "area": "input", "address": 3, "type": "uint16", "access": "R", "unit": "ppm"},
+    {"name": "PWM output", "group": "Measurements", "area": "input", "address": 21, "type": "uint16", "access": "R", "description": "0x3FFF is 100 % output"},
+    {"name": "Sensor type ID", "group": "Identification", "area": "input", "address": 25, "type": "uint32", "access": "R", "role": "model", "description": "3-byte value"},
+    {"name": "Memory map version", "group": "Identification", "area": "input", "address": 27, "type": "uint16", "access": "R"},
+    {"name": "Firmware version", "group": "Identification", "area": "input", "address": 28, "type": "uint16", "access": "R", "role": "firmware", "description": "High byte main revision, low byte sub revision"},
+    {"name": "Sensor serial number", "group": "Identification", "area": "input", "address": 29, "type": "uint32", "access": "R", "role": "serial"},
+    {"name": "Background calibration performed", "group": "Calibration", "area": "holding", "address": 0, "type": "uint16", "access": "RW", "bit": 5},
+    {"name": "Zero calibration performed", "group": "Calibration", "area": "holding", "address": 0, "type": "uint16", "access": "RW", "bit": 6},
+    {"name": "Special command", "group": "Calibration", "area": "holding", "address": 1, "type": "uint16", "access": "W", "enum": {"31750": "Background calibration (0x7C06)", "31751": "Zero calibration (0x7C07)"}},
+    {"name": "ABC period", "group": "Configuration", "area": "holding", "address": 31, "type": "uint16", "access": "RW", "unit": "h", "description": "0 suspends automatic baseline correction"}
+  ]
+}
