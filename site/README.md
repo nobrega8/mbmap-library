@@ -57,8 +57,10 @@ prefix (`/pt/`). The languages are listed in `src/i18n/locales.ts` and in
   (`src/i18n/locales.ts`). The text of About, Contribute, Terms and Privacy sits in
   the page's view next to the English; the Specification and Compatibility pages
   render `docs/<locale>/SPEC.md` and `docs/<locale>/COMPATIBILITY.md`. Under a
-  language without them the pages show a note and are left out of search engines
-  and the sitemap.
+  language without them the pages show a note.
+- **Search engines** are asked to index the English pages only: every other
+  language, and the maps written in one, carry `noindex` and are left out of the
+  sitemap, which lists no `hreflang` alternates.
 - **Right-to-left** languages are listed in `RTL_LOCALES`
   (`src/i18n/locales.ts`), which sets `dir` on the page. Style with CSS logical
   properties (`margin-inline-start`, not `margin-left`).
