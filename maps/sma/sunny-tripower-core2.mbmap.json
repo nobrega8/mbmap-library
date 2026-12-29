@@ -1,0 +1,2005 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "SMA",
+  "model": "Sunny Tripower CORE2",
+  "models": [
+    "STP 110-60"
+  ],
+  "vendor_website": "sma.de",
+  "description": "SMA Sunny Tripower CORE2 STP 110-60 inverter over SunSpec Modbus TCP: identity, inverter values, ratings, status, immediate controls, 12 MPPT, and SMA-specific energy, temperature and string current registers",
+  "revision": 1,
+  "source": "SMA, CORE2 STP 110-60 SunSpec model PICS overview V12 and Modbus and operation mode list V1 (12 December 2025)",
+  "sources": [
+    {
+      "title": "CORE2 STP 110-60 SunSpec Modbus Model PICS Overview and operation mode list",
+      "version": "V12, 2025-12-12",
+      "url": "https://files.sma.de/downloads/CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.zip",
+      "note": "sheets 1, 103, 120, 122, 123, 160 and SMA-specific; operation mode list, extended model 1",
+      "accessed": "2026-12-29",
+      "sha256": "7db82e7ea00eef5a2a217b9ef2a8e01bb7733733c1de75d4970101ff71f61071"
+    }
+  ],
+  "notes": [
+    "Modbus TCP, port 502, unit ID 1. At most two parallel transactions, with different transaction IDs.",
+    "Addresses are SMA's register numbers minus 1, as the document asks. Values spanning several registers must be read whole.",
+    "SMA-specific registers move with the firmware: they are given for 1.00.x and for 1.01.02 and newer, not for 1.01.00 and 1.01.01.",
+    "Only the controls of model 123 are held in RAM; other writes go to flash, so do not write them cyclically. Activate only one reactive power mode at a time.",
+    "The settings and curve models (121, 126 to 132) and the SMA-specific settings are not in this map.",
+    "Written from the manufacturer's document; not tested on a device."
+  ],
+  "protocol": "tcp",
+  "unit_id": 1,
+  "port": 502,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "sentinels": {
+    "int16": {
+      "-32768": "Not implemented"
+    },
+    "uint16": {
+      "0xFFFF": "Not implemented"
+    },
+    "int32": {
+      "-2147483648": "Not implemented"
+    },
+    "uint32": {
+      "0xFFFFFFFF": "Not implemented"
+    }
+  },
+  "registers": [
+    {
+      "name": "Common model ID",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40002,
+      "type": "uint16",
+      "access": "R",
+      "reference": 1
+    },
+    {
+      "name": "Common model length",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40003,
+      "type": "uint16",
+      "access": "R",
+      "reference": 66
+    },
+    {
+      "name": "Manufacturer",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40004,
+      "type": "string",
+      "access": "R",
+      "length": 16
+    },
+    {
+      "name": "Model",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40020,
+      "type": "string",
+      "access": "R",
+      "length": 16,
+      "role": "model"
+    },
+    {
+      "name": "Options",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40036,
+      "type": "string",
+      "access": "R",
+      "length": 8
+    },
+    {
+      "name": "Version",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40044,
+      "type": "string",
+      "access": "R",
+      "length": 8,
+      "role": "firmware"
+    },
+    {
+      "name": "Serial number",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40052,
+      "type": "string",
+      "access": "R",
+      "length": 16,
+      "role": "serial"
+    },
+    {
+      "name": "Modbus device address",
+      "group": "Common model",
+      "area": "holding",
+      "address": 40068,
+      "type": "uint16",
+      "access": "RW"
+    },
+    {
+      "name": "Inverter model ID",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40070,
+      "type": "uint16",
+      "access": "R",
+      "reference": 103
+    },
+    {
+      "name": "Inverter model length",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40071,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "AC current",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40072,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "A_SF"
+    },
+    {
+      "name": "Current L1",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40073,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "A_SF"
+    },
+    {
+      "name": "Current L2",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40074,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "A_SF"
+    },
+    {
+      "name": "Current L3",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40075,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "A_SF"
+    },
+    {
+      "name": "A_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40076,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Voltage L1-L2",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40077,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "V_SF"
+    },
+    {
+      "name": "Voltage L2-L3",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40078,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "V_SF"
+    },
+    {
+      "name": "Voltage L3-L1",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40079,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "V_SF"
+    },
+    {
+      "name": "Voltage L1-N",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40080,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "V_SF"
+    },
+    {
+      "name": "Voltage L2-N",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40081,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "V_SF"
+    },
+    {
+      "name": "Voltage L3-N",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40082,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "V_SF"
+    },
+    {
+      "name": "V_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40083,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Active power",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40084,
+      "type": "int16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "W_SF"
+    },
+    {
+      "name": "W_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40085,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Grid frequency",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40086,
+      "type": "uint16",
+      "access": "R",
+      "unit": "Hz",
+      "scale_factor": "Hz_SF"
+    },
+    {
+      "name": "Hz_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40087,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Apparent power",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40088,
+      "type": "int16",
+      "access": "R",
+      "unit": "VA",
+      "scale_factor": "VA_SF"
+    },
+    {
+      "name": "VA_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40089,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Reactive power",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40090,
+      "type": "int16",
+      "access": "R",
+      "unit": "var",
+      "scale_factor": "VAr_SF"
+    },
+    {
+      "name": "VAr_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40091,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Power factor",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40092,
+      "type": "int16",
+      "access": "R",
+      "scale_factor": "PF_SF"
+    },
+    {
+      "name": "PF_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40093,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Total yield",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40094,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Wh",
+      "scale_factor": "WH_SF"
+    },
+    {
+      "name": "WH_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40096,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "DC current",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40097,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "DCA_SF"
+    },
+    {
+      "name": "DCA_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40098,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "DC voltage",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40099,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "DCV_SF"
+    },
+    {
+      "name": "DCV_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40100,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "DC power",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40101,
+      "type": "int16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "DCW_SF"
+    },
+    {
+      "name": "DCW_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40102,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Cabinet temperature",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40103,
+      "type": "int16",
+      "access": "R",
+      "unit": "°C",
+      "scale_factor": "Tmp_SF"
+    },
+    {
+      "name": "Tmp_SF",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40107,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Operating state",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40108,
+      "type": "uint16",
+      "access": "R",
+      "enum": {
+        "1": "Off",
+        "2": "Sleeping",
+        "3": "Starting",
+        "4": "MPPT",
+        "5": "Throttled",
+        "6": "Shutting down",
+        "7": "Fault",
+        "8": "Standby"
+      }
+    },
+    {
+      "name": "Event bits 1",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40110,
+      "type": "uint32",
+      "access": "R"
+    },
+    {
+      "name": "Event bits 2",
+      "group": "Inverter (103)",
+      "area": "holding",
+      "address": 40112,
+      "type": "uint32",
+      "access": "R"
+    },
+    {
+      "name": "Ratings model ID",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40122,
+      "type": "uint16",
+      "access": "R",
+      "reference": 120
+    },
+    {
+      "name": "DER type",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40124,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Rated active power",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40125,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "WRtg_SF"
+    },
+    {
+      "name": "WRtg_SF",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40126,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Rated apparent power",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40127,
+      "type": "uint16",
+      "access": "R",
+      "unit": "VA",
+      "scale_factor": "VARtg_SF"
+    },
+    {
+      "name": "VARtg_SF",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40128,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Rated reactive power Q1",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40129,
+      "type": "int16",
+      "access": "R",
+      "unit": "var",
+      "scale_factor": "VArRtg_SF"
+    },
+    {
+      "name": "Rated reactive power Q2",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40130,
+      "type": "int16",
+      "access": "R",
+      "unit": "var",
+      "scale_factor": "VArRtg_SF"
+    },
+    {
+      "name": "Rated reactive power Q3",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40131,
+      "type": "int16",
+      "access": "R",
+      "unit": "var",
+      "scale_factor": "VArRtg_SF"
+    },
+    {
+      "name": "Rated reactive power Q4",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40132,
+      "type": "int16",
+      "access": "R",
+      "unit": "var",
+      "scale_factor": "VArRtg_SF"
+    },
+    {
+      "name": "VArRtg_SF",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40133,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Rated current",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40134,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "ARtg_SF"
+    },
+    {
+      "name": "ARtg_SF",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40135,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Minimum power factor Q1",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40136,
+      "type": "int16",
+      "access": "R",
+      "scale_factor": "PFRtg_SF"
+    },
+    {
+      "name": "Minimum power factor Q2",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40137,
+      "type": "int16",
+      "access": "R",
+      "scale_factor": "PFRtg_SF"
+    },
+    {
+      "name": "Minimum power factor Q3",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40138,
+      "type": "int16",
+      "access": "R",
+      "scale_factor": "PFRtg_SF"
+    },
+    {
+      "name": "Minimum power factor Q4",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40139,
+      "type": "int16",
+      "access": "R",
+      "scale_factor": "PFRtg_SF"
+    },
+    {
+      "name": "PFRtg_SF",
+      "group": "Ratings (120)",
+      "area": "holding",
+      "address": 40140,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Status model ID",
+      "group": "Status (122)",
+      "area": "holding",
+      "address": 40182,
+      "type": "uint16",
+      "access": "R",
+      "reference": 122
+    },
+    {
+      "name": "PV connection status",
+      "group": "Status (122)",
+      "area": "holding",
+      "address": 40184,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Grid connection status",
+      "group": "Status (122)",
+      "area": "holding",
+      "address": 40186,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "Lifetime active energy",
+      "group": "Status (122)",
+      "area": "holding",
+      "address": 40187,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh"
+    },
+    {
+      "name": "Insulation resistance",
+      "group": "Status (122)",
+      "area": "holding",
+      "address": 40226,
+      "type": "uint16",
+      "access": "R",
+      "unit": "Ω",
+      "scale_factor": "Ris_SF"
+    },
+    {
+      "name": "Ris_SF",
+      "group": "Status (122)",
+      "area": "holding",
+      "address": 40227,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "Controls model ID",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40228,
+      "type": "uint16",
+      "access": "R",
+      "reference": 123
+    },
+    {
+      "name": "Connection control",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40232,
+      "type": "uint16",
+      "access": "RW",
+      "enum": {
+        "0": "Disconnect",
+        "1": "Connect"
+      }
+    },
+    {
+      "name": "Active power limit",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40233,
+      "type": "uint16",
+      "access": "RW",
+      "unit": "%",
+      "scale_factor": "WMaxLimPct_SF"
+    },
+    {
+      "name": "Active power limit timeout",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40235,
+      "type": "uint16",
+      "access": "RW",
+      "unit": "s",
+      "firmware_min": "1.00.11"
+    },
+    {
+      "name": "Active power limit enable",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40237,
+      "type": "uint16",
+      "access": "RW",
+      "enum": {
+        "0": "Disabled",
+        "1": "Enabled"
+      }
+    },
+    {
+      "name": "Power factor setpoint",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40238,
+      "type": "int16",
+      "access": "RW",
+      "scale_factor": "OutPFSet_SF"
+    },
+    {
+      "name": "Power factor setpoint timeout",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40240,
+      "type": "uint16",
+      "access": "RW",
+      "unit": "s"
+    },
+    {
+      "name": "Power factor setpoint enable",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40242,
+      "type": "uint16",
+      "access": "RW",
+      "enum": {
+        "0": "Disabled",
+        "1": "Enabled"
+      }
+    },
+    {
+      "name": "Reactive power limit, percent of WMax",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40243,
+      "type": "int16",
+      "access": "RW",
+      "unit": "%",
+      "scale_factor": "VArPct_SF",
+      "firmware_max": "1.00.9"
+    },
+    {
+      "name": "Reactive power limit, percent of VArMax",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40244,
+      "type": "int16",
+      "access": "RW",
+      "unit": "%",
+      "scale_factor": "VArPct_SF",
+      "firmware_min": "1.00.11"
+    },
+    {
+      "name": "Reactive power limit timeout",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40247,
+      "type": "uint16",
+      "access": "RW",
+      "unit": "s",
+      "firmware_min": "1.00.11"
+    },
+    {
+      "name": "Reactive power limit enable",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40250,
+      "type": "uint16",
+      "access": "RW",
+      "enum": {
+        "0": "Disabled",
+        "1": "Enabled"
+      }
+    },
+    {
+      "name": "WMaxLimPct_SF",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40251,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "OutPFSet_SF",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40252,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "VArPct_SF",
+      "group": "Immediate controls (123)",
+      "area": "holding",
+      "address": 40253,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "MPPT model ID",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41304,
+      "type": "uint16",
+      "access": "R",
+      "reference": 160
+    },
+    {
+      "name": "MPPT current scale factor",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41306,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "MPPT voltage scale factor",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41307,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "MPPT power scale factor",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41308,
+      "type": "int16",
+      "access": "R"
+    },
+    {
+      "name": "MPPT event bits",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41310,
+      "type": "uint32",
+      "access": "R"
+    },
+    {
+      "name": "Number of MPPT",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41312,
+      "type": "uint16",
+      "access": "R"
+    },
+    {
+      "name": "MPPT 1 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41323,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 1 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41324,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 1 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41325,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 2 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41343,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 2 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41344,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 2 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41345,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 3 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41363,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 3 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41364,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 3 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41365,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 4 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41383,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 4 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41384,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 4 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41385,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 5 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41403,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 5 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41404,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 5 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41405,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 6 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41423,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 6 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41424,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 6 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41425,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 7 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41443,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 7 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41444,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 7 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41445,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 8 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41463,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 8 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41464,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 8 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41465,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 9 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41483,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 9 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41484,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 9 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41485,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 10 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41503,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 10 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41504,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 10 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41505,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 11 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41523,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 11 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41524,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 11 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41525,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "MPPT 12 DC current",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41543,
+      "type": "uint16",
+      "access": "R",
+      "unit": "A",
+      "scale_factor": "MPPT current scale factor"
+    },
+    {
+      "name": "MPPT 12 DC voltage",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41544,
+      "type": "uint16",
+      "access": "R",
+      "unit": "V",
+      "scale_factor": "MPPT voltage scale factor"
+    },
+    {
+      "name": "MPPT 12 DC power",
+      "group": "MPPT (160)",
+      "area": "holding",
+      "address": 41545,
+      "type": "uint16",
+      "access": "R",
+      "unit": "W",
+      "scale_factor": "MPPT power scale factor"
+    },
+    {
+      "name": "Running state",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42912,
+      "type": "uint32",
+      "access": "R",
+      "firmware_min": "1.01.02"
+    },
+    {
+      "name": "Fault code",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42916,
+      "type": "uint32",
+      "access": "R",
+      "firmware_min": "1.01.02"
+    },
+    {
+      "name": "Energy today",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42920,
+      "type": "uint32",
+      "access": "R",
+      "unit": "kWh",
+      "firmware_min": "1.01.02",
+      "scale": 0.1
+    },
+    {
+      "name": "Energy this month",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42924,
+      "type": "uint32",
+      "access": "R",
+      "unit": "kWh",
+      "firmware_min": "1.01.02",
+      "scale": 0.1
+    },
+    {
+      "name": "Energy this year",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42928,
+      "type": "uint32",
+      "access": "R",
+      "unit": "kWh",
+      "firmware_min": "1.01.02",
+      "scale": 0.1
+    },
+    {
+      "name": "Total grid operating time",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42932,
+      "type": "uint32",
+      "access": "R",
+      "unit": "h",
+      "firmware_min": "1.01.02"
+    },
+    {
+      "name": "Grid operating time today",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42936,
+      "type": "uint32",
+      "access": "R",
+      "unit": "min",
+      "firmware_min": "1.01.02"
+    },
+    {
+      "name": "Residual current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42964,
+      "type": "uint32",
+      "access": "R",
+      "unit": "mA",
+      "firmware_min": "1.01.02"
+    },
+    {
+      "name": "Boost module temperature 1",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42972,
+      "type": "int32",
+      "access": "R",
+      "unit": "°C",
+      "firmware_min": "1.01.02",
+      "scale": 0.1
+    },
+    {
+      "name": "Boost module temperature 2",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42976,
+      "type": "int32",
+      "access": "R",
+      "unit": "°C",
+      "firmware_min": "1.01.02",
+      "scale": 0.1
+    },
+    {
+      "name": "Inverter module temperature",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42980,
+      "type": "int32",
+      "access": "R",
+      "unit": "°C",
+      "firmware_min": "1.01.02",
+      "scale": 0.1
+    },
+    {
+      "name": "String 1 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43204,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 2 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43208,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 3 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43212,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 4 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43216,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 5 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43220,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 6 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43224,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 7 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43228,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 8 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43232,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 9 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43236,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 10 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43240,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 11 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43244,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 12 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43248,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 13 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43252,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 14 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43256,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 15 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43260,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 16 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43264,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 17 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43268,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 18 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43272,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 19 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43276,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 20 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43280,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 21 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43284,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 22 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43288,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 23 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43292,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "String 24 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43296,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_min": "1.01.02",
+      "scale": 0.01
+    },
+    {
+      "name": "Running state",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42888,
+      "type": "uint32",
+      "access": "R",
+      "firmware_max": "1.00"
+    },
+    {
+      "name": "Fault code",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42892,
+      "type": "uint32",
+      "access": "R",
+      "firmware_max": "1.00"
+    },
+    {
+      "name": "Energy today",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42896,
+      "type": "uint32",
+      "access": "R",
+      "unit": "kWh",
+      "firmware_max": "1.00",
+      "scale": 0.1
+    },
+    {
+      "name": "Energy this month",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42900,
+      "type": "uint32",
+      "access": "R",
+      "unit": "kWh",
+      "firmware_max": "1.00",
+      "scale": 0.1
+    },
+    {
+      "name": "Energy this year",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42904,
+      "type": "uint32",
+      "access": "R",
+      "unit": "kWh",
+      "firmware_max": "1.00",
+      "scale": 0.1
+    },
+    {
+      "name": "Total grid operating time",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42908,
+      "type": "uint32",
+      "access": "R",
+      "unit": "h",
+      "firmware_max": "1.00"
+    },
+    {
+      "name": "Grid operating time today",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42912,
+      "type": "uint32",
+      "access": "R",
+      "unit": "min",
+      "firmware_max": "1.00"
+    },
+    {
+      "name": "Residual current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42940,
+      "type": "uint32",
+      "access": "R",
+      "unit": "mA",
+      "firmware_max": "1.00"
+    },
+    {
+      "name": "Boost module temperature 1",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42948,
+      "type": "int32",
+      "access": "R",
+      "unit": "°C",
+      "firmware_max": "1.00",
+      "scale": 0.1
+    },
+    {
+      "name": "Boost module temperature 2",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42952,
+      "type": "int32",
+      "access": "R",
+      "unit": "°C",
+      "firmware_max": "1.00",
+      "scale": 0.1
+    },
+    {
+      "name": "Inverter module temperature",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 42956,
+      "type": "int32",
+      "access": "R",
+      "unit": "°C",
+      "firmware_max": "1.00",
+      "scale": 0.1
+    },
+    {
+      "name": "String 1 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43180,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 2 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43184,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 3 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43188,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 4 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43192,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 5 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43196,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 6 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43200,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 7 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43204,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 8 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43208,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 9 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43212,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 10 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43216,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 11 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43220,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 12 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43224,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 13 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43228,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 14 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43232,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 15 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43236,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 16 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43240,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 17 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43244,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 18 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43248,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 19 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43252,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 20 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43256,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 21 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43260,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 22 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43264,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 23 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43268,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    },
+    {
+      "name": "String 24 current",
+      "group": "SMA-specific",
+      "area": "holding",
+      "address": 43272,
+      "type": "uint32",
+      "access": "R",
+      "unit": "A",
+      "firmware_max": "1.00",
+      "scale": 0.01
+    }
+  ]
+}

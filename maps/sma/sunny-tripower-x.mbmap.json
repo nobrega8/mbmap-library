@@ -1,0 +1,2124 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "SMA",
+  "model": "Sunny Tripower X 12 to 25",
+  "models": [
+    "STP 12-50",
+    "STP 15-50",
+    "STP 20-50",
+    "STP 25-50"
+  ],
+  "vendor_website": "sma.de",
+  "firmware_min": "3.16.20",
+  "description": "SMA Sunny Tripower X 12, 15, 20 and 25 inverters over the SMA Modbus profile (Modbus TCP): identity, status, yields, DC inputs, grid values, values at the point of interconnection and the main power limit controls",
+  "revision": 1,
+  "source": "SMA, Parameters and Measured Values, Sunny Tripower X 12 / 15 / 20 / 25, valid from firmware 3.16.20.R",
+  "sources": [
+    {
+      "title": "STP xx-50 Parameters and Measured Values",
+      "version": "03.16.xx.R",
+      "url": "https://files.sma.de/downloads/PARAMETER-STPxx-50_03-16-xx-R.zip",
+      "note": "parameterlist_en.html: every read-only register and a selection of the writable ones",
+      "accessed": "2026-12-29",
+      "sha256": "92d85b918ba3074b9aa401817261692d14a9f3b624f8f0ab57d7099adc68f124"
+    }
+  ],
+  "notes": [
+    "Modbus TCP, port 502; the Modbus server is off by default. Unit ID 3 is the inverter; every entry gives the unit IDs it answers on.",
+    "SMA device types (register 30053): 9488 is X 25, 9489 is X 20, 9491 is X 15, 9492 is X 12.",
+    "Addresses are SMA's decimal register numbers as sent. Values are big endian, high word first. A value that is not available reads as NaN.",
+    "Writable parameters are stored in flash, except the grid management ones: do not write them cyclically.",
+    "The SunSpec profile (unit ID 126) is not in this map.",
+    "Written from the manufacturer's document; not tested on a device."
+  ],
+  "protocol": "tcp",
+  "unit_id": 3,
+  "port": 502,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "sentinels": {
+    "int32": {
+      "-2147483648": "Not available"
+    },
+    "uint32": {
+      "0xFFFFFFFF": "Not available"
+    },
+    "uint64": {
+      "0xFFFFFFFFFFFFFFFF": "Not available"
+    }
+  },
+  "registers": [
+    {
+      "name": "SMA Modbus profile revision",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30001,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 3. Format RAW."
+    },
+    {
+      "name": "SUSyID",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30003,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 3. Format RAW."
+    },
+    {
+      "name": "Serial number",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30005,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 3. Format RAW."
+    },
+    {
+      "name": "Modbus data change count",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30007,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 3. Format RAW."
+    },
+    {
+      "name": "Device class",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30051,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "8001": "Solar Inverters"
+      },
+      "description": "Unit ID 1 / 3. Format TAGLIST.",
+      "reference": 8001
+    },
+    {
+      "name": "Device type",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30053,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "9488": "Sunny Tripower X 25",
+        "9489": "Sunny Tripower X 20",
+        "9491": "Sunny Tripower X 15",
+        "9492": "Sunny Tripower X 12"
+      },
+      "description": "Unit ID 1 / 3. Format TAGLIST."
+    },
+    {
+      "name": "Manufacturer",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30055,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "461": "SMA"
+      },
+      "description": "Unit ID 1 / 3. Format TAGLIST.",
+      "reference": 461
+    },
+    {
+      "name": "Serial number (30057)",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30057,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 3. Format RAW.",
+      "role": "serial"
+    },
+    {
+      "name": "Firmware version",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30059,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 3. Format FW_VERSION."
+    },
+    {
+      "name": "UTC system time",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 30193,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1 / 2 / 3. Format DATE_TIME."
+    },
+    {
+      "name": "Condition",
+      "group": "Status",
+      "area": "holding",
+      "address": 30201,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "35": "Fault",
+        "303": "Off",
+        "307": "Ok",
+        "455": "Warning"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Nominal power in Ok Mode",
+      "group": "Status",
+      "area": "holding",
+      "address": 30203,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Nominal power in Warning Mode",
+      "group": "Status",
+      "area": "holding",
+      "address": 30205,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Nominal power in Fault Mode",
+      "group": "Status",
+      "area": "holding",
+      "address": 30207,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Message",
+      "group": "Status",
+      "area": "holding",
+      "address": 30213,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "302": "-------"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Fault correction measure",
+      "group": "Status",
+      "area": "holding",
+      "address": 30215,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "302": "-------"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Grid relay/contactor",
+      "group": "Status",
+      "area": "holding",
+      "address": 30217,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "51": "Closed",
+        "311": "Open"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Reason for derating",
+      "group": "Status",
+      "area": "holding",
+      "address": 30219,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "557": "Overtemperature",
+        "884": "not active",
+        "1705": "Frequency deviation",
+        "1706": "Derating due to PV current",
+        "3520": "Voltage deviation",
+        "3554": "Reactive power priority",
+        "3556": "High DC voltage",
+        "4560": "External setting",
+        "4561": "External setting 2"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Insulation resistance",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30225,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Ω",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Rated active power WMaxOutRtg",
+      "group": "Device",
+      "area": "holding",
+      "address": 30231,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Set active power limit",
+      "group": "Device",
+      "area": "holding",
+      "address": 30233,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Backup mode status",
+      "group": "Device",
+      "area": "holding",
+      "address": 30235,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "1440": "Grid mode"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Grid type",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30237,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "18007": "400 V/230 V, three line conductors and neutral conductor",
+        "18011": "230 V/400 V, three line conductors and neutral conductor",
+        "18012": "380 V/220 V, three line conductors and neutral conductor",
+        "18023": "440 V/254 V, three line conductors and neutral conductor",
+        "18030": "420 V/242 V, three line conductors and neutral conductor"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Block status",
+      "group": "Status",
+      "area": "holding",
+      "address": 30251,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "257": "Frequency not permitted",
+        "302": "-------",
+        "454": "Calibration",
+        "1655": "Electric arc detected",
+        "1690": "Fast shut-down",
+        "2386": "Overvoltage",
+        "2387": "Undervoltage",
+        "2390": "Passive islanding detection",
+        "3167": "Active islanding detection",
+        "4553": "After fault current",
+        "4570": "Wait for enable operation",
+        "5470": "After reverse polarity detection battery",
+        "16777213": "Information not available"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Total yield",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30513,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Operating time",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30521,
+      "type": "uint64",
+      "access": "R",
+      "unit": "s",
+      "description": "Unit ID 3. Format DURATION."
+    },
+    {
+      "name": "Feed-in time",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30525,
+      "type": "uint64",
+      "access": "R",
+      "unit": "s",
+      "description": "Unit ID 3. Format DURATION."
+    },
+    {
+      "name": "Total yield (30529)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30529,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Total yield (30531)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30531,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Total yield (30533)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30533,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Operating time (30541)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30541,
+      "type": "uint32",
+      "access": "R",
+      "unit": "s",
+      "description": "Unit ID 3. Format DURATION."
+    },
+    {
+      "name": "Feed-in time (30543)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30543,
+      "type": "uint32",
+      "access": "R",
+      "unit": "s",
+      "description": "Unit ID 3. Format DURATION."
+    },
+    {
+      "name": "Number of events for user",
+      "group": "Status",
+      "area": "holding",
+      "address": 30559,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Number of events for installer",
+      "group": "Status",
+      "area": "holding",
+      "address": 30561,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Number of events for service",
+      "group": "Status",
+      "area": "holding",
+      "address": 30563,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Counter reading of power drawn counter",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30581,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in counter reading",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30583,
+      "type": "uint32",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Number of grid connections",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30599,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "DC current input",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30769,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "DC voltage input",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30771,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "DC power input",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30773,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30775,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30777,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30779,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30781,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Grid voltage phase L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30783,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30785,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30787,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L1 against L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30789,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L2 against L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30791,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L3 against L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30793,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid current",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30795,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30797,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30799,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30801,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid frequency",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30803,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "Hz",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Reactive power",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30805,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30807,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30809,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30811,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Apparent power",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30813,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Apparent power L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30815,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Apparent power L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30817,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Apparent power L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30819,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Excitation type of cos φ",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30823,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "1041": "Overexcited",
+        "1042": "Underexcited"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Manual reactive power setting for active power output",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30827,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Manual reactive power setting for active power output (30829)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30829,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "%",
+      "description": "Unit ID 2 / 3. Format FIX1."
+    },
+    {
+      "name": "Operating mode active power setting",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30835,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "303": "Off",
+        "1077": "Manual setting in W",
+        "1078": "Manual setting in %",
+        "1079": "External active power setpoint"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Active power limitation P, active power configuration",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30837,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Active power limitation P, active power configuration (30839)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30839,
+      "type": "uint32",
+      "access": "R",
+      "unit": "%",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power drawn",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30865,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power grid feed-in",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30867,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Plant mains connection",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30881,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "1779": "Separated",
+        "1780": "Public electricity mains"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Manual reactive power setpoint for zero power output",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30921,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Manual reactive power setpoint for zero power output (30923)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 30923,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "%",
+      "description": "Unit ID 2 / 3. Format FIX1."
+    },
+    {
+      "name": "Speedwire connection status of SMACOM A",
+      "group": "System communication",
+      "area": "holding",
+      "address": 30929,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "35": "Fault",
+        "307": "Ok",
+        "455": "Warning",
+        "1725": "No connection"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Displacement power factor",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30949,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.001,
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Internal temperature",
+      "group": "Device",
+      "area": "holding",
+      "address": 30953,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "°C",
+      "description": "Unit ID 3. Format TEMPERATURE."
+    },
+    {
+      "name": "DC current input (30957)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30957,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "DC voltage input (30959)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30959,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "DC power input (30961)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30961,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "DC current input (30963)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30963,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "DC voltage input (30965)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30965,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "DC power input (30967)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 30967,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Intermediate circuit voltage",
+      "group": "Device",
+      "area": "holding",
+      "address": 30975,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid current phase L1 (30977)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30977,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L2 (30979)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30979,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L3 (30981)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 30981,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Current speedwire IP address",
+      "group": "System communication",
+      "area": "holding",
+      "address": 31017,
+      "type": "string",
+      "access": "R",
+      "length": 8,
+      "description": "Unit ID 3. Format UTF_8."
+    },
+    {
+      "name": "Current speedwire subnet mask",
+      "group": "System communication",
+      "area": "holding",
+      "address": 31025,
+      "type": "string",
+      "access": "R",
+      "length": 8,
+      "description": "Unit ID 3. Format UTF_8."
+    },
+    {
+      "name": "Current speedwire gateway address",
+      "group": "System communication",
+      "area": "holding",
+      "address": 31033,
+      "type": "string",
+      "access": "R",
+      "length": 8,
+      "description": "Unit ID 3. Format UTF_8."
+    },
+    {
+      "name": "Current speedwire DNS server address",
+      "group": "System communication",
+      "area": "holding",
+      "address": 31041,
+      "type": "string",
+      "access": "R",
+      "length": 8,
+      "description": "Unit ID 3. Format UTF_8."
+    },
+    {
+      "name": "Nominal power in Ok Mode (31085)",
+      "group": "Status",
+      "area": "holding",
+      "address": 31085,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "EEI displacement power factor",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31221,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Residual current",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 31247,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "System active power at grid connection point",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31249,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "System reactive power at grid connection point",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31251,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid voltage phase L1 (31253)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31253,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L2 (31255)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31255,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid voltage phase L3 (31257)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31257,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Power grid feeding L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31259,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power grid feeding L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31261,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power grid feeding L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31263,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power grid feeding phase L1",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31271,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power grid feeding phase L2",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31273,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power grid feeding phase L3",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31275,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power grid feeding",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31277,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Displacement power factor (31433)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31433,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Grid current phase L1 (31435)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31435,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L2 (31437)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31437,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Grid current phase L3 (31439)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31439,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Apparent power L1 (31441)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31441,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Apparent power L2 (31443)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31443,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Apparent power L3 (31445)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31445,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Grid frequency (31447)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31447,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "Hz",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Apparent power (31455)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31455,
+      "type": "int32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Reactive power (31497)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 31497,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power Grid feed-in Line conductor L1 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31503,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Power Grid feed-in Line conductor L2 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31505,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Power Grid feed-in Line conductor L3 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31507,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Reactive power Grid feed-in Line conductor L1 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31509,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Reactive power Grid feed-in Line conductor L2 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31511,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Reactive power Grid feed-in Line conductor L3 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31513,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Displacement power factor at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31525,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Grid frequency at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31527,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "Hz",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "PV system voltage phase L1",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31529,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "PV system voltage phase L2",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31531,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "PV system voltage phase L3",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31533,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Output current Grid feed-in Line conductor L1 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31535,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 2. Format FIX3."
+    },
+    {
+      "name": "Output current Grid feed-in Line conductor L2 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31537,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 2. Format FIX3."
+    },
+    {
+      "name": "Output current Grid feed-in Line conductor L3 at point of interconnection",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 31539,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 2. Format FIX3."
+    },
+    {
+      "name": "DC current input (31793)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 31793,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "DC current input (31795)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 31795,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "DC current input (31797)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 31797,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Energy released by string",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 32209,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Energy released by string (32213)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 32213,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Energy released by string (32217)",
+      "group": "DC Side",
+      "area": "holding",
+      "address": 32217,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Power grid feed-in (32341)",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 32341,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Standby status",
+      "group": "Status",
+      "area": "holding",
+      "address": 33001,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "302": "-------",
+        "1393": "Waiting for PV voltage",
+        "1394": "Waiting for valid AC grid",
+        "4570": "Wait for enable operation",
+        "16777213": "Information not available"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Operating status",
+      "group": "Status",
+      "area": "holding",
+      "address": 33003,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "295": "MPP",
+        "302": "-------",
+        "443": "Constant voltage",
+        "1463": "Backup",
+        "1855": "Stand-alone operation",
+        "2119": "Derating",
+        "5477": "Q on Demand",
+        "40334": "Battery charge without grid/load connection",
+        "16777213": "Information not available"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Active reactive power range",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 33007,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "4396": "Reactive power mode in case of active power output",
+        "4397": "Reactive power mode in case of active power draw",
+        "4398": "Reactive power mode in case of zero power output"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "cos φ(V), status",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 33009,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "303": "Off",
+        "802": "Active",
+        "1295": "Standby"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Rated active power WMaxOutRtg (33017)",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33017,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Rated active power WMaxInRtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33019,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated apparent power VAMaxOutRtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33025,
+      "type": "uint32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated apparent power VAMaxInRtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33027,
+      "type": "uint32",
+      "access": "R",
+      "unit": "VA",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated reactive power VArMaxQ1Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33029,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated reactive power VArMaxQ2Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33031,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated reactive power VArMaxQ3Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33033,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated reactive power VArMaxQ4Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33035,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Rated cos φ PFMinQ1Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33037,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.0001,
+      "description": "Unit ID 2 / 3. Format FIX4."
+    },
+    {
+      "name": "Rated cos φ PFMinQ2Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33039,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.0001,
+      "description": "Unit ID 2 / 3. Format FIX4."
+    },
+    {
+      "name": "Rated cos φ PFMinQ3Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33041,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.0001,
+      "description": "Unit ID 2 / 3. Format FIX4."
+    },
+    {
+      "name": "Rated cos φ PFMinQ4Rtg",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 33043,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.0001,
+      "description": "Unit ID 2 / 3. Format FIX4."
+    },
+    {
+      "name": "Internal temperature (34113)",
+      "group": "Device",
+      "area": "holding",
+      "address": 34113,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "°C",
+      "description": "Unit ID 3. Format TEMPERATURE."
+    },
+    {
+      "name": "Number of events for user (35377)",
+      "group": "Status",
+      "area": "holding",
+      "address": 35377,
+      "type": "uint64",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Number of events for installer (35381)",
+      "group": "Status",
+      "area": "holding",
+      "address": 35381,
+      "type": "uint64",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Number of events for service (35385)",
+      "group": "Status",
+      "area": "holding",
+      "address": 35385,
+      "type": "uint64",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "System active power (drawn) at grid connection point",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 35415,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Energy drawn at the grid connection point",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 35417,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Feed-in energy at the grid connection point",
+      "group": "Grid connection",
+      "area": "holding",
+      "address": 35421,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "PV generation power",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 35469,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Meter count and PV gen. meter",
+      "group": "AC Side",
+      "area": "holding",
+      "address": 35471,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Digital group input",
+      "group": "Further Applications",
+      "area": "holding",
+      "address": 35475,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Digital group output",
+      "group": "Further Applications",
+      "area": "holding",
+      "address": 35477,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Source of maximum active power setpoint",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 35547,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "302": "-------",
+        "2357": "Active power setpoint",
+        "4554": "Active power setpoint 2",
+        "4555": "P(f) curve",
+        "4556": "P(V) charact. curve",
+        "4557": "Infeed limit",
+        "4998": "Frequency containment reserve (FCR)",
+        "5184": "Integral local frequency",
+        "5510": "Unbalanced power limitation",
+        "16777213": "Information not available"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Hardware version of the communication assembly",
+      "group": "Device Components",
+      "area": "holding",
+      "address": 35581,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format HW_VERSION_V2."
+    },
+    {
+      "name": "Revision status of the communication assembly",
+      "group": "Device Components",
+      "area": "holding",
+      "address": 35583,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Serial number of the communication assembly",
+      "group": "Device Components",
+      "area": "holding",
+      "address": 35585,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format RAW."
+    },
+    {
+      "name": "Manufacturer (35589)",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 35589,
+      "type": "string",
+      "access": "R",
+      "length": 8,
+      "description": "Unit ID 3. Format UTF_8."
+    },
+    {
+      "name": "General operating mode",
+      "group": "Device",
+      "area": "holding",
+      "address": 40009,
+      "type": "uint32",
+      "access": "RW",
+      "enum": {
+        "381": "Stop",
+        "1467": "Start"
+      },
+      "description": "Unit ID 2 / 3. Format TAGLIST."
+    },
+    {
+      "name": "Normalized active power limitation by PV system control",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40016,
+      "type": "int16",
+      "access": "W",
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Fast shut-down",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40018,
+      "type": "uint32",
+      "access": "W",
+      "enum": {
+        "381": "Stop",
+        "1467": "Start",
+        "1749": "Full stop"
+      },
+      "description": "Unit ID 2. Format TAGLIST."
+    },
+    {
+      "name": "General operating status",
+      "group": "Status",
+      "area": "holding",
+      "address": 40029,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "303": "Off",
+        "569": "Activated",
+        "1295": "Standby",
+        "1795": "Bolted",
+        "16777213": "Information not available"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Firmware version of the main processor",
+      "group": "Device Components",
+      "area": "holding",
+      "address": 40063,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format FW_VERSION."
+    },
+    {
+      "name": "Serial number (40067)",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 40067,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 3. Format RAW."
+    },
+    {
+      "name": "Country standard set",
+      "group": "Grid Monitoring",
+      "area": "holding",
+      "address": 40109,
+      "type": "uint32",
+      "access": "R",
+      "enum": {
+        "5347": "SMA default for 50 Hz grids - stop",
+        "5348": "SMA default for 60 Hz grids - stop",
+        "7584": "[DE] VDE-AR-N4105:2018 Generators > 4.6 kVA",
+        "7588": "[DE] VDE-AR-N4110:2018 Generator int. Decoup. Protection Device",
+        "7589": "[DE] VDE-AR-N4110:2018 Generator ext. Decoup. Protection Device",
+        "7590": "[EU] EN50549-1:2018 LV",
+        "7591": "[EU] EN50549-2:2018 MV",
+        "7595": "[UK] ENA-EREC-G99/1:2018",
+        "7599": "[DK] Dansk Energi DK1:2019 LV",
+        "7600": "[DK] Dansk Energi DK2:2019 LV",
+        "7602": "[BE] Synergrid C10/11:2019 LV Generators int. Decoup. Protection Device",
+        "7603": "[BE] Synergrid C10/11:2019 LV Generators ext. Decoup. Protection Device",
+        "7604": "[BE] Synergrid C10/11:2019 MV Generators int. Decoup. Protection Device",
+        "7605": "[BE] Synergrid C10/11:2019 MV Generators ext. Decoup. Protection Device",
+        "7612": "[IT] CEI0-21:2019 System >11.08 kW ext. Decoup. Protection Device",
+        "7613": "[IT] CEI0-16:2019 System ≤6 MW",
+        "7615": "[AT] TOR Generator Type A V1.0:2019",
+        "7616": "[AT] TOR Generator Type B V1.0:2019 System >250 kW",
+        "7625": "[ES] Orden TED 749:2020 Type A Power generation systems ≤ 100 kW",
+        "7626": "[ES] Orden TED 749:2020 Type B 100 kW > Power generation systems ≤ 5 MW",
+        "7636": "[CH] NA/EEA-NE7:2020 generator ≤ 250 kW",
+        "7648": "[ZA] NRS 097-2-1:2017 categories A1&A2 ≤100 kVA",
+        "7649": "[ZA] NRS 097-2-1:2017 category A3 > 1000 kVA",
+        "7650": "[TH] IEC61727/PEA 2016 all systems",
+        "7651": "[TH] IEC61727/MEA 2016 all systems",
+        "7652": "[Offgrid] SMA stand-alone mode 50 Hz PV inverter",
+        "7653": "[Offgrid] SMA stand-alone mode 60 Hz PV inverter",
+        "7654": "[IL] SI4777_HS131_13 systems ≤ 50kW",
+        "7655": "[IL] SI4777_HS131_Pf systems > 50kW",
+        "7656": "[CL] NT_Ley20571 systems ≤ 100 kW",
+        "7658": "[PL] PN-EN 50549-1_2019",
+        "7660": "[PL] PN-EN 50549-2_2019",
+        "7661": "[AU] AS/NZS 4777.2:2020 Generator Region A",
+        "7662": "[AU] AS/NZS 4777.2:2020 Generator Region B",
+        "7663": "[AU] AS/NZS 4777.2:2020 Generator Region C",
+        "7664": "[AU] AS/NZS 4777.2:2020 Generator Region NZ",
+        "7675": "[JO] IRR-DCC-MV inst. less than 500kW",
+        "7680": "[AE] DEWA systems ≥ 10 kW",
+        "7683": "[GB] Northern Ireland G99/NI systems > 16 A",
+        "7684": "[TW] CNS 15382 PV systems",
+        "7688": "[SE] EIFS 2018 Generator Type A ≤1500 kVA",
+        "7691": "[IL] Guidelines 2022, low voltage",
+        "7692": "[IL] Guidelines 2022, medium voltage",
+        "7693": "[NL] Netcode elektriciteit Type A",
+        "7694": "[NL] Netcode elektriciteit Type B",
+        "7696": "[BR] Por.140:2022 & 515:2023 P>6 kW",
+        "7697": "[DE] EAAV:2024 30-270 kVA, ext",
+        "7701": "[DE] EAAV:2024 >270-500 kVA t.13, ext",
+        "7702": "[DE] EAAV:2024 >270-500 kVA t.13a, ext",
+        "7708": "[FR] EN50549-1 LV 250 kVA",
+        "7714": "[PL] PN-EN50549-1 WIPWC1.3 type A 3ph",
+        "7715": "[PL] PN-EN50549-1 WIPWC1.3 type B",
+        "7716": "[CZ] PPDS-Annex4 LV 2025"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Manual reactive power setting for active power output (40204)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40204,
+      "type": "int32",
+      "access": "RW",
+      "scale": 0.1,
+      "unit": "%",
+      "description": "Unit ID 2 / 3. Format FIX1."
+    },
+    {
+      "name": "Operating mode active power setting (40210)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40210,
+      "type": "uint32",
+      "access": "RW",
+      "enum": {
+        "303": "Off",
+        "1077": "Manual setting in W",
+        "1078": "Manual setting in %",
+        "1079": "External active power setpoint"
+      },
+      "description": "Unit ID 3. Format TAGLIST."
+    },
+    {
+      "name": "Active power limitation P, active power configuration (40212)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40212,
+      "type": "uint32",
+      "access": "RW",
+      "unit": "W",
+      "description": "Unit ID 2 / 3. Format FIX0."
+    },
+    {
+      "name": "Active power limitation P, active power configuration (40214)",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40214,
+      "type": "uint32",
+      "access": "RW",
+      "unit": "%",
+      "description": "Unit ID 3. Format FIX0."
+    },
+    {
+      "name": "Nominal current of all phases",
+      "group": "Type Label",
+      "area": "holding",
+      "address": 40480,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 3. Format FIX3."
+    },
+    {
+      "name": "Normalized active power limitation by system control via direct marketer",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 40493,
+      "type": "int16",
+      "access": "W",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "External active power setting, fallback behavior",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 41193,
+      "type": "uint32",
+      "access": "RW",
+      "enum": {
+        "2506": "Values maintained",
+        "2507": "Apply fallback values"
+      },
+      "description": "Unit ID 2 / 3. Format TAGLIST."
+    },
+    {
+      "name": "Maximum active power",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 44039,
+      "type": "int32",
+      "access": "W",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 3. Format FIX2."
+    },
+    {
+      "name": "Minimum active power",
+      "group": "System and device control",
+      "area": "holding",
+      "address": 44041,
+      "type": "int32",
+      "access": "W",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 3. Format FIX2."
+    }
+  ]
+}
