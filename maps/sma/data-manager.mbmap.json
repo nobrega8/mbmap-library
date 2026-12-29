@@ -11,7 +11,8 @@
   ],
   "vendor_website": "sma.de",
   "description": "SMA Data Manager over the SMA Modbus profile (Modbus TCP): device identity, plant power and energy, values at the point of connection, battery totals, weather sensors, digital inputs and plant power limits",
-  "revision": 1,
+  "revision": 2,
+  "revised": "2026-12-29",
   "source": "SMA, SMA Modbus Interface, SMA Data Manager, technical information EDMx-Modbus-TI-en-16, sections 4.2 and 4.3",
   "sources": [
     {
@@ -27,7 +28,7 @@
     "Modbus TCP, port 502. Unit ID 1 is the Data Manager itself, unit ID 2 the plant; every entry gives the unit ID it answers on. The map's unit_id is 2.",
     "Addresses are SMA's decimal register numbers as sent. Values are big endian, high word first; FIXn formats have n decimals and TEMP has one.",
     "Not every data point exists on every model or plant: a missing one reads as NaN.",
-    "Written from the manufacturer's document; not tested on a device."
+    "Tested on SMA Data Managers over Modbus TCP, December 2026: unit ID 1 (5 registers) and unit ID 2 (63 registers) read without errors; the power at the point of connection equals the sum of its three phases. Battery and weather sensor values read as not available, as none was connected. M or L was not identified."
   ],
   "protocol": "tcp",
   "unit_id": 2,
@@ -35,7 +36,12 @@
   "byte_order": "big",
   "word_order": "big",
   "address_base": 0,
-  "x_status": "official",
+  "x_status": "verified",
+  "sentinels": {
+    "int16": {"-32768": "Not available"},
+    "int32": {"-2147483648": "Not available"},
+    "uint32": {"0xFFFFFFFF": "Not available"}
+  },
   "registers": [
     {
       "name": "SMA profile version",

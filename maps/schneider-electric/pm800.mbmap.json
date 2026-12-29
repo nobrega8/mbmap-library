@@ -11,8 +11,8 @@
   ],
   "vendor_website": "se.com",
   "description": "Power meter (PM810, PM820, PM850, PM870): metering, power quality, min/max, energy, demand, configuration, I/O, alarms, logs and the command interface",
-  "revision": 5,
-  "revised": "2026-12-23",
+  "revision": 6,
+  "revised": "2026-12-29",
   "source": "Schneider Electric (Square D) Register List for PM800 Series Power Meters, firmware 12.7xx (2017-02-03); first converted from modbusdb.com",
   "sources": [
     {
@@ -52,12 +52,12 @@
     "Commands are not registers: write the command code to register 8000 (its table lists the codes) and the parameters to 8001-8015. The earlier map listed the command codes as write-only registers, which overlapped real registers; they are removed.",
     "Template blocks (min/max, alarm, log and channel templates) are listed by their first register and size; their layout is in the register list.",
     "The register list's footer reads 'Proprietary Document: Property of Square D Company'; it is published by Schneider Electric as a public register list.",
-    "Written from the manufacturer's register list; not tested on a device."
+    "Tested on PM870 meters (operating system firmware 12.200 and 12.500) over Modbus TCP, December 2026: all 1635 registers read; currents, voltages, power and the Mod10 energies are consistent. The floating-point blocks at 11700 and 11800 read 0x8000 8000 on these meters, so the word order of the floats was not checked. The IP address, subnet and router registers are most significant word first. PM810, PM820 and PM850 were not tested."
   ],
   "byte_order": "big",
   "word_order": "little",
   "address_base": 1,
-  "x_status": "official",
+  "x_status": "verified",
   "registers": [
     {
       "name": "Duplicate IP Address Check Register",
@@ -74,6 +74,7 @@
       "area": "holding",
       "address": 622,
       "type": "uint32",
+      "word_order": "big",
       "access": "RW",
       "description": "OCTET, 2 registers; Range: IP Address Format. First octet must not be 0x00. Duplicate IP check must be made before writing this value"
     },
@@ -83,6 +84,7 @@
       "area": "holding",
       "address": 624,
       "type": "uint32",
+      "word_order": "big",
       "access": "RW",
       "description": "OCTET, 2 registers"
     },
@@ -92,6 +94,7 @@
       "area": "holding",
       "address": 626,
       "type": "uint32",
+      "word_order": "big",
       "access": "RW",
       "description": "OCTET, 2 registers; Range: IP Address Format. No checking is done on the router address"
     },
