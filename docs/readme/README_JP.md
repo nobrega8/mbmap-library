@@ -20,7 +20,7 @@
 
 [`.mbmap` 形式](../../SPEC.md)で書かれた Modbus レジスタマップのオープンなライブラリです。形式は JSON で、[JSON Schema](../../schema/mbmap-2.schema.json) が用意されています。
 
-すべてのマップ、そのレジスタ、接続設定は、ウェブサイトで閲覧・検索できます：**[nobrega8.github.io/mbmap-library](https://nobrega8.github.io/mbmap-library/)**。
+すべてのマップ、そのレジスタ、接続設定は、ウェブサイトで閲覧・検索できます：**[mbmap.com](https://mbmap.com/)**。
 
 各ファイルは 1 つのデバイスモデルを記述します。メーカー、接続方法、各レジスタの意味です。対応ツールにマップを読み込めば、PDF マニュアルからアドレスを書き写さなくても、名前・スケーリング・型が設定済みのデバイス変数が得られます。
 

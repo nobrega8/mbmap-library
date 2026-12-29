@@ -20,7 +20,7 @@
 
 一个开放的 Modbus 寄存器映射库，采用 [`.mbmap` 格式](../../SPEC.md)。该格式基于 JSON，并有对应的 [JSON Schema](../../schema/mbmap-2.schema.json)。
 
-可在网站上浏览和搜索所有映射、它们的寄存器和连接设置：**[nobrega8.github.io/mbmap-library](https://nobrega8.github.io/mbmap-library/)**。
+可在网站上浏览和搜索所有映射、它们的寄存器和连接设置：**[mbmap.com](https://mbmap.com/)**。
 
 每个文件描述一种设备型号：厂商、连接方式，以及每个寄存器的含义。把映射载入兼容的工具后，就能得到设备的各个变量，已命名、已换算、已定类型，无需再从 PDF 手册里抄地址。
 

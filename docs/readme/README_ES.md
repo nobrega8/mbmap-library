@@ -20,7 +20,7 @@
 
 Una biblioteca abierta de mapas de registros Modbus en el [formato `.mbmap`](../../SPEC.md), un formato JSON con un [esquema JSON](../../schema/mbmap-2.schema.json).
 
-Explora y busca todos los mapas, sus registros y sus ajustes de conexión en el sitio web: **[nobrega8.github.io/mbmap-library](https://nobrega8.github.io/mbmap-library/)**.
+Explora y busca todos los mapas, sus registros y sus ajustes de conexión en el sitio web: **[mbmap.com](https://mbmap.com/)**.
 
 Cada archivo describe un modelo de dispositivo: el fabricante, cómo conectarse a él y qué significa cada registro. Si cargas un mapa en una herramienta compatible, obtienes las variables del dispositivo ya con nombre, escaladas y tipadas, sin tener que copiar direcciones de un manual en PDF.
 
