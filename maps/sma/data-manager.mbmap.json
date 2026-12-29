@@ -1,0 +1,777 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nobrega8/mbmap-library/main/schema/mbmap-2.schema.json",
+  "mbmap": 2,
+  "vendor": "SMA",
+  "model": "Data Manager M and L",
+  "models": [
+    "EDMM-10",
+    "EDMM-US-10",
+    "EDMM-10.A",
+    "EDML-10"
+  ],
+  "vendor_website": "sma.de",
+  "description": "SMA Data Manager over the SMA Modbus profile (Modbus TCP): device identity, plant power and energy, values at the point of connection, battery totals, weather sensors, digital inputs and plant power limits",
+  "revision": 1,
+  "source": "SMA, SMA Modbus Interface, SMA Data Manager, technical information EDMx-Modbus-TI-en-16, sections 4.2 and 4.3",
+  "sources": [
+    {
+      "title": "SMA Modbus Interface - SMA Data Manager",
+      "version": "EDMx-Modbus-TI-en-16",
+      "url": "https://files.sma.de/downloads/EDMx-Modbus-TI-en-16.pdf",
+      "note": "sections 4.2 (unit ID 1) and 4.3 (unit ID 2)",
+      "accessed": "2026-12-29",
+      "sha256": "9d5fab866d1b06cf10a9d4dfa90ea469e2130092cbfd69c31c81d15a857b27f5"
+    }
+  ],
+  "notes": [
+    "Modbus TCP, port 502. Unit ID 1 is the Data Manager itself, unit ID 2 the plant; every entry gives the unit ID it answers on. The map's unit_id is 2.",
+    "Addresses are SMA's decimal register numbers as sent. Values are big endian, high word first; FIXn formats have n decimals and TEMP has one.",
+    "Not every data point exists on every model or plant: a missing one reads as NaN.",
+    "Written from the manufacturer's document; not tested on a device."
+  ],
+  "protocol": "tcp",
+  "unit_id": 2,
+  "port": 502,
+  "byte_order": "big",
+  "word_order": "big",
+  "address_base": 0,
+  "x_status": "official",
+  "registers": [
+    {
+      "name": "SMA profile version",
+      "group": "Unit ID 1 (communication product)",
+      "area": "holding",
+      "address": 30001,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1. Format RAW."
+    },
+    {
+      "name": "SUSy ID",
+      "group": "Unit ID 1 (communication product)",
+      "area": "holding",
+      "address": 30003,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1. Format RAW."
+    },
+    {
+      "name": "Serial number",
+      "group": "Unit ID 1 (communication product)",
+      "area": "holding",
+      "address": 30005,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1. Format RAW.",
+      "role": "serial"
+    },
+    {
+      "name": "Modbus data change counter",
+      "group": "Unit ID 1 (communication product)",
+      "area": "holding",
+      "address": 30007,
+      "type": "uint32",
+      "access": "R",
+      "description": "Increases when data in the profile changes; overflows. Unit ID 1. Format RAW."
+    },
+    {
+      "name": "Device class",
+      "group": "Unit ID 1 (communication product)",
+      "area": "holding",
+      "address": 30051,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 1. Format ENUM.",
+      "enum": {
+        "8128": "Communication product"
+      },
+      "reference": 8128
+    },
+    {
+      "name": "System time (UTC)",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30193,
+      "type": "uint32",
+      "access": "R",
+      "unit": "s",
+      "description": "Seconds since 1970-01-01. Unit ID 2. Format DT."
+    },
+    {
+      "name": "Device status",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30201,
+      "type": "uint32",
+      "access": "R",
+      "description": "Coded state of health, 5-minute value. Unit ID 2. Format ENUM."
+    },
+    {
+      "name": "Connected PV inverter power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30233,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Total energy fed in",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30513,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Energy fed in today",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30517,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "PV feed-in active power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30775,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Reactive power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30805,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Battery state of charge",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 30845,
+      "type": "uint32",
+      "access": "R",
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Power limitation via digital input",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31235,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Active power limitation setpoint via analog input",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31237,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "PV power limitation via communication",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31239,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "PV power limitation via communication for direct marketing",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31241,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Maximum active power setpoint",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31243,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Internal PV power limitation",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31245,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Active power at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31249,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Reactive power at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31251,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Battery charging power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31393,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "NaN without a battery inverter. Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Battery discharging power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31395,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "NaN without a battery inverter. Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Battery charge energy",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31397,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Battery discharge energy",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31401,
+      "type": "uint64",
+      "access": "R",
+      "unit": "Wh",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in power L1 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31503,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in power L2 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31505,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in power L3 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31507,
+      "type": "int32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in reactive power L1 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31509,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in reactive power L2 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31511,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Grid feed-in reactive power L3 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31513,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Voltage L1-L2 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31515,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Voltage L2-L3 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31517,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Voltage L3-L1 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31519,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Mean voltage L-N at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31521,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Mean voltage L-L at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31523,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Displacement power factor at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31525,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Grid frequency at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31527,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "Hz",
+      "description": "NaN without a power analyzer. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Voltage L1 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31529,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Voltage L2 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31531,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Voltage L3 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31533,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "V",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Current L1 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31535,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 2. Format FIX3."
+    },
+    {
+      "name": "Current L2 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31537,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 2. Format FIX3."
+    },
+    {
+      "name": "Current L3 at PCC",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31539,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.001,
+      "unit": "A",
+      "description": "Unit ID 2. Format FIX3."
+    },
+    {
+      "name": "System power with all generating units in operation",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31545,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Available active power of all inverters",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 31547,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Internal PV reactive power limitation",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32185,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "NaN when no limit is set. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Available underexcited reactive power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32187,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Available overexcited reactive power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32189,
+      "type": "int32",
+      "access": "R",
+      "unit": "var",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Theoretically available power",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32191,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "W",
+      "description": "Needs weather sensors. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Availability of generating system",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32193,
+      "type": "uint32",
+      "access": "R",
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "External active power limitation",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32195,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "NaN when the function is off. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Available underexcited reactive power, relative",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32197,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Available overexcited reactive power, relative",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 32199,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "Ambient temperature",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34609,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "°C",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format TEMP."
+    },
+    {
+      "name": "Wind speed",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34615,
+      "type": "uint32",
+      "access": "R",
+      "scale": 0.01,
+      "unit": "m/s",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format FIX2."
+    },
+    {
+      "name": "PV module temperature",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34621,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "°C",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format TEMP."
+    },
+    {
+      "name": "Irradiation on external sensor",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34623,
+      "type": "uint32",
+      "access": "R",
+      "unit": "W/m²",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format FIX0."
+    },
+    {
+      "name": "Ambient temperature, Fahrenheit",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34625,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "°F",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format TEMP."
+    },
+    {
+      "name": "Ambient temperature, kelvin",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34627,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "K",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format TEMP."
+    },
+    {
+      "name": "PV module temperature, Fahrenheit",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34629,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "°F",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format TEMP."
+    },
+    {
+      "name": "PV module temperature, kelvin",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34631,
+      "type": "int32",
+      "access": "R",
+      "scale": 0.1,
+      "unit": "K",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format TEMP."
+    },
+    {
+      "name": "Wind speed, km/h",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34633,
+      "type": "uint32",
+      "access": "R",
+      "unit": "km/h",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format FIX1.",
+      "scale": 0.1
+    },
+    {
+      "name": "Wind speed, mph",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34635,
+      "type": "uint32",
+      "access": "R",
+      "unit": "mph",
+      "description": "Needs the sensor configured in the Data Manager. Unit ID 2. Format FIX1.",
+      "scale": 0.1
+    },
+    {
+      "name": "Digital input group 1",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 34653,
+      "type": "uint32",
+      "access": "R",
+      "description": "Unit ID 2. Format ENUM.",
+      "enum": {
+        "311": "Open",
+        "2055": "DI1",
+        "2056": "DI1 DI2",
+        "2057": "DI1 DI2 DI3",
+        "2058": "DI1 DI2 DI3 DI4",
+        "2059": "DI1 DI2 DI4",
+        "2060": "DI1 DI3",
+        "2061": "DI1 DI3 DI4",
+        "2062": "DI1 DI4",
+        "2063": "DI2",
+        "2064": "DI2 DI3",
+        "2065": "DI2 DI3 DI4",
+        "2066": "DI2 DI4",
+        "2067": "DI3",
+        "2068": "DI3 DI4",
+        "2069": "DI4"
+      }
+    },
+    {
+      "name": "Quick shut-down of the inverters",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 40018,
+      "type": "uint32",
+      "access": "RW",
+      "description": "Unit ID 2. Format ENUM.",
+      "enum": {
+        "311": "Standby",
+        "1467": "Start",
+        "1749": "Full stop (AC and DC sides)"
+      }
+    },
+    {
+      "name": "Direct marketer active power setpoint",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 40493,
+      "type": "int16",
+      "access": "RW",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Percent of the maximum active power of the plant; negative is load. Unit ID 2. Format FIX2.",
+      "write_min": -100,
+      "write_max": 100
+    },
+    {
+      "name": "Manual active power limit of the system",
+      "group": "Unit ID 2 (system)",
+      "area": "holding",
+      "address": 41167,
+      "type": "uint32",
+      "access": "RW",
+      "scale": 0.01,
+      "unit": "%",
+      "description": "Unit ID 2. Format FIX2."
+    }
+  ]
+}
