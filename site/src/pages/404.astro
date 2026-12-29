@@ -2,39 +2,12 @@
 import { href } from "../lib/base.ts";
 import Base from "../layouts/Base.astro";
 import { LINKS } from "../lib/site.ts";
-
-// A master asks for a page that is not there, and the slave answers with exception 02
-const scene = (wire: string, note: string, face = "o o") =>
-  [
-    " .--------.                .--------.",
-    " | MASTER |                |  0404  |",
-    ` | [::::] |${wire}|  ${face}   |`,
-    " '--------'                '--------'",
-    note.padStart(19 + Math.ceil(note.length / 2)),
-  ].join("\n");
-
-const WIRE = 16;
-const travel = (packet: string, back = false) =>
-  Array.from({ length: 6 }, (_, i) => {
-    const at = Math.round(((back ? 5 - i : i) * (WIRE - packet.length)) / 5);
-    return "-".repeat(at) + packet + "-".repeat(WIRE - packet.length - at);
-  });
-
-const idle = "-".repeat(WIRE);
-const frames = [
-  ...travel("[03]>").map((w) => scene(w, "read holding register 404")),
-  scene(idle, "searching...", "o o"),
-  scene(idle, "searching...", "- -"),
-  scene(idle, "searching...", "o o"),
-  ...travel("<[83 02]", true).map((w) => scene(w, "exception 02", "x x")),
-  ...Array(4).fill(scene(idle, "illegal data address", "x x")),
-];
-const still = scene("----<[83 02]----", "illegal data address", "x x");
 ---
 
 <Base title="Page not found" description="This page does not exist in the MBMap registry." noindex>
+  <div class="nf-word" aria-hidden="true">404</div>
   <section class="card pad empty nf">
-    <pre aria-hidden="true" data-frames={JSON.stringify(frames)}>{still}</pre>
+    <code>exception 02 · illegal data address</code>
     <strong>Page not found</strong>
     <p>The device or page you are looking for is not in the registry, or it has moved.</p>
     <div class="actions">
@@ -46,27 +19,46 @@ const still = scene("----<[83 02]----", "illegal data address", "x x");
 </Base>
 
 <script>
-  const art = document.querySelector<HTMLElement>("[data-frames]");
-  if (art && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const frames: string[] = JSON.parse(art.dataset.frames!);
-    let i = 0;
-    const step = () => (art.textContent = frames[i++ % frames.length]);
-    step();
-    setInterval(step, 220);
-  }
+  import { tide } from "../scripts/tide.ts";
+
+  tide(document.querySelector<HTMLElement>(".nf-word")!);
 </script>
 
 <style>
-  .nf {
-    padding: 64px 24px;
+  /* Keeps the canvas, at z-index -1, above the body's own background */
+  :global(body) {
+    isolation: isolate;
   }
-  .nf pre {
-    width: max-content;
-    max-width: 100%;
-    margin: 0 auto 28px;
-    overflow: hidden;
-    text-align: left;
-    font: clamp(9px, 2.6vw, 14px) / 1.35 var(--mono);
+  .nf-word {
+    height: clamp(150px, 42vh, 420px);
+    margin-bottom: 16px;
+    font: 900 clamp(150px, 42vh, 420px) / 1 Inter, system-ui, sans-serif;
+    font-size: min(clamp(150px, 42vh, 420px), 44vw);
+    display: grid;
+    place-items: center;
+  }
+  /* The tide draws the word; this element only keeps its place */
+  .nf-word.carved {
+    color: transparent;
+    user-select: none;
+  }
+  :global(canvas.tide) {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+  .nf {
+    max-width: 560px;
+    margin-inline: auto;
+    padding: 32px 24px;
+  }
+  .nf code {
+    display: block;
+    margin-bottom: 10px;
+    background: none;
+    color: rgb(var(--fg-3-rgb));
   }
   .nf .actions {
     justify-content: center;
