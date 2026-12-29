@@ -54,8 +54,8 @@ Los mapas de esta biblioteca indican en `x_status` hasta qué punto se puede con
 ```mermaid
 pie showData
     title Mapas por estado
-    "Verificado" : 31
-    "Oficial" : 1642
+    "Verificado" : 35
+    "Oficial" : 1638
     "No oficial" : 56
 ```
 <!-- status-chart:end -->
