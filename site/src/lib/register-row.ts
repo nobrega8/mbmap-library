@@ -6,7 +6,6 @@ import { AREA_FUNCTIONS, AREA_TAG, hex, modicon, registerCount, typeLabel } from
 import { DEFAULT_LOCALE, type Locale } from "../i18n/locales.ts";
 import { pluralKey, translate } from "../i18n/index.ts";
 import { accessName, areaName, roleLabel, roleLong } from "../i18n/labels.ts";
-import { icon } from "./icons.ts";
 import { escapeHtml, highlight } from "../scripts/search-core.ts";
 
 /** Rows per page of a register table */
@@ -55,7 +54,7 @@ export function registerRow(r: Register, query = "", locale: Locale = DEFAULT_LO
     r.firmwareMin || r.firmwareMax ? `<span class="tag" title="${T("reg.tagFw")}">fw</span>` : "",
   ].join("");
   return `<tr data-i="${r.i}">
-<td class="c-address"><span class="area" title="${areaName(locale, r.area)}">${AREA_TAG[r.area]}</span><span class="addr mono">${mark(String(r.address))}</span><button type="button" class="copy" data-copy="${r.address}" title="${T("reg.copyAddress", { n: r.address })}" aria-label="${T("reg.copyAddress", { n: r.address })}">${icon("copy", 13)}</button></td>
+<td class="c-address"><span class="area" title="${areaName(locale, r.area)}">${AREA_TAG[r.area]}</span><span class="addr mono">${mark(String(r.address))}</span><button type="button" class="copy" data-copy="${r.address}" title="${T("reg.copyAddress", { n: r.address })}" aria-label="${T("reg.copyAddress", { n: r.address })}"></button></td>
 <td class="c-name"><button type="button" class="reg-name" aria-expanded="false" aria-controls="reg-d-${r.i}"><span class="nm">${mark(r.name)}</span>${group}${tags}</button>${desc ? `<span class="desc" title="${escapeHtml(desc)}">${mark(desc)}</span>` : ""}</td>
 <td class="c-type mono">${escapeHtml(typeLabel(r))}${bitStrip(r)}</td>
 <td class="c-value">${r.unit ? `<span class="unit">${escapeHtml(r.unit)}</span>` : ""}${scale ? `<span class="scale mono">${escapeHtml(scale)}</span>` : ""}</td>

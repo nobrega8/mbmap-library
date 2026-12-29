@@ -8,6 +8,7 @@ name: Website
 on:
   push:
     branches: [main]
+    paths-ignore: [site/workers/**, .github/ISSUE_TEMPLATE/**]
   pull_request:
     paths: [site/**, .github/workflows/site.yml]
   workflow_dispatch:
@@ -17,14 +18,13 @@ permissions:
   pages: write
   id-token: write
 
-# One deployment at a time; a newer push waits for the running one
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A newer push replaces a build that is still running
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     defaults:
       run:
         working-directory: site
@@ -64,6 +64,10 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    # One deployment at a time, never cut off half way
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

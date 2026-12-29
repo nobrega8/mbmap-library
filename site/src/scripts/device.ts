@@ -269,7 +269,8 @@ document.querySelector<HTMLButtonElement>("[data-pdf]")?.addEventListener("click
 const pdfFromHash = () => {
   if (location.hash === "#pdf") document.querySelector<HTMLButtonElement>("[data-pdf]")?.click();
 };
-pdfFromHash();
+// On arrival it waits for the download counter's script, which runs after this one.
+addEventListener("DOMContentLoaded", pdfFromHash);
 addEventListener("hashchange", pdfFromHash);
 
 // The 3D model, where the map has one; its code is loaded only then.
