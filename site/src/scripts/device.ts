@@ -6,6 +6,7 @@
 import { parseMap, type MapInfo, type Register } from "../lib/normalize.ts";
 import { REGISTER_COLUMNS, REGISTER_PAGE, registerDetail, registerRow, registerRows } from "../lib/register-row.ts";
 import { fold, parseInteger } from "../lib/mbmap.ts";
+import { PROMO } from "../lib/site.ts";
 import { count as countOf } from "../i18n/index.ts";
 import { LOCALE_TAG } from "../i18n/locales.ts";
 import { locale, t as trans } from "./i18n.ts";
@@ -225,6 +226,26 @@ $("raw-copy")!.addEventListener("click", () =>
     (t) => copy(t, trans("dev.copiedMap"), $("raw-copy")!),
     () => toast(trans("dev.fileFail"), true),
   ),
+);
+
+// A map downloaded here carries a line about MBMap and Modbench. JSON has no
+// comments, so it is an x_ key, which the format leaves to tools. The served
+// file stays the one in the repository, so its SHA-256 still matches index.json.
+document.querySelectorAll<HTMLAnchorElement>('a[download$=".mbmap.json"]').forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    fetchText()
+      .then((t) => {
+        const tagged = t.replace("{", () => `{\n  "x_promo": ${JSON.stringify(PROMO)},`);
+        // Not added to the page, so this click is not counted a second time
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([tagged], { type: "application/json" }));
+        link.download = a.download;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      })
+      .catch(() => toast(trans("dev.fileFail"), true));
+  }),
 );
 
 // Close the download menu on a click elsewhere, on Escape or after a choice.

@@ -6,6 +6,7 @@
 import type { MapInfo, Register } from "./normalize.ts";
 import { modicon, orderTag, registerCount } from "./mbmap.ts";
 import type { IconName } from "./icons.ts";
+import { PROMO } from "./site.ts";
 
 export interface ExportFormat {
   /** Extension added to the map's file name */
@@ -72,9 +73,12 @@ function csvRow(r: Register): string[] {
 }
 
 /** Every register, one per line. `address` is as the map writes it,
-    `wire_address` what goes in the Modbus frame. */
+    `wire_address` what goes in the Modbus frame. CSV has no comments, so the
+    promo is the name of a last, empty column: no extra row to be read as a
+    register, and the other columns keep their names. */
 export function toCsv(info: MapInfo): string {
-  const lines = [CSV_COLUMNS.join(","), ...info.registers.map((r) => csvRow(r).map(csvCell).join(","))];
+  const rows = [[...CSV_COLUMNS, PROMO], ...info.registers.map((r) => [...csvRow(r), ""])];
+  const lines = rows.map((row) => row.map(csvCell).join(","));
   return "﻿" + lines.join("\r\n") + "\r\n";
 }
 
