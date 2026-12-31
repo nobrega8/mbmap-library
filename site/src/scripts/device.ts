@@ -6,7 +6,7 @@
 import { parseMap, type MapInfo, type Register } from "../lib/normalize.ts";
 import { REGISTER_COLUMNS, REGISTER_PAGE, registerDetail, registerRow, registerRows } from "../lib/register-row.ts";
 import { fold, parseInteger } from "../lib/mbmap.ts";
-import { PROMO } from "../lib/site.ts";
+import { PROMO } from "../lib/promo.ts";
 import { count as countOf } from "../i18n/index.ts";
 import { LOCALE_TAG } from "../i18n/locales.ts";
 import { locale, t as trans } from "./i18n.ts";

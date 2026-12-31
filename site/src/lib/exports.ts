@@ -6,7 +6,7 @@
 import type { MapInfo, Register } from "./normalize.ts";
 import { modicon, orderTag, registerCount } from "./mbmap.ts";
 import type { IconName } from "./icons.ts";
-import { PROMO } from "./site.ts";
+import { PROMO } from "./promo.ts";
 
 export interface ExportFormat {
   /** Extension added to the map's file name */
