@@ -18,7 +18,7 @@ MBMap is a public registry of Modbus register maps. The site publishes every map
 - Device page text such as the English map overview and guide links exists partly for search engines: it may be moved or collapsed but stays in the HTML.
 
 ## Brand Commitments
-The site shares Modbench's visual identity (`site/src/styles/modbench.css`): colours, type and components stay.
+The site has the look of nobrega.me: flat panels over an ASCII terrain, a floating title bar, a status bar for a footer, IBM Plex Sans and JetBrains Mono. Text always sits on a panel, never straight on the terrain.
 
 ## Product Principles
 - The register table is the reason a device page exists; everything else supports reading it.

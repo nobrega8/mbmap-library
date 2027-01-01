@@ -7,9 +7,13 @@ page, count and search index is built from the files in this repository
 (`index.json`, `maps/`, `SPEC.md`, `COMPATIBILITY.md`) at build time, so the
 site always matches `main`.
 
-Its look is Modbench's: `src/styles/modbench.css` is copied from
-`modbench/src/app.css`; update both together. One deliberate difference: `site.css`
-darkens `--fg-3` (light theme) and lightens it (dark theme) so small text reaches 4.5:1 contrast.
+Its look is that of [nobrega.me](https://nobrega.me): flat panels with a hairline
+over an ASCII terrain, a floating title bar and a status bar for a footer.
+`src/styles/base.css` holds the tokens and controls, `src/styles/site.css` the
+layout. The terrain (`src/scripts/field.ts`) and the motion (`src/scripts/bench.ts`)
+come from that site's `js/bg.js` and `js/bench.js`. All text sits on a panel,
+and small text keeps 4.5:1 contrast in both themes. IBM Plex Sans and JetBrains
+Mono are self-hosted (`@fontsource`).
 
 ```sh
 cd site

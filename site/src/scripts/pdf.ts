@@ -14,7 +14,7 @@ import { AREA_TAG, IDENTIFY_FUNCTION, OBJECT_NAME, ROLE_INFO, typeLabel } from "
 import { parseMap, type Register } from "../lib/normalize.ts";
 
 type RGB = [number, number, number];
-// The site's light tokens (modbench.css)
+// The light palette of the PDF
 const INK: RGB = [23, 23, 23];
 const MUTED: RGB = [92, 92, 96];
 const FAINT: RGB = [142, 142, 147];

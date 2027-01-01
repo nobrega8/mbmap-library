@@ -1,5 +1,10 @@
 ---
-import "../styles/modbench.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "../styles/base.css";
 import "../styles/site.css";
 import Icon from "../components/Icon.astro";
 import Consent from "../components/Consent.astro";
@@ -7,7 +12,7 @@ import { GTM_ID } from "../lib/analytics.ts";
 import { LINKS, MODBENCH_URL, SITE_NAME } from "../lib/site.ts";
 import { registry } from "../lib/registry.ts";
 import logo from "../assets/mbmap-logo.svg?raw";
-import interUrl from "../assets/fonts/Inter-Variable.woff2?url";
+import plexUrl from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import { href, pageHref, stripLocale } from "../lib/base.ts";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_FLAG, LOCALE_NAME, LOCALE_TAG, MENU_LOCALES, OG_LOCALE, RTL_LOCALES, hreflang, type Locale } from "../i18n/locales.ts";
 import { existsSync } from "node:fs";
@@ -26,11 +31,13 @@ interface Props {
   noindex?: boolean;
   /** The page has no translation: it is shown in English, with a note */
   untranslated?: boolean;
+  /** The terrain behind the page; off where the page draws its own background */
+  field?: boolean;
   /** The same page as Markdown, for tools that read pages (offered as <link rel="alternate">) */
   markdownUrl?: string;
 }
 
-const { title, fullTitle = false, description, nav, jsonLd = [], ogType = "website", noindex = false, untranslated = false, markdownUrl } = Astro.props;
+const { title, fullTitle = false, description, nav, jsonLd = [], ogType = "website", noindex = false, untranslated = false, field = true, markdownUrl } = Astro.props;
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 const t = useT(locale);
 // The same page in every language, for the switcher and the browser-language redirect
@@ -99,9 +106,9 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
       )
     }
     <link rel="icon" href={href("/favicon.svg")} type="image/svg+xml" />
-    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexUrl} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href={href("/sitemap.xml")} />
-    <meta name="theme-color" content="#f2f2f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#eeeef0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content={ogType} />
@@ -130,6 +137,7 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
     </script>
   </head>
   <body>
+    {field && <canvas id="field" aria-hidden="true"></canvas>}
     <a class="skip" href="#main">{t("site.skip")}</a>
     <header class="bar" id="bar">
       <div class="bar-in">
@@ -198,30 +206,53 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
     </main>
 
     <footer class="foot">
-      <div class="foot-in">
-        <a class="btn big coffee" href={LINKS.coffee}>
-          <Icon name="coffee" />
-          <span lang="en">Buy me a coffee</span>
-        </a>
-        <p>
-          © {Math.max(new Date().getFullYear(), 2027)} <a href="https://nobrega.me">Afonso Nóbrega</a>. {t("foot.rights")}
-          (<a href={LINKS.license}>CC0 1.0</a>).
-          {commit && (
-            <>
-              {t("foot.built")} <a href={`${LINKS.repo}/commit/${commit}`} class="mono">{commit.slice(0, 7)}</a>{commitDate && `, ${commitDate}`}.
-            </>
-          )}
-        </p>
-        <nav aria-label={t("foot.footer")}>
-          <a href={LINKS.repo}>GitHub</a>
-          <a href={LINKS.spec}>{t("foot.spec")}</a>
-          <a href={LINKS.schema}>{t("foot.schema")}</a>
-          <a href={pageHref("/contribute", locale)}>{t("foot.contribute")}</a>
-          <a href={MODBENCH_URL}>Modbench</a>
+      <div class="foot-main">
+        <div class="foot-about">
+          <a class="brand" href={pageHref("/", locale)} aria-label={t("site.homeLabel", { name: SITE_NAME })}>
+            <Fragment set:html={logoSvg} />
+            <span>{SITE_NAME} <small>{t("site.registry")}</small></span>
+          </a>
+          <p>{t("foot.rights")} (<a class="rights" href={LINKS.license}>CC0 1.0</a>).</p>
+          <div class="foot-dock">
+            <a class="btn coffee" href={LINKS.coffee}>
+              <Icon name="coffee" />
+              <span lang="en">Buy me a coffee</span>
+            </a>
+            <a class="btn ghost" href={LINKS.repo} title={t("github.title")}><Icon name="github" /> GitHub</a>
+            <a class="btn ghost" href={MODBENCH_URL}>Modbench</a>
+          </div>
+        </div>
+        <nav class="foot-nav" aria-label={t("foot.footer")}>
+          <div>
+            <p class="key">{t("site.registry")}</p>
+            <ul>
+              {tabs.filter(([key]) => key !== "docs").map(([, path, label]) => <li><a href={pageHref(path, locale)}>{label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="key">{t("nav.docs")}</p>
+            <ul>
+              <li><a href={LINKS.spec}>{t("foot.spec")}</a></li>
+              <li><a href={LINKS.schema}>{t("foot.schema")}</a></li>
+              <li><a href={pageHref("/api", locale)}>API</a></li>
+              <li><a href={pageHref("/compatibility", locale)}>{t("nav.compatibility")}</a></li>
+              <li><a href={pageHref("/contribute", locale)}>{t("foot.contribute")}</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="foot-bar">
+        <span>© {Math.max(new Date().getFullYear(), 2027)} <a href="https://nobrega.me">Afonso Nóbrega</a></span>
+        {commit && (
+          <span>
+            {t("foot.built")} <a href={`${LINKS.repo}/commit/${commit}`}><bdi>{commit.slice(0, 7)}</bdi></a>{commitDate && <>, <bdi>{commitDate}</bdi></>}
+          </span>
+        )}
+        <span class="foot-legal">
           <a href={pageHref("/terms", locale)}>{t("foot.terms")}</a>
           <a href={pageHref("/privacy", locale)}>{t("foot.privacy")}</a>
           {GTM_ID && <button class="linkbtn" type="button" data-consent-open>{t("foot.cookies")}</button>}
-        </nav>
+        </span>
       </div>
     </footer>
 
@@ -253,6 +284,8 @@ const flag = (l: Locale) => (existsSync(join(flagRoot, `${LOCALE_FLAG[l]}.png`))
     <script>
       import "../scripts/shell.ts";
       import "../scripts/events.ts";
+      import "../scripts/bench.ts";
+      import "../scripts/field.ts";
     </script>
   </body>
 </html>

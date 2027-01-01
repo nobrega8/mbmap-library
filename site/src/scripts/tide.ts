@@ -119,7 +119,7 @@ export function tide(word: HTMLElement) {
     const m = mask.getContext("2d")!;
     const box = word.getBoundingClientRect();
     m.scale(R, R);
-    m.font = `900 ${box.height}px Inter, system-ui, sans-serif`;
+    m.font = `600 ${box.height}px "IBM Plex Sans", system-ui, sans-serif`;
     m.textAlign = "center";
     m.textBaseline = "middle";
     m.fillText(word.textContent!.trim(), box.x + box.width / 2, box.y + scrollY + box.height / 2, box.width);

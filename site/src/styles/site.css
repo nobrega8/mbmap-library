@@ -1,8 +1,8 @@
 /*
- * The registry as a web page, in Modbench's language (modbench.css): cards
- * that float on the grey ground, filled controls, ink for "selected", small
- * uppercase headers, monospace for data. Wider and taller than the app, and
- * the page scrolls instead of the window.
+ * The registry as a web page, in the look of nobrega.me on top of base.css:
+ * flat panels with a hairline over the ASCII terrain (scripts/field.ts), a
+ * floating title bar, a status bar for a footer, monospace for data. All text
+ * sits on a panel: nothing is set straight on the terrain.
  */
 
  *,
@@ -12,21 +12,21 @@
 }
 
 :root {
-  --page: 1280px;
+  --page: 1168px; /* 1120px of content and the two gutters */
   --gutter: 24px;
-  --radius-card: 14px;
-  --bar-h: 56px;
+  --radius-card: 16px;
+  --bar-h: 54px;
 }
 
 @media (max-width: 720px) {
   :root {
-    --gutter: 16px;
+    --gutter: 8px;
   }
 }
 
 html {
   font-size: 14px;
-  scroll-padding-top: calc(var(--bar-h) + 12px);
+  scroll-padding-top: calc(var(--bar-h) + 20px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -41,6 +41,27 @@ body {
 
 a {
   color: inherit;
+}
+
+#field {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+}
+
+/* The canvas sits between the page colour and the panels */
+html {
+  background: var(--window);
+}
+
+body {
+  background: transparent;
 }
 
 p a,
@@ -105,24 +126,29 @@ code {
   top: 8px;
 }
 
-/* ───────────── top bar: the app's title bar and tabs ───────────── */
+/* ───────────── title bar: a floating panel ───────────── */
 
 .bar {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--window);
-  box-shadow: inset 0 -1px 0 var(--border);
+  width: 100%;
+  max-width: var(--page);
+  margin: 8px auto 0;
+  padding: 8px var(--gutter) 0;
+  /* closes the gap above the panel, so nothing shows through while scrolling */
+  background: linear-gradient(var(--window), var(--window)) top center / calc(100% - 2 * var(--gutter)) 8px no-repeat;
 }
 
 .bar-in {
   display: flex;
   align-items: center;
   gap: 16px;
-  max-width: var(--page);
   height: var(--bar-h);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
 }
 
 .brand {
@@ -157,8 +183,8 @@ code {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
-  border-radius: 9px;
+  padding: 7px 12px;
+  border-radius: 8px;
   color: var(--text-2);
   font-weight: 500;
   text-decoration: none;
@@ -207,6 +233,11 @@ code {
   color: var(--text);
 }
 
+.tabs a:hover,
+.nav-menu > summary:hover {
+  background: var(--subtle);
+}
+
 /* The "Docs" tab: a details element like the language menu, so it opens without JavaScript */
 .nav-menu {
   position: relative;
@@ -220,8 +251,7 @@ code {
   display: none;
 }
 .nav-menu.on:not(.sliding > *) > summary {
-  background: var(--card);
-  box-shadow: var(--e1);
+  background: var(--hover);
 }
 .nav-list {
   position: absolute;
@@ -245,9 +275,8 @@ code {
 }
 
 .tabs a[aria-current="page"] {
-  background: var(--card);
+  background: var(--hover);
   color: var(--text);
-  box-shadow: var(--e1);
 }
 
 .bar-tools {
@@ -305,15 +334,6 @@ kbd {
   color: #171717;
 }
 
-.foot .btn.coffee {
-  align-self: center;
-}
-
-/* .foot a:hover would turn the text light on the yellow */
-.foot .btn.coffee:hover {
-  color: #171717;
-}
-
 @media (max-width: 1240px) {
   .search-open {
     flex: none;
@@ -334,16 +354,15 @@ kbd {
   .tabs {
     display: none;
     position: absolute;
-    top: var(--bar-h);
-    inset-inline-start: 0;
-    inset-inline-end: 0;
+    top: calc(100% + 8px);
+    inset-inline-start: var(--gutter);
+    inset-inline-end: var(--gutter);
     flex-direction: column;
-    gap: 0;
-    padding: 8px var(--gutter) 12px;
-    background: var(--window);
-    box-shadow:
-      inset 0 -1px 0 var(--border),
-      var(--e2);
+    gap: 2px;
+    padding: 8px;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--e3);
   }
   .bar.open .tabs {
     display: flex;
@@ -368,7 +387,7 @@ main {
   width: 100%;
   max-width: var(--page);
   margin: 0 auto;
-  padding: 24px var(--gutter) 48px;
+  padding: 16px var(--gutter);
 }
 
 .card {
@@ -378,7 +397,7 @@ main {
 }
 
 .pad {
-  padding: 20px 22px;
+  padding: 24px;
 }
 
 @media (max-width: 720px) {
@@ -401,9 +420,11 @@ h3 {
 }
 
 h1 {
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.2;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 h2 {
@@ -430,12 +451,48 @@ h3 {
   color: var(--text-3);
 }
 
+/* The heading of a page is a panel of its own, with the title set large */
+.page-head {
+  margin: 0 0 16px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.page-head h1,
+.prose.prose > h1 {
+  margin-bottom: 12px;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.02;
+}
+
+.page-head .lead {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 16px;
+}
+
+.prose.prose > h1 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+@media (max-width: 720px) {
+  .page-head {
+    margin-bottom: 8px;
+    padding: 20px 16px;
+  }
+}
+
 .crumbs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 12px;
-  padding: 0;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
   list-style: none;
   color: var(--text-3);
   font-size: 13px;
@@ -443,7 +500,7 @@ h3 {
 
 .crumbs li + li::before {
   content: "/";
-  margin-inline-end: 6px;
+  margin-inline-end: 8px;
   color: var(--border-strong);
 }
 
@@ -603,9 +660,10 @@ input[type="search"]::-webkit-search-cancel-button {
 .note {
   display: flex;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--subtle);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--e2);
   color: var(--text-2);
   font-size: 13px;
 }
@@ -615,7 +673,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .note.verified {
-  background: rgb(var(--rx-rgb) / 0.09);
+  background: linear-gradient(rgb(var(--rx-rgb) / 0.09), rgb(var(--rx-rgb) / 0.09)), var(--card);
 }
 
 .note.verified .icon {
@@ -623,7 +681,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .note.official {
-  background: rgb(var(--tx-rgb) / 0.08);
+  background: linear-gradient(rgb(var(--tx-rgb) / 0.08), rgb(var(--tx-rgb) / 0.08)), var(--card);
 }
 
 .note.official .icon {
@@ -913,7 +971,7 @@ mark {
 }
 
 .toolbar .grow {
-  flex: 1 1 260px;
+  flex: 1 1 320px;
 }
 
 /* a select is as wide as its longest option: keep it inside the page */
@@ -1069,64 +1127,164 @@ mark {
   background: none;
 }
 
-/* ───────────── contrast ─────────────
-   Modbench's --fg-3 is 2.9:1 on the light ground and 3.8:1 on a dark card, below
-   the 4.5:1 that small text needs. The site sets copy in it (footer, column
-   heads, dates), so it is darkened here (light) and lightened (dark). Modbench
-   keeps its own value. */
-:root {
-  --fg-3-rgb: 105 105 110;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fg-3-rgb: 143 143 149;
-  }
-}
-:root[data-theme="dark"] {
-  --fg-3-rgb: 143 143 149;
-}
-
-/* ───────────── footer ───────────── */
+/* ───────────── footer: a panel of links over a status bar ───────────── */
 
 .foot {
-  box-shadow: inset 0 1px 0 var(--border);
-  color: var(--text-3);
-  font-size: 13px;
-}
-
-.foot-in {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
   max-width: var(--page);
   margin: 0 auto;
-  padding: 20px var(--gutter) 28px;
-}
-
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+  padding: 0 var(--gutter) 16px;
 }
 
 .foot a {
   text-decoration: none;
 }
 
-.foot nav a,
-.foot nav .linkbtn {
+.foot-main,
+.foot-bar {
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.foot-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+}
+
+.foot-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.foot-about p {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--text-2);
+}
+
+.foot-about .rights {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* the actions in a capsule, as the dock of the home page */
+.foot-dock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.foot-dock .btn {
+  height: 34px;
+  border-radius: 999px;
+}
+
+.foot-dock .btn.coffee:hover {
+  color: #171717;
+}
+
+.foot-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.foot-nav .key {
+  margin: 0 0 8px;
+}
+
+.foot-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--text-2);
+  transition:
+    color 0.2s var(--ease),
+    translate 0.3s var(--ease);
+}
+
+.foot-nav a:hover {
+  color: var(--text);
+  translate: 4px 0;
+}
+
+[dir="rtl"] .foot-nav a:hover {
+  translate: -4px 0;
+}
+
+.foot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* the fixed-width fallback of Arabic script reads badly */
+[dir="rtl"] .foot-bar {
+  font-family: var(--ui);
+}
+
+.foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-inline-start: auto;
+}
+
+.foot-bar a,
+.foot-bar .linkbtn {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
+  text-decoration: none;
 }
 
-.foot a:hover {
+.foot-bar a:hover,
+.foot-bar .linkbtn:hover {
   color: var(--text);
 }
 
-.foot p {
-  margin: 0;
+@media (max-width: 720px) {
+  .foot {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .foot-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px;
+  }
+  .foot-nav a,
+  .foot-bar a,
+  .foot-bar .linkbtn {
+    min-height: 36px;
+  }
+  .foot-legal {
+    width: 100%;
+  }
 }
 
 /* ───────────── command menu: Modbench's ⌘K dialog ───────────── */
@@ -1721,9 +1879,8 @@ pre.json:focus-visible {
   top: 0;
   left: 0;
   z-index: -1;
-  border-radius: 7px;
-  background: var(--card);
-  box-shadow: var(--e1);
+  border-radius: 8px;
+  background: var(--hover);
   pointer-events: none;
   transition:
     transform 0.28s var(--ease),
@@ -1738,9 +1895,7 @@ pre.json:focus-visible {
   box-shadow: none;
 }
 
-.tabs.sliding > .pill {
-  border-radius: 9px;
-}
+
 
 /* .sliding is relative; the menu of small screens has to stay absolute */
 @media (max-width: 1180px) {
@@ -1889,27 +2044,22 @@ pre.json:focus-visible {
 
 @media (max-width: 720px) {
   main {
-    padding-top: 16px;
-    padding-bottom: 32px;
+    padding-block: 8px;
+  }
+  .bar {
+    margin-top: 0;
+  }
+  .stack {
+    gap: 8px;
   }
   h1 {
-    font-size: 21px;
+    font-size: 28px;
   }
   .prose {
     font-size: 15px;
   }
   .section-row {
     gap: 8px;
-  }
-  .foot nav {
-    gap: 2px 4px;
-  }
-  .foot nav a,
-  .foot nav .linkbtn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 8px;
   }
 }
 
@@ -2092,7 +2242,7 @@ pre.json:focus-visible {
 /* Two columns, and it scrolls when the window is shorter than the list */
 .lang-list {
   display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; gap: 0 4px; min-width: 360px;
-  max-height: calc(100dvh - var(--bar-h) - 16px); overflow-y: auto; overscroll-behavior: contain;
+  max-height: calc(100dvh - var(--bar-h) - 24px); overflow-y: auto; overscroll-behavior: contain;
 }
 /* Above the cookie banner while it is open */
 .bar:has(.lang-menu[open]) { z-index: 70; }
@@ -2370,7 +2520,7 @@ html:has(.dl-note[open]) {
   }
 }
 
-/* Sentence case for headings of columns and sections (modbench.css tracks them
+/* Sentence case for headings of columns and sections (base.css tracks them
    out in capitals, which reads as a template on a web page) */
 .key,
 .table th,
@@ -2406,10 +2556,6 @@ html:has(.dl-note[open]) {
   }
 }
 
-article.prose.prose > h1 {
-  margin-bottom: 16px;
-}
-
 .table .c-proto {
   white-space: nowrap;
 }
@@ -2435,3 +2581,56 @@ article.prose.prose > h1 {
 [dir="rtl"] .switch:checked:active:not(:disabled)::after { transform: translateX(-9px); }
 /* Arabic script joins its letters: no tracking */
 [dir="rtl"] * { letter-spacing: normal !important; }
+
+/* ───────────── motion (scripts/bench.ts) ───────────── */
+
+/* A hairline that lights up where the pointer is. :where() so a panel that is
+   sticky or absolute keeps its own position. */
+:where(.lit) {
+  position: relative;
+}
+
+.lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--text), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@media (hover: hover) {
+  .lit:hover::before {
+    opacity: 0.45;
+  }
+}
+
+/* letters pass through noise before settling: the real one keeps its width */
+h1 i {
+  position: relative;
+  font-style: normal;
+}
+
+h1 i.x {
+  color: transparent;
+}
+
+h1 i.x::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 0;
+  color: var(--text-3);
+}
+
+@media print {
+  #field {
+    display: none;
+  }
+}

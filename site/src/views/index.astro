@@ -87,7 +87,7 @@ const jsonLd = [
 ---
 
 <Base title={`${SITE_NAME} — ${TAGLINE}`} fullTitle description={description} nav="home" jsonLd={jsonLd}>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="card hero" aria-labelledby="hero-title">
     <div class="hero-text">
       <p class="key eyebrow">{t("home.eyebrow")}</p>
       <h1 id="hero-title">{TAGLINE}</h1>
@@ -117,12 +117,12 @@ const jsonLd = [
       </form>
 
       <div class="actions hero-actions">
-        <a class="btn primary big" href={pageHref("/devices", locale)}>{t("home.browse")} <Icon name="next" size={14} /></a>
-        <a class="btn big" href={pageHref("/spec", locale)}>{t("home.readSpec")}</a>
+        <a class="btn big" href={pageHref("/devices", locale)}>{t("home.browse")} <Icon name="next" size={14} /></a>
+        <a class="btn big ghost" href={pageHref("/spec", locale)}>{t("home.readSpec")}</a>
       </div>
     </div>
 
-    <figure class="card preview">
+    <figure class="preview">
       <div class="preview-head">
         <VendorTile name={featured.info.vendor} slug={featured.vendorSlug} />
         <div class="preview-title">
@@ -168,7 +168,7 @@ const jsonLd = [
     </figure>
   </section>
 
-  <section class="stats-band" aria-label={t("home.numbers")}>
+  <section class="card stats-band" aria-label={t("home.numbers")}>
     <dl class="stats big-stats">
       <div class="stat"><dt class="key"><Icon name="cpu" size={13} />{t("home.statDevices")}</dt><dd>{fmt(devices.length)}</dd></div>
       <div class="stat"><dt class="key"><Icon name="factory" size={13} />{t("home.statManufacturers")}</dt><dd>{fmt(manufacturers.length)}</dd></div>
@@ -260,10 +260,10 @@ const jsonLd = [
       </ul>
     </section>
 
-  <section class="block" aria-labelledby="how-title">
+  <section class="card block" aria-labelledby="how-title">
     <p class="key">{t("home.howKey")}</p>
     <h2 id="how-title" class="big-h2">{t("home.howTitle")}</h2>
-    <ol class="steps card">
+    <ol class="steps">
       <li>
         <h3><span class="step-n mono">1</span> {t("home.step1")}</h3>
         <p class="muted">{t("home.step1Text")}</p>
@@ -279,13 +279,13 @@ const jsonLd = [
     </ol>
   </section>
 
-  <section class="block" aria-labelledby="trust-title">
+  <section class="card block" aria-labelledby="trust-title">
     <p class="key">{t("home.trustKey")}</p>
     <h2 id="trust-title" class="big-h2">{t("home.trustTitle")}</h2>
     <div class="trust">
       {
         STATUSES.map((s) => (
-          <a class="card pad trust-card" href={pageHref(`/devices?status=${s}`, locale)}>
+          <a class="trust-card" href={pageHref(`/devices?status=${s}`, locale)}>
             <span class={`status ${s}`}>
               <Icon name={s} size={18} /> {statusLabel(locale, s)}
             </span>
@@ -343,29 +343,34 @@ const jsonLd = [
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    gap: 40px;
-    align-items: center;
-    padding: 28px 0 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .hero-text {
+    align-self: center;
+    min-width: 0;
+    padding: 24px;
   }
 
   .eyebrow {
-    margin: 0 0 12px;
+    margin: 0 0 16px;
   }
 
   h1 {
-    font-size: clamp(32px, 4.4vw, 48px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    max-width: 17ch;
+    font-size: clamp(36px, 4.8vw, 60px);
+    line-height: 1.02;
+    max-width: 15ch;
     text-wrap: balance;
   }
 
   .hero .lead {
-    margin-top: 14px;
-    max-width: 46ch;
+    margin-top: 16px;
+    max-width: 40ch;
     font-size: 16px;
+    line-height: 24px;
   }
 
   .hero-search {
@@ -375,13 +380,13 @@ const jsonLd = [
   }
 
   .hero-search .input.big {
-    height: 46px;
-    background: var(--card);
-    box-shadow: var(--e2);
+    height: 48px;
+    border-radius: 12px;
+    background: var(--subtle);
   }
 
   .hero-search .input.big:focus {
-    box-shadow: var(--e2), var(--ring-focus);
+    box-shadow: var(--ring-focus);
   }
 
   .hero-results {
@@ -404,13 +409,33 @@ const jsonLd = [
   }
 
   .hero-actions {
-    margin-top: 18px;
+    display: inline-flex;
+    margin-top: 20px;
+    padding: 4px;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
   }
 
+  .hero-actions .btn {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+  }
+
+  .hero-actions .btn:not(.ghost) {
+    background: var(--hover);
+  }
+
+  /* the example map, set in a well */
   .preview {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     margin: 0;
     padding: 16px;
+    border-radius: 12px;
+    background: var(--subtle);
   }
 
   .preview-head {
@@ -434,7 +459,9 @@ const jsonLd = [
   }
 
   .preview-tabs {
+    align-self: flex-start;
     margin-bottom: 8px;
+    background: var(--card);
   }
 
   .preview-body {
@@ -442,18 +469,34 @@ const jsonLd = [
   }
 
   .preview-table {
-    font-size: 12.5px;
+    font-family: var(--mono);
+    font-size: 12px;
   }
 
   .preview-table th,
   .preview-table td {
-    padding: 6px 8px;
+    padding: 6px;
     white-space: nowrap;
+    font-weight: 400;
+  }
+
+  /* the name takes what is left and is cut short, so the table never scrolls */
+  .preview-table th:nth-child(3),
+  .preview-table td:nth-child(3) {
+    width: 100%;
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .preview-table td b {
+    font-family: var(--ui);
+    font-size: 12.5px;
+    font-weight: 500;
   }
 
   .preview-table .grp {
-    color: var(--text-3);
-    font-size: 11.5px;
+    display: none;
   }
 
   .preview-json {
@@ -463,7 +506,8 @@ const jsonLd = [
   }
 
   .preview figcaption {
-    margin-top: 10px;
+    margin-top: auto;
+    padding-top: 10px;
     font-size: 12px;
   }
 
@@ -471,20 +515,28 @@ const jsonLd = [
     margin-bottom: 16px;
   }
 
-  /* the same gap, padding and corners as the cards below, so edges and text line up */
   .big-stats {
-    gap: 16px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
   .big-stats .stat {
-    padding: 20px 22px;
-    border-radius: var(--radius-card);
-    background: var(--card);
-    box-shadow: var(--e2);
+    padding: 16px 24px;
+    border-radius: 0;
+    background: none;
+  }
+
+  .big-stats .stat + .stat {
+    border-inline-start: 1px solid var(--border);
   }
 
   .big-stats dd {
-    font-size: 26px;
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 36px;
   }
 
   .two {
@@ -582,36 +634,36 @@ const jsonLd = [
   }
 
   .block {
-    margin-top: 56px;
+    margin-top: 16px;
+    padding: 24px;
   }
 
   .block > .key {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
   }
 
   .big-h2 {
     max-width: 30ch;
     text-wrap: balance;
-    font-size: clamp(22px, 2.6vw, 28px);
+    font-size: clamp(24px, 3vw, 36px);
     font-weight: 600;
-    letter-spacing: -0.021em;
-    line-height: 1.2;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
   }
 
   .steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 16px 0 0;
+    gap: 8px;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .steps li {
-    padding: 16px 20px;
-  }
-
-  .steps li + li {
-    border-left: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--subtle);
   }
 
   .step-n {
@@ -632,7 +684,7 @@ const jsonLd = [
   .trust {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 8px;
     margin-top: 20px;
   }
 
@@ -640,12 +692,18 @@ const jsonLd = [
     display: flex;
     flex-direction: column;
     gap: 6px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--subtle);
     text-decoration: none;
-    transition: box-shadow 0.2s var(--ease);
+    transition:
+      transform 0.4s var(--ease),
+      background-color 0.2s var(--ease);
   }
 
   .trust-card:hover {
-    box-shadow: var(--e3);
+    background: var(--hover);
+    transform: translateY(-4px);
   }
 
   .trust-card .status {
@@ -667,7 +725,7 @@ const jsonLd = [
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 32px;
     align-items: center;
-    margin-top: 56px;
+    margin-top: 16px;
     padding: 32px;
     overflow: hidden;
   }
@@ -713,7 +771,6 @@ const jsonLd = [
   @media (max-width: 1000px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
     }
     .modbench {
       grid-template-columns: minmax(0, 1fr);
@@ -729,33 +786,60 @@ const jsonLd = [
     .trust {
       grid-template-columns: minmax(0, 1fr);
     }
-    .steps li + li {
-      border-left: 0;
-      border-top: 1px solid var(--border);
-    }
   }
 
   @media (max-width: 720px) {
     .hero {
-      padding-top: 8px;
+      gap: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-text {
+      padding: 16px 8px 8px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+    }
+    .preview {
+      padding: 12px;
     }
     .preview-table th:nth-child(4),
     .preview-table td:nth-child(4) {
       display: none;
     }
+    .block,
     .modbench,
     .cta-card {
-      padding: 20px;
+      padding: 16px;
+    }
+    .stats-band {
+      margin-bottom: 8px;
+    }
+    .big-stats {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .big-stats .stat {
-      padding: 16px;
+      padding: 12px 16px;
+    }
+    .big-stats .stat:nth-child(3) {
+      border-inline-start: 0;
+    }
+    .big-stats .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
+    .two {
+      gap: 8px;
     }
     .makers {
       grid-template-columns: minmax(0, 1fr);
     }
     .block,
-    .modbench {
-      margin-top: 40px;
+    .modbench,
+    .makers-wide,
+    .cta {
+      margin-top: 8px;
     }
   }
 
